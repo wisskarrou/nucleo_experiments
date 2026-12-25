@@ -131,18 +131,6 @@
           "ligand": "CCD_A1IC4",
           "count": 1
         }
-      },
-      {
-        "ion": {
-          "ion": "K",
-          "count": 2
-        }
-      },
-      {
-        "ion": {
-          "ion": "MG",
-          "count": 38
-        }
       }
     ]
   }

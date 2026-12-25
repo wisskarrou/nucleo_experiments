@@ -134,14 +134,8 @@
       },
       {
         "ion": {
-          "ion": "K",
-          "count": 5
-        }
-      },
-      {
-        "ion": {
           "ion": "MG",
-          "count": 46
+          "count": 1
         }
       }
     ]

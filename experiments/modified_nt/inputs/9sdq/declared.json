@@ -105,18 +105,6 @@
           "sequence": "MGRVRTKTVKKSSRQVIEKYYSRMTLDFHTNKKILEEVAIIPSKRLRNKIAGFSTHLMKRIQKGPVRGISLKLQEEERERRMDFVPDESAIKTDEIKVDKETLEMLASLGMSDTPGISAVEPQQAMAPIAAFGGGRAPRRY",
           "count": 1
         }
-      },
-      {
-        "ion": {
-          "ion": "K",
-          "count": 2
-        }
-      },
-      {
-        "ion": {
-          "ion": "MG",
-          "count": 1
-        }
       }
     ]
   }

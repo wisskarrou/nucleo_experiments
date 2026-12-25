@@ -46,6 +46,18 @@ case "$MODE" in
       --runs "$SCRATCH/nucleo_runs" \
       --out "$SCRATCH/nucleo_runs/modnt_scores/scores.tsv"
     ;;
+  localtest)
+    # Does the per-residue channel work on structures ALREADY on disk?
+    M=$(ls -d $SCRATCH/nucleo_runs/modnt_9s1d_declared/latest/*/seed_101/predictions/*_sample_0.cif 2>/dev/null | head -1)
+    python experiments/modified_nt/scripts/local_lddt.py \
+      --model "$M" \
+      --reference experiments/modified_nt/stage1_gates/refs_assembly1/9S1D.cif.gz \
+      --mods "$(python -c "
+import json
+d=json.load(open('experiments/modified_nt/inputs/9s1d/declared.json'))[0]
+print(','.join(str(m['basePosition']) for e in d['sequences'] if 'rnaSequence' in e for m in e['rnaSequence'].get('modifications',[])))")" \
+      --keep "$SCRATCH/nucleo_runs/modnt_scores/localtest"
+    ;;
   *)
     echo "unknown mode: $MODE" >&2; exit 1 ;;
 esac

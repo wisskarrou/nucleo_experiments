@@ -183,7 +183,7 @@ def sham_positions(sequence: str, names: list, declared: list, k: int,
     return placed
 
 
-def cofactors(st: gemmi.Structure, rna_subchains: set) -> tuple:
+def cofactors(st: gemmi.Structure, rna_subchains: set, max_ions: int = 8) -> tuple:
     """(kept, dropped) non-polymer species of the assembly, as (name, count)."""
     model = st[0]
     sub_res = {}
@@ -206,22 +206,36 @@ def cofactors(st: gemmi.Structure, rna_subchains: set) -> tuple:
                 else:
                     kept_multi[nm] = kept_multi.get(nm, 0) + 1
 
-    # An ion is kept only when it coordinates the RNA or a kept cofactor.
+    # An ion is kept only when it coordinates a MODIFIED residue or a kept
+    # cofactor -- not merely "the RNA". The argument for including metals is that
+    # they hold a flipped-out modified base in an active site; it is not an
+    # argument for every structural metal in a ribosome. Anchoring on the whole
+    # RNA kept 56 Mg and 27 K at 9H8G, which adds 83 tokens, departs from
+    # AGENTS.md's convention of dropping single-atom ions, and answers a question
+    # nobody asked. Anchoring on the modified residues keeps the few that bear on
+    # the measurement.
     anchors = []
     for ch in model:
         for r in ch:
-            if r.subchain in rna_subchains or r.name.strip().upper() in kept_multi:
+            is_mod_rna = (r.subchain in rna_subchains
+                          and r.name.strip().upper() not in CANON)
+            if is_mod_rna or r.name.strip().upper() in kept_multi:
                 anchors.extend(a.pos for a in r)
-    kept_ions = {}
+
+    scored = []
     for nm, residues in ions.items():
-        n = 0
         for r in residues:
-            if any(a.pos.dist(p) <= COORD_CUTOFF for a in r for p in anchors):
-                n += 1
-        if n:
-            kept_ions[nm] = n
-        if len(residues) - n:
-            dropped[nm] = dropped.get(nm, 0) + (len(residues) - n)
+            d = min((a.pos.dist(p) for a in r for p in anchors), default=1e9)
+            scored.append((d, nm))
+    scored.sort()
+    kept_ions = {}
+    n_kept = 0
+    for d, nm in scored:
+        if d <= COORD_CUTOFF and n_kept < max_ions:
+            kept_ions[nm] = kept_ions.get(nm, 0) + 1
+            n_kept += 1
+        else:
+            dropped[nm] = dropped.get(nm, 0) + 1
 
     return ({**kept_multi}, kept_ions, dropped)
 
@@ -251,6 +265,18 @@ def main() -> int:
                          "precision boundary (2560 / 3840)")
     ap.add_argument("--band-margin-frac", type=float, default=0.03,
                     help="same, as a fraction of the target's token count")
+    ap.add_argument("--drop-unbuildable-het", action="store_true",
+                    help="if a cofactor or ion is absent from the run's CCD cache, "
+                         "drop it and record it rather than failing the target. Off "
+                         "by default: dropping a cofactor changes the condition, and "
+                         "doing so silently is how the first cofactor run broke.")
+    ap.add_argument("--max-ions", type=int, default=8,
+                    help="cap on single-atom ions kept per target. The scientific "
+                         "case is for the metal that holds a flipped-out modified "
+                         "base in an active site, not for every structural metal in "
+                         "an rRNA: the first cofactor run kept 56 Mg and 27 K at "
+                         "9H8G. AGENTS.md's evaluation convention drops single-atom "
+                         "ions altogether; 0 reproduces it.")
     ap.add_argument("--no-cofactors", action="store_true",
                     help="omit cofactors and ions (the pre-correction condition)")
     ap.add_argument("--strict-parent", action="store_true",
@@ -376,7 +402,7 @@ def main() -> int:
         if args.no_cofactors:
             kept_multi, kept_ions, dropped_het = {}, {}, {}
         else:
-            kept_multi, kept_ions, dropped_het = cofactors(st, rna_subchains)
+            kept_multi, kept_ions, dropped_het = cofactors(st, rna_subchains, args.max_ions)
 
         # sham placements
         shams = {}
@@ -449,6 +475,27 @@ def main() -> int:
         if args.max_tokens and est > args.max_tokens:
             report.append({"pdb_id": pid, "status": f"TOO_BIG:{est}", "est_tokens": est})
             continue
+
+        # EVERY CCD code the input references must be in the run's cache, not just
+        # the modifications. The first version checked modifications only, so the
+        # cofactor path emitted CCD_A1IC4 unchecked at four ribosome targets;
+        # get_component_atom_array returned None and json_parser raised
+        # "Cannot concatenate 'NoneType' with 'AtomArray'" after the model had
+        # loaded -- eight jobs, both arms of all four.
+        unbuildable = sorted({nm for nm in list(kept_multi) + list(kept_ions)
+                              if nm.upper() not in available})
+        if unbuildable:
+            if args.drop_unbuildable_het:
+                for nm in unbuildable:
+                    kept_multi.pop(nm, None)
+                    kept_ions.pop(nm, None)
+                    dropped_het[nm] = dropped_het.get(nm, 0) + 1
+            else:
+                report.append({
+                    "pdb_id": pid,
+                    "status": f"HET_NOT_IN_CCD_CACHE:{unbuildable}",
+                    "est_tokens": 0})
+                continue
 
         het_entries = ([{"ligand": {"ligand": f"CCD_{nm}", "count": n}}
                         for nm, n in sorted(kept_multi.items())]
