@@ -26,6 +26,11 @@ rsync -az --delete "$@" \
   --exclude='/release_data/ccd_cache/' --exclude='/release_data/checkpoints/**.pt' \
   --exclude='/release_data/checkpoints/.download/' \
   --exclude='output/' --exclude='wandb/' --exclude='logs/' --exclude='**/predictions/' --exclude='/runs/' --exclude='/.pushed_rev' \
+  `# Slurm writes %x_%j.out into the SUBMIT directory, which is this mirror. Without` \
+  `# this exclude, --delete destroys the logs of jobs that are still running: it` \
+  `# already silently removed the protein-MSA job's log (379676) mid-experiment,` \
+  `# leaving a COMPLETED job with no record of what it did.` \
+  --exclude='*.out' --exclude='*.err' \
   "$REPO/" "$HOST:$DEST/"
 # The commit the mirror was pushed from, '+dirty' when it had uncommitted changes; jobs record it with their outputs.
 rev=$(git -C "$REPO" rev-parse --short HEAD)
