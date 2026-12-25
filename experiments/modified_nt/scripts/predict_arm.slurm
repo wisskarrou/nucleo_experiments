@@ -28,7 +28,11 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=24
 #SBATCH --hint=nomultithread
-#SBATCH --time=02:00:00
+# 10 h, not 2. A 1450-token job runs 25 samples in 7.5 min, but cost grows with the
+# square of the token count and predict_rna.py serialises the diffusion sample axis
+# above 2560 tokens (update_inference_configs), so a target near the 3840-token
+# budget is a different order of runtime. qos_gpu_h100-t3 allows 20 h.
+#SBATCH --time=10:00:00
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.out
 set -euo pipefail

@@ -1,0 +1,65 @@
+code	n_targets	category	review	reason	ccd_name
+MA6	24	natural	yes	m6,6A; natural in 18S rRNA helix 45	6N-DIMETHYLADENOSINE-5'-MONOPHOSHATE
+PSU	24	natural		pseudouridine; the most abundant RNA modification	PSEUDOURIDINE-5'-MONOPHOSPHATE
+GTP	23	terminal		5'-triphosphate: a transcription start nucleotide	GUANOSINE-5'-TRIPHOSPHATE
+2MG	22	natural		m2G, methylation	2N-METHYLGUANOSINE-5'-MONOPHOSPHATE
+G7M	17	natural		m7G, methylation	N7-METHYL-GUANOSINE-5'-MONOPHOSPHATE
+4OC	17	natural		m4Cm, N4 + 2'-O dimethylation	4N,O2'-METHYLCYTIDINE-5'-MONOPHOSPHATE
+UR3	17	natural		m3U, methylation	3-METHYLURIDINE-5'-MONOPHOSHATE
+5MC	14	natural		m5C, methylation	5-METHYLCYTIDINE-5'-MONOPHOSPHATE
+GDP	11	terminal		5'-diphosphate terminus	GUANOSINE-5'-DIPHOSPHATE
+OMC	10	natural		Cm, 2'-O-methyl	O2'-METHYLYCYTIDINE-5'-MONOPHOSPHATE
+OMG	9	natural		Gm, 2'-O-methyl	O2'-METHYLGUANOSINE-5'-MONOPHOSPHATE
+OMU	8	natural		Um, 2'-O-methyl	O2'-METHYLURIDINE 5'-MONOPHOSPHATE
+F86	7	synthetic		7-deazaadenosine analogue (remdesivir class)	[(2~{R},3~{S},4~{R},5~{R})-5-(4-azanylpyrrolo[2,1-f][1,2,4]triazin-7-y
+LCC	6	synthetic		LNA, 2'-O,4'-C bridged sugar	[(1R,3R,4R,7S)-7-HYDROXY-3-(5-METHYLCYTOSIN-1-YL)-2,5-DIOXABICYCLO[2.2
+LCG	6	synthetic		LNA, 2'-O,4'-C bridged sugar	[(1R,3R,4R,7S)-7-HYDROXY-3-(GUANIN-9-YL)-2,5-DIOXABICYCLO[2.2.1]HEPT-1
+A1CZ2	5	synthetic	yes	5-methyl-5,6-dihydrocytidine	5-methyl-5,6-dihydrocytidine 5'-(dihydrogen phosphate)
+5BU	5	synthetic		5-bromouridine, heavy-atom derivative	5-BROMO-URIDINE-5'-MONOPHOSPHATE
+CCC	5	terminal		2',3'-cyclic phosphate: a chain END	CYTIDINE-5'-PHOSPHATE-2',3'-CYCLIC PHOSPHATE
+1MA	5	natural		m1A, methylation	6-HYDRO-1-METHYLADENOSINE-5'-MONOPHOSPHATE
+SRA	3	synthetic	yes	5'-thio-monophosphate, phosphorothioate	ADENOSINE -5'-THIO-MONOPHOSPHATE
+UFT	3	synthetic		2'-fluoro	2'-deoxy-2'-fluorouridine 5'-(dihydrogen phosphate)
+MIA	3	natural		ms2i6A, hypermodified tRNA position 37	2-METHYLTHIO-N6-ISOPENTENYL-ADENOSINE-5'-MONOPHOSPHATE
+5MU	3	natural		m5U / ribothymidine	5-METHYLURIDINE 5'-MONOPHOSPHATE
+A3P	3	terminal		adenosine 3',5'-diphosphate terminus	ADENOSINE-3'-5'-DIPHOSPHATE
+A1CU1	2	synthetic		2-fluoroadenine, base analogue	(2~{R},3~{R},4~{S},5~{R})-2-(6-azanyl-2-fluoranyl-purin-9-yl)-5-[[oxid
+M7G	2	terminal		m7G diphosphate: a 5' CAP, not an internal position	7N-METHYL-8-HYDROGUANOSINE-5'-DIPHOSPHATE
+UAR	2	synthetic		arabinose sugar	URACIL ARABINOSE-5'-PHOSPHATE
+CBV	2	synthetic		5-bromocytidine, heavy-atom derivative	5-BROMOCYTIDINE 5'-(DIHYDROGEN PHOSPHATE)
+8AZ	2	synthetic		8-aza-nebularine, transition-state analogue	8-aza-nebularine-5'-monophosphate
+LKC	2	synthetic		LNA, 2'-O,4'-C bridged sugar	4-AMINO-1-[(1S,3R,4R,7S)-7-HYDROXY-1-(HYDROXYMETHYL)-2,5-DIOXABICYCLO[
+4SU	2	natural		s4U, enzymatic thiolation	4-THIOURIDINE-5'-MONOPHOSPHATE
+A1I9V	2	natural		m5s2U, mnm5s2U-family tRNA wobble modification	5-METHYL-2-THIO-URIDINE-5'-MONOPHOSPHATE
+A1CAK	2	synthetic		2'-fluoro-arabino + phosphorothioate	2-amino-9-(2-deoxy-2-fluoro-5-O-thiophosphono-alpha-D-arabinofuranosyl
+A2M	2	natural		Am, 2'-O-methyl	2'-O-methyladenosine 5'-(dihydrogen phosphate)
+AF2	2	synthetic		2'-fluoro	2'-deoxy-2'-fluoroadenosine 5'-(dihydrogen phosphate)
+F2T	2	synthetic		2'-fluoro + phosphorothioate	2'-deoxy-2'-fluoro-5'-O-thiophosphonouridine
+GF2	2	synthetic		2'-fluoro	2'-deoxy-2'-fluoroguanosine 5'-(dihydrogen phosphate)
+OKT	2	synthetic		2'-O-methyl + phosphorothioate, therapeutic	2'-O-methyluridine-5'-phosphorothioate
+RFJ	2	synthetic		2'-O-methyl + thiophosphonate, therapeutic	2'-O-methyl-5'-O-thiophosphonoguanosine
+G5J	2	terminal		cap analogue	5'-O-[(S)-hydroxy{[(R)-hydroxy{[(S)-hydroxy(methoxy)phosphoryl]oxy}pho
+B8T	2	natural	yes	m4C; natural in some rRNA, but also a synthetic handle	4-methyl, cytidine-5'-monophosphate
+7MG	2	natural		m7G, methylation	7N-METHYL-8-HYDROGUANOSINE-5'-MONOPHOSPHATE
+8GM	1	damage	yes	8-oxoguanosine: an oxidative lesion, not an installed mark	[(2R,3S,4R,5R)-5-[2-azanyl-6,8-bis(oxidanylidene)-1,7-dihydropurin-9-y
+3DA	1	synthetic		3'-deoxyadenosine (cordycepin), a chain terminator	3'-DEOXYADENOSINE-5'-MONOPHOSPHATE
+0U	1	synthetic		L-uridine, the enantiomer	L-URIDINE-5'-MONOPHOSPHATE
+LCA	1	synthetic		LNA, 2'-O,4'-C bridged sugar	[(1R,3R,4R,7S)-7-HYDROXY-3-(ADENIN-9-YL)-2,5-DIOXABICYCLO[2.2.1]HEPT-1
+A1JD2	1	synthetic		diaminopyrimidine C-nucleoside analogue	[(2~{R},3~{S},4~{R},5~{S})-5-[2,4-bis(azanyl)pyrimidin-5-yl]-3,4-bis(o
+HYJ	1	synthetic		L-RNA, the enantiomer	9-[(2~{R},3~{R},4~{S},5~{R})-3,4-bis(oxidanyl)-5-[[tris(oxidanyl)-$l^{
+23G	1	terminal		2',3'-cyclic phosphate: a chain END	GUANOSINE-5'-PHOSPHATE-2',3'-CYCLIC PHOSPHATE
+6MZ	1	natural		m6A, the mark of the m6A field	N6-METHYLADENOSINE-5'-MONOPHOSPHATE
+T6A	1	natural		t6A, hypermodified tRNA position 37	N-[N-(9-B-D-RIBOFURANOSYLPURIN-6-YL)CARBAMOYL]THREONINE-5'-MONOPHOSPHA
+A1L3O	1	damage	yes	5-hydroxyuridine: an oxidative lesion	5-Hydroxyuridine 5'-phosphate
+T4X	1	synthetic		a small-molecule ligand, not a nucleotide	3-oxidanyl-5-[4-(trifluoromethyloxy)phenyl]benzoic acid
+A1L3P	1	natural		cmnm5U, tRNA wobble modification	5-Carboxymethylaminomethyluridine
+ATP	1	terminal		free nucleotide cofactor	ADENOSINE-5'-TRIPHOSPHATE
+CY5	1	synthetic		a fluorescent dye, and a D-peptide linker at that	[(2S)-2-[(1R)-1-AMINO-2-MERCAPTOETHYL]-4-(4-HYDROXYBENZYL)-5-OXO-2,5-D
+A1CNM	1	synthetic		5-deoxy-4-phosphonooxymethyl L-lyxofuranosyl, xeno sugar	1-{(4xi)-5-deoxy-4-[(phosphonooxy)methyl]-alpha-L-lyxofuranosyl}pyrimi
+A1MC2	1	synthetic		sterol conjugate	[(2~{R},3~{S},4~{R},5~{R})-5-[[(3~{R},5~{S},9~{S},10~{S},13~{R},14~{S}
+A1CNL	1	synthetic		5-deoxy-4-phosphonooxymethyl L-lyxofuranosyl, xeno sugar	9-{(4xi)-5-deoxy-4-[(phosphonooxy)methyl]-alpha-L-lyxofuranosyl}-9H-pu
+A1CAL	1	synthetic		2'-O-methyl-L-arabino + phenylpropynyl phosphotriester	1-(5-O-{(R)-hydroxy[(3-phenylprop-2-yn-1-yl)oxy]phosphoryl}-2-O-methyl
+A1CAM	1	synthetic		2'-O-methyl-L-arabino + phenylpropyl phosphotriester	1-{5-O-[(R)-hydroxy(3-phenylpropoxy)phosphoryl]-2-O-methyl-beta-L-arab
+4AC	1	natural		ac4C, N4-acetylcytidine, installed by NAT10	N(4)-ACETYLCYTIDINE-5'-MONOPHOSPHATE
+I2T	1	synthetic		amino-acid conjugate	(2~{S})-2-azanyl-4-[5-[(2~{S},3~{R},4~{S},5~{R})-3,4-bis(oxidanyl)-5-(
+A1CNT	1	synthetic		altered sugar with 5-methylpyrimidine, TNA-like	[(3R,4R,5R)-4-hydroxy-5-(5-methyl-2,4-dioxo-3,4-dihydropyrimidin-1(2H)

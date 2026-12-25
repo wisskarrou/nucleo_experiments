@@ -246,6 +246,11 @@ def main() -> int:
     ap.add_argument("--sep-sham", type=int, default=SEP_SHAM,
                     help="minimum nt between two shams in the same placement")
     ap.add_argument("--max-tokens", type=int, default=0)
+    ap.add_argument("--band-margin-abs", type=int, default=64,
+                    help="reject a target with any arm within this many tokens of a "
+                         "precision boundary (2560 / 3840)")
+    ap.add_argument("--band-margin-frac", type=float, default=0.03,
+                    help="same, as a fraction of the target's token count")
     ap.add_argument("--no-cofactors", action="store_true",
                     help="omit cofactors and ions (the pre-correction condition)")
     ap.add_argument("--strict-parent", action="store_true",
@@ -385,15 +390,62 @@ def main() -> int:
                     args.min_sep, args.sep_sham)
             shams[k] = per_entity
 
-        # token estimate, with real per-code heavy-atom counts
-        est = 0
-        for s in rna_specs:
-            n_mod_atoms = sum(n_heavy.get(m["modificationType"][4:].upper(), 22)
-                              for m in s["mods"])
-            est += (len(s["sequence"]) - len(s["mods"]) + n_mod_atoms) * s["count"]
-        est += sum(len(p["sequence"]) * p["count"] for p in prot_specs)
-        est += sum(n_heavy.get(nm, 10) * n for nm, n in kept_multi.items())
-        est += sum(kept_ions.values())
+        # ---- token estimate per ARM, and the precision-band check -----------
+        # runner/predict_rna.py:711 update_inference_configs changes the NUMERICAL
+        # PATH by token count: above 2560 it turns off skip_amp.confidence_head and
+        # serialises the diffusion sample axis, above 3840 it also turns off
+        # skip_amp.sample_diffusion. A declared arm carries roughly
+        # (heavy_atoms - 1) extra tokens per modification, so a target sitting near
+        # a boundary can have its DECLARED arm cross it while its PARENT arm does
+        # not -- a change of precision and chunking aligned exactly with the
+        # treatment, which would appear in the contrast as if it were chemistry.
+        # There is no flag to pin the setting, so the fix is to admit only targets
+        # whose every arm lands in the same band.
+        def _tokens(mods_per_entity) -> int:
+            t = 0
+            for s in rna_specs:
+                ms = mods_per_entity.get(s["entity"], []) if mods_per_entity else []
+                n_mod_atoms = sum(n_heavy.get(m["modificationType"][4:].upper(), 22)
+                                  for m in ms)
+                t += (len(s["sequence"]) - len(ms) + n_mod_atoms) * s["count"]
+            t += sum(len(p["sequence"]) * p["count"] for p in prot_specs)
+            t += sum(n_heavy.get(nm, 10) * n for nm, n in kept_multi.items())
+            t += sum(kept_ions.values())
+            return t
+
+        def _band(t: int) -> str:
+            return "low<=2560" if t <= 2560 else ("mid<=3840" if t <= 3840 else "high>3840")
+
+        arm_tokens = {
+            "declared": _tokens({s["entity"]: s["mods"] for s in rna_specs}),
+            "parent": _tokens({}),
+        }
+        for k in range(1, args.placements + 1):
+            if any(shams[k].values()):
+                arm_tokens[f"sham_{k}"] = _tokens(shams[k])
+        est = max(arm_tokens.values())
+        bands = {a: _band(t) for a, t in arm_tokens.items()}
+        # The estimate is close but not exact (9SDF: 1434 estimated, 1450 actual,
+        # +1.1%), so an arm the estimate puts just inside a band can land outside
+        # it in the real run. Refuse anything whose arms come within a margin of a
+        # boundary rather than trust the estimate to the token.
+        margin = max(args.band_margin_abs,
+                     int(args.band_margin_frac * max(arm_tokens.values())))
+        near = [f"{a}={t}" for a, t in sorted(arm_tokens.items())
+                if min(abs(t - 2560), abs(t - 3840)) < margin]
+        if near and len(set(bands.values())) == 1:
+            report.append({
+                "pdb_id": pid,
+                "status": f"NEAR_PRECISION_BOUNDARY(margin={margin}):" + ";".join(near),
+                "est_tokens": max(arm_tokens.values())})
+            continue
+        if len(set(bands.values())) > 1:
+            report.append({
+                "pdb_id": pid,
+                "status": "ARM_PRECISION_BAND_SPLIT:" + ";".join(
+                    f"{a}={t}({bands[a]})" for a, t in sorted(arm_tokens.items())),
+                "est_tokens": est})
+            continue
         if args.max_tokens and est > args.max_tokens:
             report.append({"pdb_id": pid, "status": f"TOO_BIG:{est}", "est_tokens": est})
             continue
@@ -447,6 +499,8 @@ def main() -> int:
                 str(n_mod.get(f"sham_{k}", 0)) for k in range(1, args.placements + 1)),
             "sham_sites": sham_sites,
             "min_sep": args.min_sep, "sep_sham": args.sep_sham,
+            "arm_tokens": ";".join(f"{a}={t}" for a, t in sorted(arm_tokens.items())),
+            "precision_band": sorted(set(bands.values()))[0],
             "cofactors_kept": ";".join(f"{k}x{v}" for k, v in sorted(kept_multi.items())),
             "ions_kept": ";".join(f"{k}x{v}" for k, v in sorted(kept_ions.items())),
             "het_dropped": ";".join(f"{k}x{v}" for k, v in sorted(dropped_het.items())),
@@ -461,7 +515,8 @@ def main() -> int:
     fields = ["pdb_id", "status", "ref_source", "arms", "est_tokens",
               "n_rna_entities", "n_protein_entities", "rna_copies", "protein_copies",
               "rna_len", "prot_len", "n_mod_declared", "n_mod_sham_per_placement",
-              "sham_sites", "min_sep", "sep_sham", "cofactors_kept", "ions_kept", "het_dropped",
+              "sham_sites", "min_sep", "sep_sham", "arm_tokens", "precision_band",
+              "cofactors_kept", "ions_kept", "het_dropped",
               "n_substituted_uncovered", "substituted_positions", "parent_conflict",
               "mod_codes"]
     if args.report:
