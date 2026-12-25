@@ -23,26 +23,47 @@ conda activate /lustre/fswork/projects/rech/wnk/$USER/conda/envs/nucleo
 echo "code=$(cat .pushed_rev)  ost=$($NUCLEO_OST --version 2>&1|head -1)"
 OUT=$SCRATCH/nucleo_runs/modnt_scores
 mkdir -p "$OUT"
-python -u experiments/modified_nt/scripts/per_residue_sweep.py \
-  --runs "$SCRATCH/nucleo_runs" \
-  --targets ${TARGETS:-9s1d 11zj 9j5p 13fn 9sfq 9sdf} \
-  --per-arm "${PERARM:-5}" \
-  ${SHARED_REFS:+--shared-refs "$SHARED_REFS"} \
-  --out "$OUT/per_residue.tsv"
+TARGETS=${TARGETS:-9s1d 11zj 9j5p 13fn 9sfq 9sdf}
+# TAG names this job's output files. Per-target jobs run in parallel and would
+# otherwise all write $OUT/per_residue.tsv over each other.
+TAG=${TAG:-per_residue}
 
-# Shared-atom references: see build_shared_ref.py. Only built when asked, so the
-# raw-reference numbers stay reproducible alongside them.
+# Shared-atom references: see build_shared_ref.py. Built BEFORE the sweep, since
+# the sweep is what consumes them. Only when asked, so the raw-reference numbers
+# stay reproducible alongside them.
 if [ "${SHARED_REF:-0}" = "1" ]; then
   python -u experiments/modified_nt/scripts/build_shared_ref.py \
-    --out "$SCRATCH/nucleo_runs/modnt_scores/shared_refs" \
-    --targets ${TARGETS:-9s1d 11zj 9j5p 13fn 9sfq 9sdf}
+    --out "$OUT/shared_refs" --verify-ost --targets $TARGETS
+fi
+
+# Four references (9SDQ, 9XTC, 9XTD, 9XTE) carry a component OST's compound
+# library knows but gives no one-letter code, and OST refuses the file over its
+# own inconsistency about it. SEQRES_PATCH=1 writes copies OST will load, with a
+# control that the fallback grouping changes no number; point REFS at the result.
+if [ "${SEQRES_PATCH:-0}" = "1" ]; then
+  python -u experiments/modified_nt/scripts/ost_seqres_patch.py \
+    --out "$OUT/ostseqres_refs" --targets $TARGETS \
+    --control "${SEQRES_CONTROL:-9h8g}" --runs "$SCRATCH/nucleo_runs"
+fi
+
+# The per-residue sweep is the slow block; SWEEP=0 runs only the oracle below.
+if [ "${SWEEP:-1}" = "1" ]; then
+  python -u experiments/modified_nt/scripts/per_residue_sweep.py \
+    --runs "$SCRATCH/nucleo_runs" \
+    --targets $TARGETS \
+    --per-arm "${PERARM:-5}" \
+    ${REFS:+--refs "$REFS"} \
+    ${SHARED_REFS:+--shared-refs "$SHARED_REFS"} \
+    ${NOSTEREO:+--no-stereochecks} \
+    --out "$OUT/$TAG.tsv"
 fi
 
 # The shape oracle: the ceiling for any placement-blind method (see shape_oracle.py).
 if [ "${ORACLE:-0}" = "1" ]; then
   python -u experiments/modified_nt/scripts/shape_oracle.py \
     --runs "$SCRATCH/nucleo_runs" \
-    --targets ${TARGETS:-9s1d 11zj 9j5p 13fn 9sfq 9sdf} \
+    --targets $TARGETS \
     --per-arm "${PERARM:-5}" \
-    --out "$SCRATCH/nucleo_runs/modnt_scores/shape_oracle.tsv"
+    ${REFS:+--refs "$REFS"} \
+    --out "$OUT/${TAG}_shape_oracle.tsv"
 fi

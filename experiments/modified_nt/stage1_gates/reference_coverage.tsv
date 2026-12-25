@@ -1,0 +1,17 @@
+target	input_len	modelled	chains	coverage	head_missing	tail_missing	max_internal_gap	passes	reason
+9S1D	62	62	14/14;24/24;24/24	1.0	0	0	0	True	
+11ZJ	41	33	17/23;16/18	0.8049	0	6	0	True	
+9J5P	89	89	89/89	1.0	0	0	0	True	
+13FN	76	71	71/76	0.9342	0	3	2	True	
+9SFQ	172	172	86/86;86/86	1.0	0	0	0	True	
+9SDF	172	172	86/86;86/86	1.0	0	0	0	True	
+9SDQ	498	497	497/498	0.998	1	0	0	True	
+9H8G	1541	1078	1078/1541	0.6995	0	8	455	False	455-residue internal gap
+9H9I	1622	477	456/1541;4/4;17/77	0.2941	930	155	0	False	930 missing at the 5' end
+9H9J	1541	1078	1078/1541	0.6995	0	8	455	False	455-residue internal gap
+9H9L	1541	1078	1078/1541	0.6995	0	8	455	False	455-residue internal gap
+9H9M	1542	456	456/1542	0.2957	930	156	0	False	930 missing at the 5' end
+9H9N	1541	1078	1078/1541	0.6995	0	8	455	False	455-residue internal gap
+9XTC	1542	1176	1176/1542	0.7626	0	8	179	False	179-residue internal gap
+9XTD	1542	1128	1128/1542	0.7315	0	7	268	False	268-residue internal gap
+9XTE	1542	1026	1026/1542	0.6654	0	7	268	False	268-residue internal gap

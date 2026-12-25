@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Per-residue lDDT at modified vs canonical sites, for the arms already on disk.
 
-PROTOTYPE. Uses a subset of each arm's structures (--per-arm) for speed; the
-full sweep is the same code with --per-arm 25.
+--per-arm limits how many of each arm's structures are scored. The structures are
+taken in sorted path order, so a small value is ONE SEED: --per-arm 5 is seed 101
+samples 0-4, not a sample of the five seeds. Use 25 for a result.
 
 Modified sites are identified by RESIDUE NAME IN THE REFERENCE -- any residue in
 an RNA chain whose name is not A/C/G/U. That deliberately avoids mapping the
@@ -10,15 +11,24 @@ input JSON's 1-based basePosition onto the reference's author numbering, which i
 a separate source of error; the reference's own non-canonical names are the
 ground truth for where the modifications are.
 
-Both arms are scored against the SAME, unmodified-reference. For the parent arm
-the modified positions hold a canonical residue while the reference holds the
-modified one, so those residues may be dropped by OST's chemical mapping rather
-than scored. The script reports how many of the modified sites were scored in
-each arm; if the parent arm loses them, the paired comparison at those sites is
-not available and the script says so instead of comparing different residue sets.
+Without --shared-refs both arms are scored against the same intact deposited
+reference, which answers Q1 (modified vs canonical sites, within an arm). With
+--shared-refs each arm is scored against the variant whose naming matches it,
+which answers Q2 (declared vs parent at the same positions); see
+build_shared_ref.py for why Q2 needs that and why it is readable only on the
+no-stereocheck channel.
+
+At a modified position the parent arm holds a canonical residue while the
+reference may hold the modified one, so OST's chemical mapping can drop it rather
+than score it. Means over "the modified sites" are therefore only differenceable
+between arms if the arms scored the SAME sites, which this script checks by
+comparing the residue KEYS each arm scored, not their counts -- one residue
+dropped from each arm nets to zero on a count. A target whose arms disagree is
+marked paired=False, reported, and left out of the by-arm summary.
 """
 
 import argparse
+import csv
 import json
 import re
 import statistics as st
@@ -49,10 +59,12 @@ def ref_sites(ref_path):
     return out
 
 
-def local_lddt(model, ref, tools):
+def local_lddt(model, ref, tools, nostereo=False):
     with tempfile.TemporaryDirectory() as td:
         oj = Path(td) / "o.json"
         flags = list(tools.OST_BASE_FLAGS) + ["--local-lddt"]
+        if nostereo:
+            flags.append("--lddt-no-stereochecks")
         bad = tools.OST_FORBIDDEN.intersection(flags)
         if bad:
             raise RuntimeError(f"forbidden flags {bad}")
@@ -174,18 +186,68 @@ def main():
                          "longer penalised for atoms it was never given. Without "
                          "it, both arms are scored against the raw reference and "
                          "the declared-parent difference is not interpretable.")
+    ap.add_argument("--no-stereochecks", action="store_true",
+                    help="score on the no-stereocheck lDDT channel. Required with "
+                         "--shared-refs: the stereochecked channel validates each "
+                         "residue against the dictionary of whatever it is named, "
+                         "so renaming a residue to its canonical parent changes "
+                         "which residues are REMOVED (not penalised) and the two "
+                         "arms end up averaged over different residue sets. See "
+                         "build_shared_ref.py and CONTEXT.md trap 5.")
     a = ap.parse_args()
 
     from scoring import tools
     tools.assert_environment()
+    channel = "lddt_no_stereochecks" if a.no_stereochecks else "lddt_stereochecked"
+    print(f"channel: {channel}")
+    if a.shared_refs and not a.no_stereochecks:
+        # Not a style preference: with shared references the arms are scored
+        # against differently NAMED copies of the same atoms, and the
+        # stereochecked channel removes a different residue set from each.
+        print("refusing --shared-refs on the stereochecked channel: the two arms "
+              "would be averaged over different residue sets. Pass "
+              "--no-stereochecks, or run without --shared-refs.", file=sys.stderr)
+        return 1
     runs = Path(a.runs)
+    # Targets whose two shared-atom variants do not cover the same residues even
+    # with stereochecks off have no paired contrast at all; build_shared_ref.py
+    # records them rather than letting the arms be averaged over different sets.
+    q2_blocked = {}
+    if a.shared_refs:
+        rp = Path(a.shared_refs) / "shared_ref_report.tsv"
+        if not rp.exists():
+            print(f"no {rp}: run build_shared_ref.py --verify-ost first",
+                  file=sys.stderr)
+            return 1
+        with open(rp) as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                flag = (row.get("q2_usable") or "").strip().lower()
+                if flag == "false":
+                    q2_blocked[row["target"].upper()] = row.get(
+                        "q2_unusable_reason", "")
+                elif flag != "true":
+                    # Blank means the build ran without --verify-ost, so nothing
+                    # established that the two variants cover the same residues.
+                    # Treating that as usable is how an unverified reference gets
+                    # scored.
+                    print(f"{rp}: {row['target']} has no q2_usable verdict; "
+                          f"rebuild with --verify-ost", file=sys.stderr)
+                    return 1
     rows, all_structs = [], []
+    paired_ok, paired_ok_detail = {}, {}
     diag_shown = False
 
     for tgt in a.targets:
-        ref = Path(a.refs) / f"{tgt.upper()}.cif.gz"
-        if not ref.exists():
-            print(f"{tgt}: no reference at {ref}", file=sys.stderr); continue
+        # A SEQRES-reconciled reference (ost_seqres_patch.py) sits beside the
+        # deposited one under its own name, so the table records which was used.
+        ref = None
+        for cand in (Path(a.refs) / f"{tgt.upper()}.cif.gz",
+                     Path(a.refs) / f"{tgt.upper()}.ostseqres.cif"):
+            if cand.exists():
+                ref = cand
+                break
+        if ref is None:
+            print(f"{tgt}: no reference under {a.refs}", file=sys.stderr); continue
         sites = ref_sites(ref)
         ref_mods = sorted({v for v in sites.values() if v not in CANON})
         # modified positions in MODEL numbering, from the declared arm
@@ -204,6 +266,12 @@ def main():
                   file=sys.stderr)
             continue
 
+        if tgt.upper() in q2_blocked:
+            print(f"  skipped for the shared-atom contrast: "
+                  f"{q2_blocked[tgt.upper()]}", file=sys.stderr)
+            continue
+        scored_keys = {arm: set() for arm in a.arms}
+        paired_ok[tgt] = True
         for arm in a.arms:
             ref_for_arm = ref
             if a.shared_refs:
@@ -220,7 +288,8 @@ def main():
             per_struct_mod, per_struct_can, n_mod_scored = [], [], []
             structs = []
             for c in cifs:
-                res, err = local_lddt(c, ref_for_arm, tools)
+                res, err = local_lddt(c, ref_for_arm, tools,
+                                      nostereo=a.no_stereochecks)
                 if res is None:
                     print(f"  {arm}: OST failed on {c.name}: {err}", file=sys.stderr)
                     continue
@@ -232,16 +301,25 @@ def main():
                     return 1
                 m = [v for k, v in flat.items() if k in mod_keys]
                 cc = [v for k, v in flat.items() if k in can_keys]
+                if not cc:
+                    # No canonical residue scored at all: the RNA chains did not
+                    # chem-map. Averaging NaN in turns the whole arm's mean into
+                    # NaN while n_struct still counts the structure.
+                    print(f"  {arm}: no canonical residue scored for {c.name}; "
+                          f"dropped", file=sys.stderr)
+                    continue
                 if m:
                     per_struct_mod.append(st.mean(m))
-                per_struct_can.append(st.mean(cc) if cc else float("nan"))
+                per_struct_can.append(st.mean(cc))
                 n_mod_scored.append(len(m))
+                scored_keys[arm].update(k for k in flat if k in mod_keys)
                 pl = per_residue_plddt(c)
                 pl_m = [v for k, v in pl.items() if k in mod_keys]
                 pl_c = [v for k, v in pl.items() if k in can_keys]
                 conf = confidence_for(c)
                 structs.append({
-                    "target": tgt, "arm": arm, "structure": c.name,
+                    "target": tgt, "arm": arm, "channel": channel,
+                    "reference": Path(ref_for_arm).name, "structure": c.name,
                     "plddt": conf.get("plddt"),
                     "ranking_score": conf.get("ranking_score"),
                     "gpde": conf.get("gpde"),
@@ -257,10 +335,16 @@ def main():
             all_structs.extend(structs)
             if not per_struct_can:
                 continue
+            if len(set(n_mod_scored)) > 1:
+                # Structures within one arm scored different numbers of modified
+                # sites, so this arm's own mean is over a shifting set.
+                print(f"  {arm}: modified sites scored varies across structures "
+                      f"{sorted(set(n_mod_scored))}", file=sys.stderr)
             mm = st.mean(per_struct_mod) if per_struct_mod else None
             cm = st.mean(per_struct_can)
             rows.append({
-                "target": tgt, "arm": arm, "n_struct": len(per_struct_can),
+                "target": tgt, "arm": arm, "channel": channel,
+                "n_struct": len(per_struct_can),
                 "reference": Path(ref_for_arm).name,
                 "n_mod_sites_ref": len(mod_keys),
                 "n_mod_sites_scored": (st.mean(n_mod_scored) if n_mod_scored else 0),
@@ -273,9 +357,40 @@ def main():
                   f"canonical {cm:.4f}  "
                   f"delta {('%+.4f' % (mm - cm)) if mm is not None else 'n/a'}")
 
+        # THE PAIRED CHECK. Both arms are averaged over "the modified sites", so
+        # they have to BE the same sites. Equal counts are not enough: one residue
+        # dropped from each arm nets to zero. This is the check the docstring
+        # promised and the one whose absence let a 12-of-16 parent mean be
+        # differenced against a 16-of-16 declared mean.
+        sets = {arm: ks for arm, ks in scored_keys.items() if ks}
+        if len(sets) == len(a.arms) and len({frozenset(v) for v in sets.values()}) > 1:
+            paired_ok[tgt] = False
+            bits = []
+            for i, x in enumerate(a.arms):
+                for y in a.arms[i + 1:]:
+                    only_x = sorted(sets[x] - sets[y])[:6]
+                    only_y = sorted(sets[y] - sets[x])[:6]
+                    bits.append(f"only in {x} {only_x}; only in {y} {only_y}")
+            paired_ok_detail[tgt] = "; ".join(bits)
+            print(f"  NOT PAIRED: {paired_ok_detail[tgt]}", file=sys.stderr)
+        for r in rows:
+            if r["target"] == tgt:
+                r["paired"] = paired_ok.get(tgt, True)
+        for r in all_structs:
+            if r["target"] == tgt:
+                r["paired"] = paired_ok.get(tgt, True)
+
+    unpaired = sorted(t for t, v in paired_ok.items() if not v)
+    if unpaired:
+        print("\n== modified sites NOT scored over the same residues in both arms ==")
+        for t in unpaired:
+            print(f"  {t}: {paired_ok_detail[t]}")
+        print("  A modified-site mean for these targets is taken over a different\n"
+              "  residue set in each arm, so the arms cannot be differenced. Their\n"
+              "  rows carry paired=False and are excluded from the by-arm summary.")
+
     if not rows:
         print("no rows produced", file=sys.stderr); return 1
-    import csv
     with open(a.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t")
         w.writeheader(); w.writerows(rows)
@@ -332,7 +447,7 @@ def main():
     print("\n== modified - canonical, by arm ==")
     by_arm = defaultdict(list)
     for r in rows:
-        if r["delta_mod_minus_can"] is not None:
+        if r["delta_mod_minus_can"] is not None and r.get("paired", True):
             by_arm[r["arm"]].append(r["delta_mod_minus_can"])
     for arm, v in by_arm.items():
         sd = st.stdev(v) if len(v) > 1 else float("nan")
