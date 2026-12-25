@@ -1,6 +1,6 @@
 # Proposal: rectifying Nucleo's modified nucleotides with RNAcoder's latent space
 
-Status: **for scientific review**, not yet run. Code revision at writing: `v1.0.4-9-g4e4b373`.
+Status: design note, not yet run. Code revision at writing: `v1.0.4-9-g4e4b373`.
 
 ## 1. The question
 
