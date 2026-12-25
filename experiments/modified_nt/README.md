@@ -9,7 +9,7 @@ is not a result).
 ## The question, split
 
 The one-sentence question ("how well does Nucleo do on modified nucleotides?") is three questions.
-The reviewer's decomposition, kept here so the write-up cannot drift between them:
+Decomposed here so the write-up cannot drift between them:
 
 | | Question | Answered by this pilot? |
 |---|---|---|
@@ -170,8 +170,8 @@ inputs/           per-target input JSON, one folder per arm
 
 - `benchmark/scoring` is the metric authority; every derived metric is labelled.
 - `evals/paper_results/` is a reference to verify against, never to overwrite.
-- Reviewed before running by `scientific-reviewer`; its findings are applied above and the ones
-  deliberately not applied are named in the arm table (Q3 is out of scope for the pilot).
+- Design checked before running; the points deliberately not acted on are named in the arm
+  table (Q3 is out of scope for the pilot).
 
 ## The CCD supplement
 

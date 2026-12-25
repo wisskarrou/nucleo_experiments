@@ -63,6 +63,17 @@ if a checkpoint is being inspected).
 - `docs/lsf.md` and `agentic/` launchers are LSF; translate their submit lines to `sbatch`, do not run them.
 - Compute on the scheduler, never on a login node (`AGENTS.md`) — env builds, tests, scoring and relax included.
 
+## What goes in the code, and what does not
+
+- **Commit messages are one line.** No body.
+- **Nothing in a commit message or a code comment refers to this internal setup**: the reviewer
+  subagents below, their findings by id ("review finding F6"), or the skills machinery. The
+  code is read by users of Nucleo; how the work gets made is not part of what is delivered.
+  A reviewer's finding becomes the technical reason in the code's own terms — write "a
+  stereocheck removes a residue with out-of-tolerance bonds instead of penalising it, so a
+  failed graft vanishes from the mean", never "review finding F6". Reasoning longer than one
+  line belongs in a comment or a doc, not a commit body.
+
 ## Reviewer subagents
 
 Three reviewers in `.claude/agents/`, **local to this machine and not tracked in git**. Use them by name with

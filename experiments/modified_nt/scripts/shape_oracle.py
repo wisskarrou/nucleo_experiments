@@ -2,9 +2,8 @@
 """The shape oracle: how much per-residue lDDT a PERFECT internal-geometry fix buys.
 
 This is the gate on the whole RNAcoder steering idea, and it needs no GPU and no
-RNAcoder. The scientific review of PROPOSAL_rnacoder_steer.md (finding F2) made the
-point that settled it: latent steering through an encoder whose pooled output is
-invariant to rigid motion can only reshape a residue internally, never move it. So
+RNAcoder. Latent steering through an encoder whose pooled output is invariant to
+rigid motion can only reshape a residue internally, never move it. So
 the most such a method can ever buy is the lDDT difference between Nucleo's residue
 and a residue with PERFECT internal geometry at Nucleo's placement. If that
 difference is inside the noise, no latent method can produce a detectable result and
@@ -43,6 +42,18 @@ REPO = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(REPO / "benchmark"))
 EXP = Path(__file__).resolve().parent.parent
 CANON = {"A", "C", "G", "U"}
+
+# Backbone and sugar. The superposition is anchored here and these atoms are NEVER
+# grafted, so the covalent links to the flanking residues survive.
+#
+# Grafting a whole residue -- as the first version did -- moves its O3' and P while
+# the neighbours keep Nucleo's coordinates, which breaks the backbone bonds. OST's
+# stereochecked lDDT then REMOVES the residue, and it comes back as exactly 0.000.
+# That is what the first run reported (declared 0.899 -> grafted 0.000 at 9S1D C.18,
+# every atom moved by 0.44 A on average) and it is a measurement artefact of the
+# graft, not a property of the geometry.
+ANCHOR = {"P", "OP1", "OP2", "O1P", "O2P", "O5'", "C5'", "C4'", "O4'",
+          "C3'", "O3'", "C2'", "O2'", "C1'"}
 KEY_RE = re.compile(r"^(?P<ch>.+)\.(?P<num>-?\d+)\.(?P<icode>.*)$")
 
 
@@ -103,10 +114,15 @@ def kabsch(P, Q):
     return R, Qc - R @ Pc
 
 
-def local_lddt(model, ref, tools):
+def local_lddt(model, ref, tools, nostereo: bool = False):
+    """Per-residue lDDT. nostereo=True disables the stereochemistry filter, which
+    otherwise REMOVES a residue with out-of-tolerance bonds instead of penalising
+    it -- turning a failed graft or a failed rectification into an absence."""
     with tempfile.TemporaryDirectory() as td:
         oj = Path(td) / "o.json"
         flags = list(tools.OST_BASE_FLAGS) + ["--local-lddt"]
+        if nostereo:
+            flags.append("--lddt-no-stereochecks")
         p = subprocess.run(
             [tools.OST_BIN, "compare-structures", "-m", str(model), "-r", str(ref),
              "-o", str(oj)] + flags, capture_output=True, text=True, timeout=3600)
@@ -186,6 +202,7 @@ def main():
                 break
 
             base, err = local_lddt(cif, ref_path, tools)
+            base_ns, _ = local_lddt(cif, ref_path, tools, nostereo=True)
             if base is None:
                 print(f"  {cif.name}: OST failed: {err}", file=sys.stderr); continue
 
@@ -200,14 +217,16 @@ def main():
                         continue
                     shared = [at.name for at in mres
                               if rres.find_atom(at.name, "*") is not None]
-                    if len(shared) < 4:
+                    anchor = [n for n in shared if n in ANCHOR]
+                    if len(anchor) < 4:
                         continue
+                    # superpose on the ANCHOR atoms only
                     P = np.array([[rres.find_atom(n, "*").pos.x,
                                    rres.find_atom(n, "*").pos.y,
-                                   rres.find_atom(n, "*").pos.z] for n in shared])
+                                   rres.find_atom(n, "*").pos.z] for n in anchor])
                     Q = np.array([[mres.find_atom(n, "*").pos.x,
                                    mres.find_atom(n, "*").pos.y,
-                                   mres.find_atom(n, "*").pos.z] for n in shared])
+                                   mres.find_atom(n, "*").pos.z] for n in anchor])
                     if mode == "shape":
                         # reference shape -> predicted placement
                         R, t = kabsch(P, Q)
@@ -222,7 +241,12 @@ def main():
                         w = R @ v + t
                         new[at.name] = gemmi.Position(*w)
                     for at in tgt_res:
-                        if at.name in new:
+                        # shape: graft base + modification only, keep the backbone.
+                        # place: the whole residue has to move, so the backbone
+                        # bonds necessarily break -- that variant is only readable
+                        # on the no-stereo channel, and is labelled as such.
+                        if at.name in new and (mode == "place"
+                                               or at.name not in ANCHOR):
                             at.pos = new[at.name]
                     moved += 1
                 with tempfile.TemporaryDirectory() as td:
@@ -230,7 +254,8 @@ def main():
                     g.setup_entities()
                     g.make_mmcif_document().write_file(str(gp))
                     vv, e2 = local_lddt(gp, ref_path, tools)
-                variants[mode] = (vv, moved, e2)
+                    ns, _ = local_lddt(gp, ref_path, tools, nostereo=True)
+                variants[mode] = (vv, moved, e2, ns)
 
             keys = [(c, n) for c, n, _, _ in sites]
             def at_sites(dd):
@@ -240,6 +265,9 @@ def main():
             b, nb = at_sites(base)
             sh, nsh = at_sites(variants["shape"][0])
             pl, npl = at_sites(variants["place"][0])
+            bn, nbn = at_sites(base_ns)
+            shn, nshn = at_sites(variants["shape"][3])
+            pln, npln = at_sites(variants["place"][3])
             rows.append({
                 "target": tgt, "structure": cif.name, "n_sites": len(keys),
                 "declared_at_sites": b, "n_scored_declared": nb,
@@ -247,6 +275,14 @@ def main():
                 "place_oracle": pl, "n_scored_place": npl,
                 "headroom_shape": (None if (sh is None or b is None) else sh - b),
                 "headroom_place": (None if (pl is None or b is None) else pl - b),
+                "declared_nostereo": bn, "shape_nostereo": shn, "place_nostereo": pln,
+                "n_scored_declared_ns": nbn, "n_scored_shape_ns": nshn,
+                "n_scored_place_ns": npln,
+                "headroom_shape_ns": (None if (shn is None or bn is None) else shn - bn),
+                "headroom_place_ns": (None if (pln is None or bn is None) else pln - bn),
+                # F6 gate: a variant scoring fewer sites than declared had residues
+                # REMOVED by the stereocheck, so its mean is over a different set.
+                "equal_n_scored": (nb == nsh == npl),
             })
             print(f"  {cif.name[-28:]:28s} declared {fmt(b)} ({nb}/{len(keys)})  "
                   f"shape {fmt(sh)} ({nsh})  place {fmt(pl)} ({npl})  "
@@ -279,6 +315,18 @@ def main():
               f"{st.mean([r['shape_oracle'] for r in g]):9.4f} "
               f"{st.mean([r['place_oracle'] for r in g]):9.4f} "
               f"{mh:+9.4f} {sd:7.4f}  {verdict}")
+        eq = sum(1 for r in g if r["equal_n_scored"])
+        if eq != len(g):
+            print(f"{'':7s}     WARNING: only {eq}/{len(g)} structures scored the same "
+                  f"number of sites in every variant; stereochecks removed residues, "
+                  f"so those means are over different sets")
+        gn = [r for r in g if r["headroom_shape_ns"] is not None]
+        if gn:
+            print(f"{'':7s} ns  {st.mean([r['declared_nostereo'] for r in gn]):9.4f} "
+                  f"{st.mean([r['shape_nostereo'] for r in gn]):9.4f} "
+                  f"{st.mean([r['place_nostereo'] for r in gn]):9.4f} "
+                  f"{st.mean([r['headroom_shape_ns'] for r in gn]):+9.4f} "
+                  f"{'':7s}  no-stereo channel (place is only readable here)")
     print("\nshape = perfect internal geometry at predicted placement: the CEILING for")
     print("any method whose latent is invariant to rigid motion. place = perfect")
     print("placement with predicted geometry. Scored against the INTACT reference.")
