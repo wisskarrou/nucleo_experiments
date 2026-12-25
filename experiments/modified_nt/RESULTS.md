@@ -15,10 +15,11 @@ two questions about what it does with them.
 > targets the canonical parent placed at the same position shows the *same* deficit or a larger one,
 > so most of what is measured is a property of the position rather than of the chemistry.
 >
-> **Q2 — Small, mixed in sign, and sensitive to how targets are weighted.** Declaring the
-> modification shifts per-residue lDDT by −0.019 per target (95 % CI −0.072 to +0.035), or −0.046
-> site-weighted. These five targets do not show a benefit; they are also too few, and too
-> confounded, to rule one out.
+> **Q2 — Small, and sensitive to how targets are weighted.** Declaring the modification shifts
+> per-residue lDDT by −0.019 per target (95 % CI −0.072 to +0.035), or −0.046 site-weighted. The
+> two arms also differ over the whole structure, so the cleanest estimator subtracts the canonical
+> baseline: **−0.019 site-specific, negative at four of five targets**. These five targets do not
+> show a benefit; they are too few, and too confounded, to rule one out.
 
 ---
 
@@ -139,6 +140,10 @@ What can be said descriptively: four of five targets have a negative Δ on the w
 measure, the exception is a single residue, and the largest single effect (9SFQ, −0.075) is a
 reduction. The direction of the evidence, such as it is, does not favour declaring.
 
+These per-target Δ are uncorrected for the fact that the two arms differ over the whole structure;
+*Whole-structure agreement* below gives the difference-in-differences against each target's own
+canonical residues, which is the better estimator and tells the same story with steadier signs.
+
 ### Splitting the residue: backbone against base
 
 | target | backbone | | | base | | |
@@ -159,6 +164,58 @@ across targets than the whole-residue one.
 chemistry (`T6A`, a hypermodified adenosine with a threonylcarbamoyl group). Its base reconstruction
 is 0.148 declared against 0.064 parent. Both numbers describe a residue that is largely wrong, and
 both come from **one residue in one target**; this is an observation, not a result.
+
+---
+
+## Whole-structure agreement, by arm
+
+Both arms predict the same molecule, so before reading anything local it is worth asking whether
+the two arms differ *globally*. TM is against the deposited structure; pLDDT is the model's mean
+confidence over the structure. All cells n = 25.
+
+| target | TM declared | TM parent | **ΔTM** | pLDDT declared | pLDDT parent | **ΔpLDDT** |
+|---|---|---|---|---|---|---|
+| 9S1D | 0.9100 | 0.8843 | **+0.0257** | 94.97 | 95.89 | −0.92 |
+| 9J5P | 0.7431 | 0.7330 | **+0.0101** | 56.12 | 57.01 | −0.89 |
+| 13FN | 0.6998 | 0.7100 | **−0.0102** | 47.71 | 47.14 | +0.57 |
+| 9SDF | 0.7592 | 0.7922 | **−0.0330** | 49.43 | 50.49 | −1.07 |
+| 9SFQ | 0.7338 | 0.7662 | **−0.0324** | 47.03 | 46.42 | +0.61 |
+| 11ZJ | 0.4070 | 0.4244 | **−0.0174** | 79.63 | 83.33 | −3.70 |
+| 9SDQ | — | — | — | 28.28 | 28.83 | −0.55 |
+| 13FK | 0.1631 | 0.1630 | +0.0001 | — | — | — |
+| 21HP | 0.0672 | 0.0646 | +0.0027 | — | — | — |
+| 21KM | 0.0546 | 0.0580 | −0.0033 | — | — | — |
+| | | mean ΔTM | **−0.0064** | | mean ΔpLDDT | **−0.85** |
+
+**The arms are not globally identical, and the differences are not negligible next to the local
+ones.** At 9SFQ and 9SDF the declared arm is worse over the *whole structure* (ΔTM −0.032, −0.033)
+— the same two targets that carry Table 1's largest negative local Δ. A local effect measured
+against a globally worse prediction is partly that global difference.
+
+pLDDT follows: the declared arm is marginally less confident at five of seven targets, by −0.85 on
+average, and by −3.70 at 11ZJ.
+
+### Controlling for it: difference-in-differences
+
+The canonical residues of the same structures give the global shift directly, so the site-specific
+part of Q2 is (modified Δ) − (canonical Δ), both between arms, on the shared-atom reference:
+
+| target | modified Δ | canonical Δ | **site-specific Δ** |
+|---|---|---|---|
+| 9S1D | +0.0004 | +0.0282 | **−0.0278** |
+| 11ZJ | −0.0268 | −0.0042 | **−0.0226** |
+| 13FN | +0.0417 | +0.0006 | **+0.0410** |
+| 9SFQ | −0.0748 | −0.0173 | **−0.0575** |
+| 9SDF | −0.0337 | −0.0061 | **−0.0276** |
+| | | **mean** | **−0.0189** (95 % CI −0.064 to +0.026) |
+
+The mean barely moves (−0.0189 against −0.0186 uncorrected), but the **signs become more
+consistent**: `− − + − −`, four of five negative, where the uncorrected contrast was `+ − + − −`.
+9S1D flips, because its canonical residues score 0.028 *better* in the declared arm while its
+modified sites score the same — a whole-structure gain that the modified sites did not share.
+
+This is the better of the two estimators, and it does not change the conclusion: the effect is
+small, its interval spans zero, and the one positive target is a single residue.
 
 ---
 
@@ -316,30 +373,23 @@ stereochecked and −0.0846 without, against −0.0769 and −0.0859 for the par
 ## Fold gate: which targets are predictable at all
 
 Run before the per-residue work, to establish that a local failure is local rather than a wrong
-fold. `tm` is blind to this experiment's question and used for nothing else.
+fold. The per-arm TM values are in the table above; the gate's verdicts were:
 
-| target | RNA | mean tm (declared / parent) | verdict |
-|---|---|---|---|
-| 9s1d | 62 nt, RNA-only | 0.910 / 0.884 | usable |
-| 9sfq | tRNA-Tyr + synthetase | 0.725 / 0.767 | usable |
-| 13fn | tRNA + TsaB/TsaD | 0.700 / 0.710 | usable |
-| 11zj | AGO2 RISC | 0.407 / 0.424 | marginal |
-| 13fk | 32 nt + methyltransferase | 0.163 / 0.163 | failed |
-| 21hp | 40 nt + ALKBH5 | 0.067 / 0.065 | failed |
-| 21km | 24 nt + ALKBH5 | 0.055 / 0.058 | failed |
+| verdict | targets | basis |
+|---|---|---|
+| usable | 9S1D (0.91), 9J5P (0.74), 9SDF (0.76), 9SFQ (0.73), 13FN (0.70) | fold correct, local failures are local |
+| marginal | 11ZJ (0.41) | carried into the results, and its numbers should be read with that |
+| failed | 13FK (0.16), 21HP (0.07), 21KM (0.05) | excluded — a local metric inside a wrong complex measures fold error |
 
-Three of seven did not fold; all three are a short RNA bound to a large protein, predicted MSA-free.
-A local metric inside a wrong complex measures fold error, not chemistry, so they are excluded. The
-usable / marginal / failed boundaries were not fixed numerically in advance, and 11ZJ at 0.407 is
-carried as "marginal" and used in the results.
-
-9SDF and 9J5P were gated but have no row above; 9SDQ was never fold-gated.
+All three failures are a short RNA bound to a large protein, predicted MSA-free. The usable /
+marginal / failed boundaries were not fixed numerically in advance. **9SDQ was never fold-gated**,
+and its canonical lDDT of 0.216 is in the range of the excluded targets.
 
 9SFQ and 9SDF fail a global C1′ RMSD gate (10.5 / 11.9 Å) because the model misplaces two identical
 tRNA copies relative to each other, while their `lddt_ost` is 0.79–0.83. lDDT is local and tolerant
-of that; a global superposition is not. **They are not excluded on the RMSD gate** — it is the wrong
-instrument for a multi-copy assembly, and the misplacement is also why their two copies are not
-independent measurements.
+of that; a global superposition is not. **They are not excluded on the RMSD gate** — it is the
+wrong instrument for a multi-copy assembly, and the misplacement is also why their two copies are
+not independent measurements.
 
 ---
 
