@@ -11,7 +11,10 @@ set -euo pipefail
 HOST=${JZ_HOST:-jz2}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 RUN=$1; shift
-SRC=${JZ_RUNS:-$(ssh "$HOST" 'printf %s "$SCRATCH"')/nucleo_runs}/$RUN
+# $SCRATCH comes from the login profile, which a plain `ssh host cmd` does not read: ask a login shell.
+RUNS=${JZ_RUNS:-$(ssh "$HOST" 'bash -lc "printf %s \"\$SCRATCH\""')/nucleo_runs}
+[[ $RUNS == /* && $RUNS != /nucleo_runs ]] || { echo "could not resolve \$SCRATCH on $HOST (got '$RUNS')" >&2; exit 1; }
+SRC=$RUNS/$RUN
 
 mkdir -p "$REPO/runs/$RUN"
 rsync -az "$@" "$HOST:$SRC/" "$REPO/runs/$RUN/"

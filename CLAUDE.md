@@ -21,7 +21,7 @@ one, overwritten on every push.
 
 1. **Write and test here.** Env `nucleo_mac` (`environment-macos.yml`, built with conda; see *Local environment*
    below). Run the CPU tests before anything goes to the cluster.
-2. **Push, then launch there.** `bash scripts/jz/push.sh` mirrors the checkout to `$WORK/nucleo_experiments` on
+2. **Push, then launch there.** `bash scripts/jz/push.sh` mirrors the checkout to `$SCRATCH/nucleo_experiments` on
    Jean Zay, then `ssh jz2` and `sbatch` the job from that directory. Outputs go to
    `$SCRATCH/nucleo_runs/<run_name>`; `bash scripts/jz/pull.sh <run_name>` brings them back into `runs/`
    (git-ignored) for analysis here.
