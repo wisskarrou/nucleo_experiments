@@ -1,0 +1,37 @@
+[
+  {
+    "name": "21km_declared",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "UGGACUGC",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_6MZ",
+              "basePosition": 4
+            }
+          ]
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SQQLQKEEEARKVKSGIRQMRLFSQDECAKIEARIDEVVSRAEKGLYNEHTVDRAPLRNKYFFGEGYTYGAQLQKRGPGQERLYPPGDVDEIPEWVHQLVIQKLVEHRVIPEGFVNSAVINDYQPGGCIVSHVDPIHIFERPIVSVSFFSDSALCFGCKFQFKPIRVSEPVLSLPVRRGSVTVLSGYAADEITHCIRPQDIKERRAVIILRKTRLDAPRL",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_SIN",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "MN",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

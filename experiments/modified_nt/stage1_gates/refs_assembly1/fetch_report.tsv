@@ -1,0 +1,10 @@
+pdb_id	source	n_rna_copies	n_dna_copies	n_protein_copies	n_model_chains	n_residues	het	path
+9S1D	assembly1	3	0	0	3	112	GUN;MG;NA	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/9S1D.cif.gz
+9SFQ	assembly1	2	0	2	4	2202	1PE;MG;PEG;SO4	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/9SFQ.cif.gz
+9SDF	assembly1	2	0	2	4	2054	1PE;AMP;MG;PEG;PGE;SO4;TYR	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/9SDF.cif.gz
+9J5P	assembly1	1	0	2	3	403	SFG	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/9J5P.cif.gz
+13FN	assembly1	1	0	3	4	796	MG	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/13FN.cif.gz
+11ZJ	assembly1	2	0	1	3	480		/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/11ZJ.cif.gz
+13FK	assembly1	1	0	1	2	482	SAO	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/13FK.cif.gz
+21HP	assembly1	1	0	1	2	364	AKG;GOL;MN	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/21HP.cif.gz
+21KM	assembly1	1	0	1	2	290	MN;SIN	/Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs_assembly1/21KM.cif.gz

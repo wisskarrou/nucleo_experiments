@@ -1,0 +1,49 @@
+[
+  {
+    "name": "9s1d_sham_2",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "CCACUGAGAGCUUC",
+          "count": 1
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGCUCUGACCGACCCCCAGCC",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_OMC",
+              "basePosition": 18
+            }
+          ]
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GCUGGGACAACUAGACAUACAGUG",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_OMU",
+              "basePosition": 3
+            }
+          ]
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GUN",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "NA",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

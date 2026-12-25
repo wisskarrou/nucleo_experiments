@@ -1,0 +1,76 @@
+code	buildable	n_atoms	mol_type	one_letter
+0U	True	21	rna	U
+1MA	True	24	rna	A
+23G	True	27	rna	
+2MG	True	25	rna	G
+3DA	True	22	rna	A
+4AC	True	24	rna	N
+4OC	True	23	rna	C
+4SU	True	21	rna	U
+5BU	True	22	rna	U
+5MC	True	22	rna	C
+5MU	True	22	rna	U
+6MZ	True	24	rna	A
+7MG	True	25	rna	G
+8AZ	True	23	rna	
+8GM	True	25	ligand	
+A1CAK	True	24	rna	G
+A1CAL	True	31	rna	U
+A1CAM	True	31	rna	U
+A1CNL	True	24	rna	
+A1CNM	True	22	rna	
+A1CNT	True	21	rna	
+A1CU1	True	24	rna	A
+A1CZ2	True	22	rna	C
+A1I9V	True	22	rna	U
+A1IF9	True	54	ligand	
+A1JD2	True	20	ligand	
+A1L3O	True	22	ligand	
+A1L3P	True	27	ligand	
+A1L89	True	51	ligand	
+A1MC2	True	41	ligand	
+A23	True	26	rna	A
+A2M	True	24	rna	A
+A3P	True	27	rna	A
+ADP	True	27	ligand	
+AF2	True	23	dna	
+ATP	True	31	ligand	
+B4P	True	53	ligand	
+B8T	True	22	rna	C
+BRU	True	21	dna	U
+CBV	True	22	rna	C
+CCC	True	24	rna	C
+CFZ	True	21	dna	
+CY5	True	22	protein	C
+DU	True	20	dna	U
+F2T	True	21	rna	
+F86	True	25	ligand	
+G5J	True	33	ligand	
+G7M	True	25	rna	G
+GDP	True	28	rna	G
+GF2	True	24	dna	
+GTP	True	32	ligand	G
+HSX	True	14	ligand	
+HYJ	True	24	rna	G
+I2T	True	29	rna	
+LCA	True	24	rna	A
+LCC	True	23	rna	N
+LCG	True	25	rna	G
+LKC	True	19	rna	N
+M7G	True	29	ligand	
+MA6	True	25	rna	A
+MIA	True	30	rna	A
+OKT	True	22	dna	U
+OMC	True	22	rna	C
+OMG	True	25	rna	G
+OMU	True	22	rna	U
+PSU	True	21	rna	U
+RFJ	True	25	rna	G
+SRA	True	23	rna	A
+T4N	True	19	ligand	
+T4X	True	21	ligand	
+T6A	True	33	rna	A
+TSN	True	22	ligand	
+UAR	True	21	rna	U
+UFT	True	21	dna	U
+UR3	True	22	rna	U

@@ -1,0 +1,76 @@
+code	n_residues	in_ccd	ccd_type	mol_type	ccd_one_letter	nstd_parent	n_atoms	has_O2prime	scoring_name_maps	b1_buildable	b2_mol_type_rna	b3_parent_canonical	extended_id
+0U	1	True	L-RNA LINKING	rna	U	?	34	True	N	True	True	True	False
+1MA	7	True	RNA LINKING	rna	A	A	40	True	A	True	True	True	False
+23G	1	True	RNA OH 3 prime terminus	rna	?	G	40	True	N	True	True	False	False
+2MG	44	True	RNA LINKING	rna	G	G	41	True	G	True	True	True	False
+3DA	1	True	RNA LINKING	rna	A	DA	36	True	N	True	True	True	False
+4AC	1	True	RNA LINKING	rna	N	C	40	True	N	True	True	False	False
+4OC	17	True	RNA LINKING	rna	C	C	41	True	C	True	True	True	False
+4SU	2	True	RNA LINKING	rna	U	U	34	True	U	True	True	True	False
+5BU	25	True	RNA LINKING	rna	U	U	34	True	U	True	True	True	False
+5MC	28	True	RNA LINKING	rna	C	C	38	True	C	True	True	True	False
+5MU	4	True	RNA LINKING	rna	U	U	37	True	U	True	True	True	False
+6MZ	3	True	RNA LINKING	rna	A	A	40	True	A	True	True	True	False
+7MG	2	True	RNA LINKING	rna	G	G	43	True	G	True	True	True	False
+8AZ	2	True	RNA linking	rna	?	?	37	True	N	True	True	False	False
+8GM	1	True	NON-POLYMER	ligand	?	?	39	True	N	True	False	False	False
+A1CAK	2	True	RNA linking	rna	?	G	37	False	N	True	True	False	True
+A1CAL	1	True	RNA linking	rna	?	U	52	True	N	True	True	False	True
+A1CAM	1	True	RNA linking	rna	?	U	56	True	N	True	True	False	True
+A1CNL	6	True	RNA linking	rna	?	?	40	True	N	True	True	False	True
+A1CNM	3	True	RNA linking	rna	?	?	37	True	N	True	True	False	True
+A1CNT	14	True	RNA linking	rna	?	?	36	True	N	True	True	False	True
+A1CU1	3	True	RNA linking	rna	?	A	37	True	N	True	True	False	True
+A1CZ2	5	True	RNA linking	rna	C	C	40	True	N	True	True	True	True
+A1I9V	2	True	RNA linking	rna	U	U	37	True	N	True	True	True	True
+A1IF9	1	True	non-polymer	ligand	?	?	82	False	N	True	False	False	True
+A1JD2	1	True	non-polymer	ligand	?	?	35	True	N	True	False	False	True
+A1L3O	1	True	non-polymer	ligand	?	?	35	True	N	True	False	False	True
+A1L3P	1	True	non-polymer	ligand	?	?	45	True	N	True	False	False	True
+A1L89	4	True	non-polymer	ligand	?	?	78	False	N	True	False	False	True
+A1MC2	6	True	non-polymer	ligand	?	?	96	True	N	True	False	False	True
+A23	22	True	RNA LINKING	rna	A	A	39	True	N	True	True	True	False
+A2M	4	True	RNA LINKING	rna	A	A	40	True	N	True	True	True	False
+A3P	3	True	RNA LINKING	rna	A	A	42	True	N	True	True	True	False
+ADP	4	True	NON-POLYMER	ligand	?	A	42	True	N	True	False	False	False
+AF2	6	True	DNA LINKING	dna	?	DA	36	False	N	True	False	False	False
+ATP	2	True	NON-POLYMER	ligand	?	?	47	True	N	True	False	False	False
+B4P	2	True	NON-POLYMER	ligand	?	?	81	False	N	True	False	False	False
+B8T	3	True	RNA linking	rna	C	C	38	True	N	True	True	True	False
+BRU	2	True	DNA LINKING	dna	U	DU	33	False	U	True	False	True	False
+CBV	16	True	RNA LINKING	rna	C	C	35	True	N	True	True	True	False
+CCC	5	True	RNA LINKING	rna	C	C	37	True	C	True	True	True	False
+CFZ	16	True	DNA LINKING	dna	?	DC	34	False	N	True	False	False	False
+CY5	1	True	D-PEPTIDE LINKING	protein	C	?	39	False	N	True	False	True	False
+DU	1	True	DNA LINKING	dna	U	?	33	False	U	True	False	True	False
+F2T	2	True	RNA linking	rna	?	U	33	False	N	True	True	False	False
+F86	17	True	RNA linking	rna	?	?	39	True	N	True	True	False	False
+G5J	2	True	NON-POLYMER	ligand	?	?	51	True	N	True	False	False	False
+G7M	18	True	RNA LINKING	rna	G	G	42	True	N	True	True	True	False
+GDP	17	True	RNA LINKING	rna	G	G	43	True	G	True	True	True	False
+GF2	4	True	DNA linking	dna	?	DG	37	False	N	True	False	False	False
+GTP	39	True	NON-POLYMER	ligand	G	G	48	True	N	True	False	True	False
+HSX	3	True	D-saccharide, alpha linking	ligand	?	RIB	25	False	N	True	False	False	False
+HYJ	1	True	L-RNA linking	rna	G	G	37	True	N	True	True	True	False
+I2T	1	True	RNA linking	rna	?	?	51	True	N	True	True	False	False
+LCA	1	True	RNA LINKING	rna	A	A	38	True	N	True	True	True	False
+LCC	38	True	RNA LINKING	rna	N	?	39	True	N	True	True	False	False
+LCG	14	True	RNA LINKING	rna	G	DG	39	True	N	True	True	True	False
+LKC	4	True	RNA LINKING	rna	N	?	34	True	N	True	True	False	False
+M7G	11	True	NON-POLYMER	ligand	?	?	47	True	N	True	False	False	False
+MA6	53	True	RNA LINKING	rna	A	A	43	True	A	True	True	True	False
+MIA	3	True	RNA LINKING	rna	A	A	54	True	A	True	True	True	False
+OKT	2	True	DNA linking	dna	U	DU	37	False	N	True	False	True	False
+OMC	20	True	RNA LINKING	rna	C	C	38	True	C	True	True	True	False
+OMG	21	True	RNA LINKING	rna	G	G	41	True	G	True	True	True	False
+OMU	12	True	RNA LINKING	rna	U	U	37	True	U	True	True	True	False
+PSU	49	True	RNA LINKING	rna	U	U	34	True	U	True	True	True	False
+RFJ	4	True	RNA linking	rna	G	G	41	True	N	True	True	True	False
+SRA	9	True	RNA LINKING	rna	A	A	37	True	N	True	True	True	False
+T4N	8	True	non-polymer	ligand	?	?	35	False	N	True	False	False	False
+T4X	2	True	non-polymer	ligand	?	?	30	False	N	True	False	False	False
+T6A	1	True	RNA LINKING	rna	A	A	54	True	N	True	True	True	False
+TSN	2	True	NON-POLYMER	ligand	?	?	44	False	N	True	False	False	False
+UAR	2	True	RNA LINKING	rna	U	U	34	True	N	True	True	True	False
+UFT	24	True	DNA LINKING	dna	U	DU	33	False	N	True	False	True	False
+UR3	17	True	RNA LINKING	rna	U	U	37	True	U	True	True	True	False

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "9sdf_parent",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGGCAGGUGCCCGAGUGGCCAAAGGGGACGGUCUGUAAAACCGUUGGCGUAUGCCUUCGCUGGUUCGAAUCCAGCCCUGCCCACCA",
+          "count": 2
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MAGTGHTPEEALALLKRGAEEIVPEEELLAKLKEGRPLTVKLGADPTRPDLHLGHAVVLRKMRQFQELGHKVVLIIGDFTGMIGDPSGRSKTRPPLTLEETRENAKTYVAQAGKILRQEPHLFELRYNSEWLEGLTFKEVVRLTSLMTVAQMLEREDFKKRYEAGIPISLHELLYPFAQAYDSVAIRADVEMGGTDQRFNLLVGREVQRAYGQSPQVCFLMPLLVGLDGREKMSKSLDNYIGLTEPPEAMFKKLMRVPDPLLPSYFRLLTDLEEEEIEALLKAGPVPAHRVLARLLTAAYALPQIPPRIDRAFYESLGYAWEAFGRDKEAGPEEVRRAEARYDEVAKGGIPEEIPEVTIPASELKEGRIWVARLFTLAGLTPSNAEARRLIQNRGLRLDGEVLTDPMLQVDLSRPRILQRGKDRFVRVRLSD",
+          "count": 2
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_AMP",
+          "count": 2
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_TYR",
+          "count": 2
+        }
+      },
+      {
+        "ion": {
+          "ion": "MG",
+          "count": 2
+        }
+      }
+    ]
+  }
+]

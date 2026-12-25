@@ -1,0 +1,31 @@
+[
+  {
+    "name": "13fk_declared",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GCAGCCGCCGCGGUAA",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_G7M",
+              "basePosition": 10
+            }
+          ]
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GSHMLEGITEEKIREAEELIKRGYSEKKLRARLGKDWELIAEIARARIRAKDKFSRSDLWMDMEGLRYATHEVVAKYRAERLKEFGVESIADVSCGIGIQLIFYAMKVERAYGIDIDPLKIEFARRNAEKYGVSNIEFINADSLSPETVERVDAEVVFSDPARPPEAPERDLEGLLPSPLKIYEAYKKKTRAFIFDLPPQMKREKVPWKGEFEYIDLFGALNRLTFYTEPLARAERSAVILPAGARLESDPSLEDIVEWADRPGDYLYEIPQSIDYADLINELFHRLPVEARMLLREKRRVLATGDEPIKSPYLKRTYSVVGVLPFHPVRINDFLRKEGFGRATLRISVPESEYWRIRKKIEENLRGERRAFVFKVGEKAVIAEEL",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_SAO",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

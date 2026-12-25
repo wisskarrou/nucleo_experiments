@@ -1,0 +1,147 @@
+data_T4X
+# 
+_chem_comp.id                                    T4X 
+_chem_comp.name                                  "3-oxidanyl-5-[4-(trifluoromethyloxy)phenyl]benzoic acid" 
+_chem_comp.type                                  non-polymer 
+_chem_comp.pdbx_type                             HETAIN 
+_chem_comp.formula                               "C14 H9 F3 O4" 
+_chem_comp.mon_nstd_parent_comp_id               ? 
+_chem_comp.pdbx_synonyms                         ? 
+_chem_comp.pdbx_formal_charge                    0 
+_chem_comp.pdbx_initial_date                     2022-12-20 
+_chem_comp.pdbx_modified_date                    2024-01-05 
+_chem_comp.pdbx_ambiguous_flag                   N 
+_chem_comp.pdbx_release_status                   REL 
+_chem_comp.pdbx_replaced_by                      ? 
+_chem_comp.pdbx_replaces                         ? 
+_chem_comp.formula_weight                        298.214 
+_chem_comp.one_letter_code                       ? 
+_chem_comp.three_letter_code                     T4X 
+_chem_comp.pdbx_model_coordinates_details        ? 
+_chem_comp.pdbx_model_coordinates_missing_flag   N 
+_chem_comp.pdbx_ideal_coordinates_details        Corina 
+_chem_comp.pdbx_ideal_coordinates_missing_flag   N 
+_chem_comp.pdbx_model_coordinates_db_code        8C1M 
+_chem_comp.pdbx_subcomponent_list                ? 
+_chem_comp.pdbx_processing_site                  PDBE 
+# 
+loop_
+_chem_comp_atom.comp_id 
+_chem_comp_atom.atom_id 
+_chem_comp_atom.alt_atom_id 
+_chem_comp_atom.type_symbol 
+_chem_comp_atom.charge 
+_chem_comp_atom.pdbx_align 
+_chem_comp_atom.pdbx_aromatic_flag 
+_chem_comp_atom.pdbx_leaving_atom_flag 
+_chem_comp_atom.pdbx_stereo_config 
+_chem_comp_atom.pdbx_backbone_atom_flag 
+_chem_comp_atom.pdbx_n_terminal_atom_flag 
+_chem_comp_atom.pdbx_c_terminal_atom_flag 
+_chem_comp_atom.model_Cartn_x 
+_chem_comp_atom.model_Cartn_y 
+_chem_comp_atom.model_Cartn_z 
+_chem_comp_atom.pdbx_model_Cartn_x_ideal 
+_chem_comp_atom.pdbx_model_Cartn_y_ideal 
+_chem_comp_atom.pdbx_model_Cartn_z_ideal 
+_chem_comp_atom.pdbx_component_atom_id 
+_chem_comp_atom.pdbx_component_comp_id 
+_chem_comp_atom.pdbx_ordinal 
+T4X C10 C1  C 0 1 Y N N N N N 35.148 -0.705 -8.472  -2.487 0.683  0.002  C10 T4X 1  
+T4X C13 C2  C 0 1 Y N N N N N 35.953 1.989  -4.469  1.635  1.747  0.007  C13 T4X 2  
+T4X C20 C3  C 0 1 Y N N N N N 37.001 -0.186 -4.600  2.237  -0.582 0.006  C20 T4X 3  
+T4X C21 C4  C 0 1 Y N N N N N 36.266 -0.448 -5.757  0.903  -0.930 0.012  C21 T4X 4  
+T4X O01 O1  O 0 1 N N N N N N 36.282 -2.339 -10.469 -6.179 1.037  -0.007 O01 T4X 5  
+T4X C02 C5  C 0 1 N N N N N N 35.105 -2.006 -10.673 -4.876 1.380  -0.007 C02 T4X 6  
+T4X O03 O2  O 0 1 N N N N N N 34.396 -2.373 -11.636 -4.556 2.551  -0.014 O03 T4X 7  
+T4X C04 C6  C 0 1 Y N N N N N 34.449 -1.072 -9.621  -3.836 0.330  0.002  C04 T4X 8  
+T4X C05 C7  C 0 1 Y N N N N N 33.136 -0.618 -9.768  -4.202 -1.017 0.010  C05 T4X 9  
+T4X C06 C8  C 0 1 Y N N N N N 32.560 0.203  -8.792  -3.226 -2.001 0.019  C06 T4X 10 
+T4X O07 O3  O 0 1 N N N N N N 31.270 0.654  -8.941  -3.585 -3.312 0.027  O07 T4X 11 
+T4X C08 C9  C 0 1 Y N N N N N 33.274 0.582  -7.653  -1.885 -1.651 0.019  C08 T4X 12 
+T4X C09 C10 C 0 1 Y N N N N N 34.592 0.133  -7.502  -1.512 -0.308 0.011  C09 T4X 13 
+T4X C11 C11 C 0 1 Y N N N N N 35.363 0.475  -6.297  -0.075 0.063  0.004  C11 T4X 14 
+T4X C12 C12 C 0 1 Y N N N N N 35.226 1.690  -5.622  0.299  1.405  0.007  C12 T4X 15 
+T4X C14 C13 C 0 1 Y N N N N N 36.844 1.043  -3.954  2.607  0.756  0.004  C14 T4X 16 
+T4X O15 O4  O 0 1 N N N N N N 37.574 1.314  -2.796  3.922  1.096  -0.002 O15 T4X 17 
+T4X C16 C14 C 0 1 N N N N N N 38.690 2.163  -2.927  4.869  0.026  -0.005 C16 T4X 18 
+T4X F17 F1  F 0 1 N N N N N N 39.440 1.773  -3.949  4.689  -0.760 1.138  F17 T4X 19 
+T4X F18 F2  F 0 1 N N N N N N 39.412 2.047  -1.830  4.679  -0.762 -1.146 F18 T4X 20 
+T4X F19 F3  F 0 1 N N N N N N 38.341 3.415  -3.080  6.166  0.550  -0.012 F19 T4X 21 
+T4X H1  H1  H 0 1 N N N N N N 36.150 -1.080 -8.327  -2.200 1.724  -0.008 H1  T4X 22 
+T4X H2  H2  H 0 1 N N N N N N 35.828 2.943  -3.979  1.926  2.788  0.005  H2  T4X 23 
+T4X H3  H3  H 0 1 N N N N N N 37.684 -0.925 -4.208  2.995  -1.351 0.004  H3  T4X 24 
+T4X H4  H4  H 0 1 N N N N N N 36.399 -1.398 -6.254  0.616  -1.972 0.014  H4  T4X 25 
+T4X H5  H5  H 0 1 N N N N N N 36.571 -2.922 -11.161 -6.822 1.758  -0.013 H5  T4X 26 
+T4X H6  H6  H 0 1 N N N N N N 32.563 -0.902 -10.638 -5.246 -1.293 0.010  H6  T4X 27 
+T4X H7  H7  H 0 1 N N N N N N 31.035 1.195  -8.196  -3.687 -3.697 -0.854 H7  T4X 28 
+T4X H8  H8  H 0 1 N N N N N N 32.818 1.210  -6.902  -1.127 -2.421 0.026  H8  T4X 29 
+T4X H9  H9  H 0 1 N N N N N N 34.533 2.424  -6.006  -0.456 2.177  0.010  H9  T4X 30 
+# 
+loop_
+_chem_comp_bond.comp_id 
+_chem_comp_bond.atom_id_1 
+_chem_comp_bond.atom_id_2 
+_chem_comp_bond.value_order 
+_chem_comp_bond.pdbx_aromatic_flag 
+_chem_comp_bond.pdbx_stereo_config 
+_chem_comp_bond.pdbx_ordinal 
+T4X O03 C02 DOUB N N 1  
+T4X C02 O01 SING N N 2  
+T4X C02 C04 SING N N 3  
+T4X C05 C04 DOUB Y N 4  
+T4X C05 C06 SING Y N 5  
+T4X C04 C10 SING Y N 6  
+T4X O07 C06 SING N N 7  
+T4X C06 C08 DOUB Y N 8  
+T4X C10 C09 DOUB Y N 9  
+T4X C08 C09 SING Y N 10 
+T4X C09 C11 SING N N 11 
+T4X C11 C21 DOUB Y N 12 
+T4X C11 C12 SING Y N 13 
+T4X C21 C20 SING Y N 14 
+T4X C12 C13 DOUB Y N 15 
+T4X C20 C14 DOUB Y N 16 
+T4X C13 C14 SING Y N 17 
+T4X C14 O15 SING N N 18 
+T4X F17 C16 SING N N 19 
+T4X F19 C16 SING N N 20 
+T4X C16 O15 SING N N 21 
+T4X C16 F18 SING N N 22 
+T4X C10 H1  SING N N 23 
+T4X C13 H2  SING N N 24 
+T4X C20 H3  SING N N 25 
+T4X C21 H4  SING N N 26 
+T4X O01 H5  SING N N 27 
+T4X C05 H6  SING N N 28 
+T4X O07 H7  SING N N 29 
+T4X C08 H8  SING N N 30 
+T4X C12 H9  SING N N 31 
+# 
+loop_
+_pdbx_chem_comp_descriptor.comp_id 
+_pdbx_chem_comp_descriptor.type 
+_pdbx_chem_comp_descriptor.program 
+_pdbx_chem_comp_descriptor.program_version 
+_pdbx_chem_comp_descriptor.descriptor 
+T4X InChI            InChI                1.06  "InChI=1S/C14H9F3O4/c15-14(16,17)21-12-3-1-8(2-4-12)9-5-10(13(19)20)7-11(18)6-9/h1-7,18H,(H,19,20)" 
+T4X InChIKey         InChI                1.06  GTYQGKSQYCEYBH-UHFFFAOYSA-N                                                                         
+T4X SMILES_CANONICAL CACTVS               3.385 "OC(=O)c1cc(O)cc(c1)c2ccc(OC(F)(F)F)cc2"                                                            
+T4X SMILES           CACTVS               3.385 "OC(=O)c1cc(O)cc(c1)c2ccc(OC(F)(F)F)cc2"                                                            
+T4X SMILES_CANONICAL "OpenEye OEToolkits" 2.0.7 "c1cc(ccc1c2cc(cc(c2)O)C(=O)O)OC(F)(F)F"                                                            
+T4X SMILES           "OpenEye OEToolkits" 2.0.7 "c1cc(ccc1c2cc(cc(c2)O)C(=O)O)OC(F)(F)F"                                                            
+# 
+_pdbx_chem_comp_identifier.comp_id           T4X 
+_pdbx_chem_comp_identifier.type              "SYSTEMATIC NAME" 
+_pdbx_chem_comp_identifier.program           "OpenEye OEToolkits" 
+_pdbx_chem_comp_identifier.program_version   2.0.7 
+_pdbx_chem_comp_identifier.identifier        "3-oxidanyl-5-[4-(trifluoromethyloxy)phenyl]benzoic acid" 
+# 
+loop_
+_pdbx_chem_comp_audit.comp_id 
+_pdbx_chem_comp_audit.action_type 
+_pdbx_chem_comp_audit.date 
+_pdbx_chem_comp_audit.processing_site 
+T4X "Create component" 2022-12-20 PDBE 
+T4X "Initial release"  2024-01-10 RCSB 
+# 

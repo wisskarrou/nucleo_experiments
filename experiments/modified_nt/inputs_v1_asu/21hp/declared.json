@@ -1,0 +1,25 @@
+[
+  {
+    "name": "21hp_declared",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "UGGACUGC",
+          "count": 5,
+          "modifications": [
+            {
+              "modificationType": "CCD_MA6",
+              "basePosition": 4
+            }
+          ]
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SQQLQKEEEARKVKSGIRQMRLFSQDECAKIEARIDEVVSRAEKGLYNEHTVDRAPLRNKYFFGEGYTYGAQLQKRGPGQERLYPPGDVDEIPEWVHQLVIQKLVEHRVIPEGFVNSAVINDYQPGGCIVSHVDPIHIFERPIVSVSFFSDSALCFGCKFQFKPIRVSEPVLSLPVRRGSVTVLSGYAADEITHCIRPQDIKERRAVIILRKTRLDAPRL",
+          "count": 5
+        }
+      }
+    ]
+  }
+]

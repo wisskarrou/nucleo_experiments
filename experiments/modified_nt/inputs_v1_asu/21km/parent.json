@@ -1,0 +1,19 @@
+[
+  {
+    "name": "21km_parent",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "UGGACUGC",
+          "count": 3
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SQQLQKEEEARKVKSGIRQMRLFSQDECAKIEARIDEVVSRAEKGLYNEHTVDRAPLRNKYFFGEGYTYGAQLQKRGPGQERLYPPGDVDEIPEWVHQLVIQKLVEHRVIPEGFVNSAVINDYQPGGCIVSHVDPIHIFERPIVSVSFFSDSALCFGCKFQFKPIRVSEPVLSLPVRRGSVTVLSGYAADEITHCIRPQDIKERRAVIILRKTRLDAPRL",
+          "count": 3
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "name": "9sdf_sham_1",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGGCAGGUGCCCGAGUGGCCAAAGGGGACGGUCUGUAAAACCGUUGGCGUAUGCCUUCGCUGGUUCGAAUCCAGCCCUGCCCACCA",
+          "count": 2,
+          "modifications": [
+            {
+              "modificationType": "CCD_1MA",
+              "basePosition": 14
+            },
+            {
+              "modificationType": "CCD_A1I9V",
+              "basePosition": 44
+            },
+            {
+              "modificationType": "CCD_2MG",
+              "basePosition": 47
+            },
+            {
+              "modificationType": "CCD_4SU",
+              "basePosition": 50
+            },
+            {
+              "modificationType": "CCD_PSU",
+              "basePosition": 57
+            },
+            {
+              "modificationType": "CCD_OMC",
+              "basePosition": 77
+            },
+            {
+              "modificationType": "CCD_MIA",
+              "basePosition": 86
+            }
+          ]
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MAGTGHTPEEALALLKRGAEEIVPEEELLAKLKEGRPLTVKLGADPTRPDLHLGHAVVLRKMRQFQELGHKVVLIIGDFTGMIGDPSGRSKTRPPLTLEETRENAKTYVAQAGKILRQEPHLFELRYNSEWLEGLTFKEVVRLTSLMTVAQMLEREDFKKRYEAGIPISLHELLYPFAQAYDSVAIRADVEMGGTDQRFNLLVGREVQRAYGQSPQVCFLMPLLVGLDGREKMSKSLDNYIGLTEPPEAMFKKLMRVPDPLLPSYFRLLTDLEEEEIEALLKAGPVPAHRVLARLLTAAYALPQIPPRIDRAFYESLGYAWEAFGRDKEAGPEEVRRAEARYDEVAKGGIPEEIPEVTIPASELKEGRIWVARLFTLAGLTPSNAEARRLIQNRGLRLDGEVLTDPMLQVDLSRPRILQRGKDRFVRVRLSD",
+          "count": 2
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_AMP",
+          "count": 2
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_TYR",
+          "count": 2
+        }
+      },
+      {
+        "ion": {
+          "ion": "MG",
+          "count": 2
+        }
+      }
+    ]
+  }
+]

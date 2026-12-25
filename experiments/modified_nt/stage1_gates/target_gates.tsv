@@ -1,0 +1,155 @@
+pdb_id	composition	resolution	load_status	n_res_loaded	n_mod_deposited	n_mod_loaded	n_mod_dropped_no_O2prime	dropped_codes	n_resolving_to_N	coverage_if_N_dropped	verdict	precheck	mod_codes
+9gzm	complex	3.40	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		1						BLOCKED		GTP:1
+9gzn	complex	3.50	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		1						BLOCKED		GTP:1
+9gzo	complex	3.15	OK	3	1	1	0		0	1.0000	ok		GTP:1
+9r95	complex	3.20	OK	3	1	1	0		0	1.0000	ok		GTP:1
+9ukt	complex	2.77	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		1						BLOCKED		A1IF9:1
+9pvu	complex	3.31	OK	10	1	1	0		0	1.0000	ok		8GM:1
+9ydk	rna_only	1.12	OK	12	1	1	0		0	1.0000	ok		A1CU1:1
+9lou	complex	3.36	OK	24	1	1	0		0	1.0000	ok		GTP:1
+9r96	complex	3.10	OK	3	2	2	0		0	1.0000	ok		3DA:1;GTP:1
+9ebt	complex	2.36	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		A23:2
+9ofb	complex	2.68	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		A23:2
+9on7	complex	1.79	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		ADP:2
+9ong	complex	1.89	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		B4P:2
+9oph	complex	1.66	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		A1L89:2
+9ofd	complex	2.86	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		A23:2
+9w2k	complex	1.80	OK	24	1	0	1	DU:1	0	1.0000	BLOCKED		DU:1
+9luv	complex	2.90	OK	6	2	2	0		0	1.0000	ok		OMG:2
+9ond	complex	2.16	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		ADP:2
+9oqb	complex	2.04	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		2						BLOCKED		A1L89:2
+9p6p	complex	1.95	OK	8	2	2	0		0	1.0000	ok		M7G:2
+9xxi	complex	3.15	OK	6	1	1	0		0	1.0000	ok		M7G:1
+9z3d	complex	2.96	OK	24	1	1	0		0	1.0000	ok		A1CZ2:1
+9ydj	rna_only	1.30	OK	12	2	2	0		0	1.0000	ok		A1CU1:2
+36ll	rna_only	1.35	OK	16	2	2	0		0	1.0000	ok		0U:1;LCA:1
+21tl	complex	2.70	OK	30	1	1	0		0	1.0000	ok		F86:1
+9rb4	rna_only	1.00	OK	27	2	2	0		1	0.9630	ok		A1JD2:1;HYJ:1
+9tcg	rna_only	2.52	OK	29	2	2	0		0	1.0000	ok		5BU:2
+13fk	complex	2.05	OK	24	2	2	0		0	1.0000	ok		G7M:2
+9l8f	rna_only	2.51	OK	57	1	1	0		0	1.0000	ok		GDP:1
+9x99	rna_only	2.80	OK	57	1	1	0		0	1.0000	ok		GDP:1
+9xan	rna_only	2.44	OK	57	1	1	0		0	1.0000	ok		GTP:1
+9xaq	rna_only	2.50	OK	57	1	1	0		0	1.0000	ok		GTP:1
+9shx	complex	2.40	OK	60	1	1	0		0	1.0000	ok		23G:1
+11zj	complex	3.29	OK	33	2	2	0		0	1.0000	ok		OMU:1;SRA:1
+21km	complex	2.26	OK	13	3	3	0		0	1.0000	ok		6MZ:3
+9vsn	rna_only	3.10	OK	46	2	2	0		0	1.0000	ok		5BU:2
+9pyw	complex	3.10	OK	58	1	1	0		0	1.0000	ok		UAR:1
+9pyz	complex	3.10	OK	58	1	1	0		0	1.0000	ok		UAR:1
+9xxh	complex	2.88	OK	12	2	0	2	M7G:2	0	1.0000	BLOCKED		M7G:2
+21th	complex	2.23	OK	22	2	2	0		0	1.0000	ok		F86:2
+9ofe	complex	2.68	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		4						BLOCKED		A23:4
+9v4v	rna_only	3.12	OK	71	1	1	0		0	1.0000	ok		GTP:1
+9v4z	rna_only	2.74	OK	71	1	1	0		0	1.0000	ok		GTP:1
+9xe6	complex	3.09	OK	46	1	0	1	CFZ:1	0	1.0000	BLOCKED		CFZ:1
+21ti	complex	2.22	OK	19	2	2	0		0	1.0000	ok		F86:2
+21tj	complex	2.03	OK	17	2	2	0		0	1.0000	ok		F86:2
+21tk	complex	1.90	OK	23	2	2	0		0	1.0000	ok		F86:2
+9xxg	complex	2.84	OK	16	2	0	2	M7G:2	0	1.0000	BLOCKED		M7G:2
+29fb	complex	3.10	OK	74	1	1	0		0	1.0000	BLOCKED	RAISED PrepError: DUPLICATE_RESIDUE_KEY: B/20 twice	5MC:1
+32yk	complex	3.00	OK	72	1	1	0		0	1.0000	BLOCKED	RAISED PrepError: DUPLICATE_RESIDUE_KEY: B/20 twice	5MC:1
+13fn	complex	3.20	OK	71	1	1	0		0	1.0000	ok		T6A:1
+22mw	rna_only	2.04	OK	76	1	1	0		0	1.0000	ok		GTP:1
+9j5o	complex	3.04	OK	71	1	1	0		0	1.0000	ok		A1L3O:1
+9z2n	complex	2.57	OK	75	1	1	0		0	1.0000	ok		A1CZ2:1
+9z2o	complex	2.66	OK	56	1	1	0		0	1.0000	ok		A1CZ2:1
+9z2w	complex	3.10	OK	67	1	1	0		0	1.0000	ok		A1CZ2:1
+9z2u	complex	3.00	OK	74	1	1	0		0	1.0000	ok		A1CZ2:1
+9yrd	rna_only	2.60	OK	10	4	2	2	T4X:2	0	1.0000	ok		CBV:2;T4X:2
+44cn	complex	2.82	OK	6	2	0	2	M7G:2	0	1.0000	BLOCKED		M7G:2
+9xxf	complex	2.70	OK	16	2	0	2	M7G:2	0	1.0000	BLOCKED		M7G:2
+10fb	complex	3.01	OK	84	1	0	1	HSX:1	0	1.0000	BLOCKED		HSX:1
+9op3	complex	2.59	OK	63	2	1	1	UFT:1	0	1.0000	ok		8AZ:1;UFT:1
+9lku	rna_only	2.74	OK	65	2	2	0		0	1.0000	ok		CCC:1;GDP:1
+9lkw	rna_only	2.28	OK	65	2	2	0		0	1.0000	ok		CCC:1;GDP:1
+9uw0	rna_only	1.97	OK	65	2	2	0		0	1.0000	ok		CCC:1;GTP:1
+9o47	rna_only	1.60	OK	12	4	0	4	BRU:2;TSN:2	0	1.0000	BLOCKED		BRU:2;TSN:2
+9v51	rna_only	3.23	OK	71	2	2	0		0	1.0000	ok		CCC:1;GTP:1
+9lkv	rna_only	2.13	OK	73	2	2	0		0	1.0000	ok		CCC:1;GDP:1
+9s1d	rna_only	2.60	OK	62	3	3	0		0	1.0000	ok		1MA:1;OMC:1;OMU:1
+9sap	complex	2.90	OK	28	3	3	0		0	1.0000	ok		F86:3
+9sao	complex	2.90	OK	28	3	3	0		0	1.0000	ok		F86:3
+9j5p	complex	3.18	OK	89	2	2	0		0	1.0000	ok		A1L3P:1;MIA:1
+8zxe	complex	2.70	OK	6	6	6	0		0	1.0000	ok		OMG:2;SRA:4
+8zxf	complex	2.70	OK	6	6	6	0		0	1.0000	ok		OMG:2;SRA:4
+9q1j	complex	2.81	OK	56	2	0	2	F86:2	0	1.0000	BLOCKED		F86:2
+9mmw	complex	2.36	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		6						BLOCKED		A23:6
+9ofc	complex	3.17	PrepError: INPUT_TOO_SHORT: /Users/wissam/nucleo/experiments/modified_nt/stage1_gates/refs/		6						BLOCKED		A23:6
+21hp	complex	2.10	OK	31	5	5	0		0	1.0000	ok		MA6:5
+9x9o	rna_only	2.53	OK	114	2	2	0		0	1.0000	ok		GDP:2
+9imm	complex	3.22	OK	104	2	2	0		0	1.0000	ok		ATP:2
+9one	complex	3.50	OK	122	2	1	1	CY5:1	0	1.0000	ok		8AZ:1;CY5:1
+9q0j	rna_only	2.00	OK	48	6	6	0		0	1.0000	ok		5BU:3;A1CNM:3
+9e5h	rna_only	2.80	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5i	rna_only	1.42	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5m	rna_only	1.39	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5o	rna_only	1.36	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5p	rna_only	2.36	OK	152	2	2	0		0	1.0000	ok		GDP:2
+9e5q	rna_only	1.36	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5r	rna_only	2.34	OK	152	2	2	0		0	1.0000	ok		GDP:2
+9e5s	rna_only	2.55	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5t	rna_only	2.19	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5l	rna_only	1.43	OK	152	2	2	0		0	1.0000	ok		GTP:2
+9e5j	rna_only	2.35	OK	152	2	2	0		0	1.0000	ok		GDP:2
+9elr	rna_only	2.20	OK	152	2	2	0		0	1.0000	ok		GTP:2
+12cj	rna_only	2.93	OK	154	2	2	0		0	1.0000	ok		GTP:2
+22mx	rna_only	2.90	OK	154	2	2	0		0	1.0000	ok		GTP:2
+36lc	rna_only	2.18	OK	28	8	8	0		0	1.0000	ok		LCC:6;LCG:2
+36lm	rna_only	1.42	OK	28	8	8	0		0	1.0000	ok		LCC:6;LCG:2
+9ol2	rna_only	1.53	OK	28	8	8	0		0	1.0000	ok		LCC:4;LCG:2;LKC:2
+9ol3	rna_only	1.56	OK	28	8	8	0		0	1.0000	ok		LCC:4;LCG:2;LKC:2
+9yd3	rna_only	1.59	OK	30	8	8	0		0	1.0000	ok		LCC:6;LCG:2
+21et	rna_only	2.80	OK	78	6	6	0		6	0.9231	ok		A1MC2:6
+9ebv	rna_only	2.52	OK	162	2	2	0		0	1.0000	ok		GDP:2
+9ec4	rna_only	2.85	OK	162	2	2	0		0	1.0000	ok		GDP:2
+10fc	complex	2.72	OK	168	2	0	2	HSX:2	0	1.0000	BLOCKED		HSX:2
+9nh5	complex	2.82	OK	49	5	0	5	A2M:1;OMC:3;OMU:1	0	1.0000	BLOCKED		A2M:1;OMC:3;OMU:1
+9nh6	complex	2.82	OK	49	5	0	5	A2M:1;OMC:3;OMU:1	0	1.0000	BLOCKED		A2M:1;OMC:3;OMU:1
+9ott	complex	3.44	OK	97	6	0	6	CFZ:2;UFT:4	0	1.0000	BLOCKED		CFZ:2;UFT:4
+9sdf	complex	1.90	OK	85	8	8	0		0	1.0000	ok		1MA:1;2MG:1;4SU:1;A1I9V:1;MIA:1;OMC:1;PSU:2
+9sfq	complex	1.89	OK	86	8	8	0		0	1.0000	ok		1MA:1;2MG:1;4SU:1;A1I9V:1;MIA:1;OMC:1;PSU:2
+9ze0	complex	3.43	OK	79	11	11	0		0	1.0000	ok		OMC:3;PSU:8
+9ze2	complex	3.26	OK	69	11	11	0		0	1.0000	ok		OMC:3;PSU:8
+9q0i	rna_only	1.80	OK	96	12	12	0		0	1.0000	ok		5BU:6;A1CNL:6
+9e5k	rna_only	1.90	OK	304	4	4	0		0	1.0000	ok		GTP:4
+9yre	rna_only	1.54	OK	48	16	0	16	5BU:8;T4N:8	0	1.0000	BLOCKED		5BU:8;T4N:8
+9obd	complex	2.02	OK	4	21	4	15	A1CAK:1;A2M:1;AF2:3;F2T:1;GF2:2;OKT:1;OMC:1;OMU:2;UFT:3	0	1.0000	ok		A1CAK:1;A1CAL:1;A2M:1;AF2:3;F2T:1;GF2:2;OKT:1;OMC:1;OMG:3;OMU:2;RFJ:2;UFT:3
+9obe	complex	2.30	OK	4	21	4	15	A1CAK:1;A2M:1;AF2:3;F2T:1;GF2:2;OKT:1;OMC:1;OMU:2;UFT:3	0	1.0000	ok		A1CAK:1;A1CAM:1;A2M:1;AF2:3;F2T:1;GF2:2;OKT:1;OMC:1;OMG:3;OMU:2;RFJ:2;UFT:3
+36le	rna_only	1.73	OK	52	20	20	0		0	1.0000	ok		5BU:4;LCC:12;LCG:4
+9if7	complex	2.70	OK	332	1	19	0		18	0.9458	ok		PSU:1
+9if8	complex	2.80	OK	319	1	19	0		18	0.9436	ok		PSU:1
+9t74	complex	3.46	OK	25	26	0	26	CFZ:13;UFT:13	0	1.0000	BLOCKED		CFZ:13;UFT:13
+9sdq	complex	3.20	OK	497	6	6	0		0	1.0000	ok		4AC:1;I2T:1;OMC:1;OMG:2;OMU:1
+9q3c	rna_only	1.40	OK	112	28	28	0		0	1.0000	ok		A1CNT:14;CBV:14
+9xtt	complex	2.92	OK	283	1	1	0		0	1.0000	ok		G5J:1
+9xu3	complex	3.00	OK	346	1	1	0		0	1.0000	ok		G5J:1
+9rov	complex	3.10	OK	949	3	3	0		0	1.0000	ok		5MU:1;MA6:2
+9h51	complex	3.10	OK	925	3	3	0		0	1.0000	ok		5MU:1;MA6:2
+9h54	complex	3.00	OK	801	5	0	5	5MC:1;5MU:1;B8T:1;MA6:2	0	1.0000	BLOCKED		5MC:1;5MU:1;B8T:1;MA6:2
+9ojm	complex	2.50	OK	1030	5	5	0		0	1.0000	ok		5MC:1;5MU:1;B8T:1;MA6:2
+9xte	complex	2.24	OK	1026	2	2	0		0	1.0000	ok		G7M:1;PSU:1
+9pzg	complex	2.42	OK	1532	3	3	0		0	1.0000	ok		B8T:1;MA6:2
+9xtd	complex	2.26	OK	1128	5	5	0		0	1.0000	ok		2MG:1;G7M:1;MA6:2;PSU:1
+9evt	complex	2.27	OK	1560	6	6	0		0	1.0000	ok		2MG:1;4OC:1;G7M:1;MA6:2;UR3:1
+9xtc	complex	2.10	OK	1176	7	7	0		0	1.0000	ok		2MG:1;4OC:1;G7M:1;MA6:2;PSU:1;UR3:1
+9sx2	complex	2.08	OK	1534	8	8	0		0	1.0000	ok		4OC:1;5MC:2;G7M:1;MA6:2;PSU:1;UR3:1
+9t0z	complex	2.87	OK	1535	8	8	0		0	1.0000	ok		2MG:2;4OC:1;5MC:1;G7M:1;MA6:2;UR3:1
+9trv	complex	2.28	OK	1610	6	6	0		0	1.0000	ok		2MG:1;4OC:1;G7M:1;MA6:2;UR3:1
+9trs	complex	2.55	OK	1619	6	6	0		0	1.0000	ok		2MG:1;4OC:1;G7M:1;MA6:2;UR3:1
+47tq	complex	2.68	OK	1519	11	11	0		0	1.0000	ok		2MG:3;4OC:1;5MC:2;A3P:1;MA6:2;PSU:1;UR3:1
+9h8g	complex	2.09	OK	1078	11	8	0		0	1.0000	ok		2MG:3;4OC:1;5MC:2;G7M:1;MA6:2;PSU:1;UR3:1
+9h9j	complex	3.20	OK	1078	11	8	0		0	1.0000	ok		2MG:3;4OC:1;5MC:2;G7M:1;MA6:2;PSU:1;UR3:1
+9h9l	complex	3.20	OK	1078	11	8	0		0	1.0000	ok		2MG:3;4OC:1;5MC:2;G7M:1;MA6:2;PSU:1;UR3:1
+9h9n	complex	3.10	OK	1078	11	8	0		0	1.0000	ok		2MG:3;4OC:1;5MC:2;G7M:1;MA6:2;PSU:1;UR3:1
+47wo	complex	2.68	OK	1519	11	11	0		0	1.0000	ok		2MG:3;4OC:1;5MC:2;A3P:1;MA6:2;PSU:1;UR3:1
+47ww	complex	2.76	OK	1519	11	11	0		0	1.0000	ok		2MG:3;4OC:1;5MC:2;A3P:1;MA6:2;PSU:1;UR3:1
+9h9m	complex	3.10	OK	456	11	3	6	4OC:1;G7M:1;MA6:2;PSU:1;UR3:1	0	1.0000	ok		2MG:3;4OC:1;5MC:2;G7M:1;MA6:2;PSU:1;UR3:1
+9t61	complex	3.06	OK	1552	8	8	0		0	1.0000	ok		2MG:2;4OC:1;5MC:1;G7M:1;MA6:2;UR3:1
+9pr4	complex	2.77	OK	1630	8	8	0		0	1.0000	ok		1MA:2;2MG:1;OMG:2;OMU:1;PSU:2
+9pra	complex	2.83	OK	1630	8	8	0		0	1.0000	ok		1MA:2;2MG:1;OMG:2;OMU:1;PSU:2
+9trt	complex	3.05	OK	1681	6	6	0		0	1.0000	ok		2MG:1;4OC:1;G7M:1;MA6:2;UR3:1
+9h9i	complex	3.20	OK	477	11	3	6	4OC:1;G7M:1;MA6:2;PSU:1;UR3:1	0	1.0000	ok		2MG:3;4OC:1;5MC:2;G7M:1;MA6:2;PSU:1;UR3:1
+31ky	complex	2.65	OK	4457	10	32	0		0	1.0000	ok		2MG:3;5MC:2;7MG:1;MA6:2;OMC:1;PSU:1
+31kt	complex	3.00	OK	1075	5	5	0		0	1.0000	ok		OMC:1;PSU:4
+31ku	complex	2.70	OK	434	10	10	0		0	1.0000	ok		7MG:1;OMG:3;OMU:1;PSU:5

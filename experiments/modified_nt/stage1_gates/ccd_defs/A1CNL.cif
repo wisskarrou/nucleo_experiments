@@ -1,0 +1,175 @@
+data_A1CNL
+# 
+_chem_comp.id                                    A1CNL 
+_chem_comp.name                                  "9-{(4xi)-5-deoxy-4-[(phosphonooxy)methyl]-alpha-L-lyxofuranosyl}-9H-purin-6-amine" 
+_chem_comp.type                                  "RNA linking" 
+_chem_comp.pdbx_type                             ATOMN 
+_chem_comp.formula                               "C11 H16 N5 O7 P" 
+_chem_comp.mon_nstd_parent_comp_id               ? 
+_chem_comp.pdbx_synonyms                         ? 
+_chem_comp.pdbx_formal_charge                    0 
+_chem_comp.pdbx_initial_date                     2025-08-14 
+_chem_comp.pdbx_modified_date                    2026-10-08 
+_chem_comp.pdbx_ambiguous_flag                   N 
+_chem_comp.pdbx_release_status                   REL 
+_chem_comp.pdbx_replaced_by                      ? 
+_chem_comp.pdbx_replaces                         ? 
+_chem_comp.formula_weight                        361.248 
+_chem_comp.one_letter_code                       ? 
+_chem_comp.three_letter_code                     A1CNL 
+_chem_comp.pdbx_model_coordinates_details        ? 
+_chem_comp.pdbx_model_coordinates_missing_flag   N 
+_chem_comp.pdbx_ideal_coordinates_details        Corina 
+_chem_comp.pdbx_ideal_coordinates_missing_flag   N 
+_chem_comp.pdbx_model_coordinates_db_code        9Q0I 
+_chem_comp.pdbx_subcomponent_list                ? 
+_chem_comp.pdbx_processing_site                  RCSB 
+_chem_comp.pdbx_pcm                              ? 
+_chem_comp.pdbx_comp_type                        ? 
+# 
+loop_
+_chem_comp_atom.comp_id 
+_chem_comp_atom.atom_id 
+_chem_comp_atom.alt_atom_id 
+_chem_comp_atom.type_symbol 
+_chem_comp_atom.charge 
+_chem_comp_atom.pdbx_align 
+_chem_comp_atom.pdbx_aromatic_flag 
+_chem_comp_atom.pdbx_leaving_atom_flag 
+_chem_comp_atom.pdbx_stereo_config 
+_chem_comp_atom.pdbx_n_terminal_atom_flag 
+_chem_comp_atom.pdbx_backbone_atom_flag 
+_chem_comp_atom.pdbx_c_terminal_atom_flag 
+_chem_comp_atom.model_Cartn_x 
+_chem_comp_atom.model_Cartn_y 
+_chem_comp_atom.model_Cartn_z 
+_chem_comp_atom.pdbx_model_Cartn_x_ideal 
+_chem_comp_atom.pdbx_model_Cartn_y_ideal 
+_chem_comp_atom.pdbx_model_Cartn_z_ideal 
+_chem_comp_atom.pdbx_component_atom_id 
+_chem_comp_atom.pdbx_component_comp_id 
+_chem_comp_atom.pdbx_ordinal 
+A1CNL C6     C1  C 0 1 Y N N N N N 0.428  31.301 69.944 -5.134 -1.453 -0.002 C6    A1CNL 1  
+A1CNL N3     N1  N 0 1 Y N N N N N -0.145 34.059 69.711 -3.945 0.872  -0.746 N3    A1CNL 2  
+A1CNL N1     N2  N 0 1 Y N N N N N -0.789 31.752 69.568 -5.834 -0.437 -0.498 N1    A1CNL 3  
+A1CNL C5     C2  C 0 1 Y N N N N N 1.415  32.262 70.233 -3.744 -1.303 0.140  C5    A1CNL 4  
+A1CNL C2     C3  C 0 1 Y N N N N N -0.997 33.067 69.491 -5.244 0.689  -0.856 C2    A1CNL 5  
+A1CNL C4     C4  C 0 1 Y N N N N N 1.056  33.579 70.063 -3.165 -0.085 -0.256 C4    A1CNL 6  
+A1CNL P      P1  P 0 1 N N N N N N 6.733  34.213 72.763 4.703  -1.109 -0.053 P     A1CNL 7  
+A1CNL OP1    O1  O 0 1 N N N N N N 7.404  35.091 73.770 5.741  -0.175 0.434  OP1   A1CNL 8  
+A1CNL OP3    O2  O 0 1 N N N N N N 6.275  32.871 73.210 4.366  -2.184 1.097  OP2   A1CNL 9  
+A1CNL "O5'"  O3  O 0 1 N N N N N N 5.425  34.966 72.207 3.370  -0.285 -0.424 "O5'" A1CNL 10 
+A1CNL "C5'"  C5  C 0 1 N N N N N N 5.494  36.341 71.797 2.710  0.583  0.499  "C5'" A1CNL 11 
+A1CNL "C4'"  C6  C 0 1 N N R N N N 4.105  36.803 71.423 1.484  1.204  -0.173 "C4'" A1CNL 12 
+A1CNL C24    C7  C 0 1 N N N N N N 4.230  38.290 71.122 1.895  1.881  -1.482 C24   A1CNL 13 
+A1CNL "O4'"  O4  O 0 1 N N N N N N 3.650  36.082 70.249 0.501  0.187  -0.433 "O4'" A1CNL 14 
+A1CNL "C1'"  C8  C 0 1 N N R N N N 2.265  35.775 70.367 -0.795 0.803  -0.275 "C1'" A1CNL 15 
+A1CNL "C2'"  C9  C 0 1 N N R N N N 1.736  36.485 71.616 -0.611 1.720  0.962  "C2'" A1CNL 16 
+A1CNL "O2'"  O5  O 0 1 N N N N N N 1.206  37.776 71.380 -1.545 2.801  0.939  "O2'" A1CNL 17 
+A1CNL "C3'"  C10 C 0 1 N N S N N N 3.007  36.561 72.466 0.836  2.237  0.770  "C3'" A1CNL 18 
+A1CNL "O3'"  O6  O 0 1 N N N N N N 3.019  37.587 73.463 0.829  3.531  0.165  "O3'" A1CNL 19 
+A1CNL N9     N3  N 0 1 Y N N N N N 2.159  34.318 70.408 -1.820 -0.211 -0.016 N9    A1CNL 20 
+A1CNL C8     C11 C 0 1 Y N N N N N 3.142  33.394 70.729 -1.612 -1.453 0.506  C8    A1CNL 21 
+A1CNL N7     N4  N 0 1 Y N N N N N 2.743  32.144 70.639 -2.742 -2.092 0.596  N7    A1CNL 22 
+A1CNL N6     N5  N 0 1 N N N N N N 0.625  29.995 70.024 -5.761 -2.629 0.370  N6    A1CNL 23 
+A1CNL H2     H1  H 0 1 N N N N N N -1.997 33.365 69.211 -5.850 1.489  -1.254 H1    A1CNL 24 
+A1CNL HOP3   H3  H 0 1 N N N N N N 6.486  32.754 74.129 3.691  -2.830 0.847  H3    A1CNL 25 
+A1CNL "H5''" H4  H 0 1 N N N N N N 6.162  36.436 70.928 2.395  0.013  1.373  H4    A1CNL 26 
+A1CNL "H5'"  H5  H 0 1 N N N N N N 5.879  36.955 72.624 3.394  1.373  0.808  H5    A1CNL 27 
+A1CNL H6     H6  H 0 1 N N N N N N 4.576  38.819 72.022 2.347  1.144  -2.146 H6    A1CNL 28 
+A1CNL H7     H7  H 0 1 N N N N N N 4.955  38.440 70.308 1.015  2.310  -1.961 H7    A1CNL 29 
+A1CNL H9     H8  H 0 1 N N N N N N 3.250  38.686 70.818 2.616  2.671  -1.271 H8    A1CNL 30 
+A1CNL "H1'"  H9  H 0 1 N N N N N N 1.720  36.157 69.491 -1.051 1.391  -1.156 H9    A1CNL 31 
+A1CNL "H2'"  H10 H 0 1 N N N N N N 0.999  35.841 72.118 -0.701 1.149  1.886  H10   A1CNL 32 
+A1CNL "HO2'" H11 H 0 1 N N N N N N 0.900  38.148 72.199 -2.471 2.521  0.965  H11   A1CNL 33 
+A1CNL "H3'"  H12 H 0 1 N N N N N N 3.177  35.580 72.933 1.361  2.263  1.725  H12   A1CNL 34 
+A1CNL "HO3'" H13 H 0 1 N N N N N N 2.333  37.420 74.099 0.432  4.220  0.715  H13   A1CNL 35 
+A1CNL H8     H14 H 0 1 N N N N N N 4.142  33.675 71.025 -0.651 -1.849 0.799  H14   A1CNL 36 
+A1CNL H62    H15 H 0 1 N N N N N N -0.216 29.515 69.776 -5.240 -3.362 0.735  H15   A1CNL 37 
+A1CNL H61    H16 H 0 1 N N N N N N 1.357  29.729 69.397 -6.721 -2.721 0.267  H16   A1CNL 38 
+A1CNL OP2    OP3 O 0 1 N Y N N N N 7.732  34.109 71.496 5.242  -1.876 -1.362 OP3   A1CNL 39 
+A1CNL HOP2   H2  H 0 1 N N N N N N 8.514  34.620 71.666 6.044  -2.394 -1.212 H2    A1CNL 40 
+# 
+loop_
+_chem_comp_bond.comp_id 
+_chem_comp_bond.atom_id_1 
+_chem_comp_bond.atom_id_2 
+_chem_comp_bond.value_order 
+_chem_comp_bond.pdbx_aromatic_flag 
+_chem_comp_bond.pdbx_stereo_config 
+_chem_comp_bond.pdbx_ordinal 
+A1CNL C2    N1     DOUB Y N 1  
+A1CNL C2    N3     SING Y N 2  
+A1CNL N1    C6     SING Y N 3  
+A1CNL N3    C4     DOUB Y N 4  
+A1CNL C6    N6     SING N N 5  
+A1CNL C6    C5     DOUB Y N 6  
+A1CNL C4    C5     SING Y N 7  
+A1CNL C4    N9     SING Y N 8  
+A1CNL C5    N7     SING Y N 9  
+A1CNL "O4'" "C1'"  SING N N 10 
+A1CNL "O4'" "C4'"  SING N N 11 
+A1CNL "C1'" N9     SING N N 12 
+A1CNL "C1'" "C2'"  SING N N 13 
+A1CNL N9    C8     SING Y N 14 
+A1CNL N7    C8     DOUB Y N 15 
+A1CNL C24   "C4'"  SING N N 16 
+A1CNL "O2'" "C2'"  SING N N 17 
+A1CNL "C4'" "C5'"  SING N N 18 
+A1CNL "C4'" "C3'"  SING N N 19 
+A1CNL "C2'" "C3'"  SING N N 20 
+A1CNL "C5'" "O5'"  SING N N 21 
+A1CNL "O5'" P      SING N N 22 
+A1CNL "C3'" "O3'"  SING N N 23 
+A1CNL P     OP3    SING N N 24 
+A1CNL P     OP1    DOUB N N 25 
+A1CNL C2    H2     SING N N 26 
+A1CNL OP3   HOP3   SING N N 27 
+A1CNL "C5'" "H5''" SING N N 28 
+A1CNL "C5'" "H5'"  SING N N 29 
+A1CNL C24   H6     SING N N 30 
+A1CNL C24   H7     SING N N 31 
+A1CNL C24   H9     SING N N 32 
+A1CNL "C1'" "H1'"  SING N N 33 
+A1CNL "C2'" "H2'"  SING N N 34 
+A1CNL "O2'" "HO2'" SING N N 35 
+A1CNL "C3'" "H3'"  SING N N 36 
+A1CNL "O3'" "HO3'" SING N N 37 
+A1CNL C8    H8     SING N N 38 
+A1CNL N6    H62    SING N N 39 
+A1CNL N6    H61    SING N N 40 
+A1CNL P     OP2    SING N N 41 
+A1CNL OP2   HOP2   SING N N 42 
+# 
+loop_
+_pdbx_chem_comp_descriptor.comp_id 
+_pdbx_chem_comp_descriptor.type 
+_pdbx_chem_comp_descriptor.program 
+_pdbx_chem_comp_descriptor.program_version 
+_pdbx_chem_comp_descriptor.descriptor 
+A1CNL SMILES           ACDLabs              14.52   "O=P(O)(O)OCC1(C)OC(n2cnc3c(N)ncnc32)C(O)C1O"                                                                                                                             
+A1CNL InChI            InChI                1.06    "InChI=1S/C11H16N5O7P/c1-11(2-22-24(19,20)21)7(18)6(17)10(23-11)16-4-15-5-8(12)13-3-14-9(5)16/h3-4,6-7,10,17-18H,2H2,1H3,(H2,12,13,14)(H2,19,20,21)/t6-,7+,10-,11-/m1/s1" 
+A1CNL InChIKey         InChI                1.06    QKAUVVGTUHYDQN-LRMGWDNHSA-N                                                                                                                                               
+A1CNL SMILES_CANONICAL CACTVS               3.385   "C[C@]1(CO[P](O)(O)=O)O[C@H]([C@H](O)[C@@H]1O)n2cnc3c(N)ncnc23"                                                                                                           
+A1CNL SMILES           CACTVS               3.385   "C[C]1(CO[P](O)(O)=O)O[CH]([CH](O)[CH]1O)n2cnc3c(N)ncnc23"                                                                                                                
+A1CNL SMILES_CANONICAL "OpenEye OEToolkits" 3.1.0.0 "C[C@]1([C@H]([C@H]([C@@H](O1)n2cnc3c2ncnc3N)O)O)COP(=O)(O)O"                                                                                                             
+A1CNL SMILES           "OpenEye OEToolkits" 3.1.0.0 "CC1(C(C(C(O1)n2cnc3c2ncnc3N)O)O)COP(=O)(O)O"                                                                                                                             
+# 
+loop_
+_pdbx_chem_comp_identifier.comp_id 
+_pdbx_chem_comp_identifier.type 
+_pdbx_chem_comp_identifier.program 
+_pdbx_chem_comp_identifier.program_version 
+_pdbx_chem_comp_identifier.identifier 
+A1CNL "SYSTEMATIC NAME" ACDLabs              14.52   "9-{(4xi)-5-deoxy-4-[(phosphonooxy)methyl]-alpha-L-lyxofuranosyl}-9H-purin-6-amine"                                  
+A1CNL "SYSTEMATIC NAME" "OpenEye OEToolkits" 3.1.0.0 "[(2~{R},3~{S},4~{R},5~{R})-5-(6-aminopurin-9-yl)-2-methyl-3,4-bis(oxidanyl)oxolan-2-yl]methyl dihydrogen phosphate" 
+# 
+loop_
+_pdbx_chem_comp_audit.comp_id 
+_pdbx_chem_comp_audit.action_type 
+_pdbx_chem_comp_audit.date 
+_pdbx_chem_comp_audit.processing_site 
+A1CNL "Create component" 2025-08-14 RCSB 
+A1CNL "Initial release"  2026-04-29 RCSB 
+A1CNL "Modify atom id"   2026-10-08 PDBE 
+# 

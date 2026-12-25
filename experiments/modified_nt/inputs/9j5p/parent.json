@@ -1,0 +1,25 @@
+[
+  {
+    "name": "9j5p_parent",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GCCGGGGUGGUGGAAUUGGCAGACACACAGGACUUAAAAUCCUGCGGUAGGUGACUACCGUGCCGGUUCAAGUCCGGCCCUCGGCACCA",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MGSHHHHHHGSNIVALHVVLYQPEIPANTGNIARTCAATNTTLHLIRPLGFSTDDKMLKRAGLDYWEFVNVVYHDSLEELFEAYKKGKFFFITKFGQQPHTSFDYTDLDEDYFFVFGRETSGLPKDLIQNNMDRCLRLPMTEHVRSLNLSNTAAILVYEALRQQNYRDLK",
+          "count": 2
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_SFG",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

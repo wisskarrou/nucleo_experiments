@@ -1,0 +1,10 @@
+pdb_id	status	ref_source	arms	est_tokens	n_rna_entities	n_protein_entities	rna_copies	protein_copies	rna_len	prot_len	n_mod_declared	n_mod_sham_per_placement	sham_sites	min_sep	sep_sham	cofactors_kept	ions_kept	het_dropped	n_substituted_uncovered	substituted_positions	parent_conflict	mod_codes
+9s1d	ok	assembly1	declared;parent;sham_1;sham_2;sham_3	138	3	0	3	0	62	0	3	2;2;2	k1:6OMC,12OMU;k2:18OMC,3OMU;k3:19OMC,12OMU	6	3	GUNx1	NAx1	MGx2;NAx1	0			1MA;OMC;OMU
+9sfq	ok	assembly1	declared;parent;sham_1;sham_2;sham_3	1394	1	1	2	2	172	864	8	7;6;8	k1:141MA,45PSU,524SU,57A1I9V,742MG,77OMC,86MIA;k2:444SU,52PSU,58OMC,792MG,831MA,86MIA;k3:141MA,28MIA,45PSU,52PSU,56A1I9V,742MG,784SU,85OMC	6	3		MGx2	1PEx8;MGx2;PEGx20;SO4x6	0			1MA;2MG;4SU;A1I9V;MIA;OMC;PSU
+9sdf	ok	assembly1	declared;parent;sham_1;sham_2;sham_3	1434	1	1	2	2	172	864	8	7;6;8	k1:141MA,44A1I9V,472MG,504SU,57PSU,77OMC,86MIA;k2:141MA,44PSU,48OMC,51MIA,564SU,792MG;k3:141MA,272MG,44PSU,48OMC,524SU,56A1I9V,78PSU,83MIA	6	3	AMPx2;TYRx2	MGx2	1PEx10;PEGx10;PGEx2;SO4x4	0			1MA;2MG;4SU;A1I9V;MIA;OMC;PSU
+9j5p	ok	assembly1	declared;parent;sham_1;sham_2;sham_3	494	1	1	1	2	89	340	2	2;2;2	k1:17A1L3P,21MIA;k2:16A1L3P,54MIA;k3:8A1L3P,23MIA	6	3	SFGx1			0			A1L3P;MIA
+13fn	ok	assembly1	declared;parent;sham_1;sham_2;sham_3	884	1	2	1	3	76	776	1	1;1;1	k1:9T6A;k2:73T6A;k3:73T6A	6	3			MGx1	0			T6A
+11zj	ok	assembly1	declared;parent;sham_1;sham_2;sham_3	948	2	1	2	1	41	864	2	2;2;2	k1:14OMU,18SRA;k2:15OMU,18SRA;k3:14OMU,18SRA	6	3				0			OMU;SRA
+13fk	ok	assembly1	declared;parent;sham_1;sham_2;sham_3	436	1	1	1	1	16	386	1	1;1;1	k1:1G7M;k2:4G7M;k3:1G7M	6	3	SAOx1			0			G7M
+21hp	ok	assembly1	declared;parent	263	1	1	1	1	8	220	1	0;0;0		6	3	AKGx1	MNx1	GOLx1	0			MA6
+21km	ok	assembly1	declared;parent	262	1	1	1	1	8	220	1	0;0;0		6	3	SINx1	MNx1		0			6MZ

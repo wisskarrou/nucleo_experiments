@@ -1,0 +1,55 @@
+[
+  {
+    "name": "9s1d_declared",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "CCACUGAGAGCUUC",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_1MA",
+              "basePosition": 7
+            }
+          ]
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGCUCUGACCGACCCCCAGCC",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_OMC",
+              "basePosition": 12
+            }
+          ]
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GCUGGGACAACUAGACAUACAGUG",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_OMU",
+              "basePosition": 18
+            }
+          ]
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GUN",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "NA",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

@@ -166,3 +166,8 @@ artifacts/
 # Jean Zay workflow: pulled run outputs, the pushed-revision stamp (scripts/jz/)
 /runs/
 /.pushed_rev
+
+# modified-nucleotide experiment: large cached downloads, not results
+experiments/modified_nt/stage1_gates/refs/
+experiments/modified_nt/stage1_gates/refs_assembly1/*.cif.gz
+experiments/modified_nt/stage0_targets/rcsb_all_meta.json

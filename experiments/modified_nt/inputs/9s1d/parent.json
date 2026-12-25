@@ -1,0 +1,37 @@
+[
+  {
+    "name": "9s1d_parent",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "CCACUGAGAGCUUC",
+          "count": 1
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGCUCUGACCGACCCCCAGCC",
+          "count": 1
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GCUGGGACAACUAGACAUACAGUG",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GUN",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "NA",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

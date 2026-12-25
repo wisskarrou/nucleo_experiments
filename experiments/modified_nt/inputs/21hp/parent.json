@@ -1,0 +1,31 @@
+[
+  {
+    "name": "21hp_parent",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "UGGACUGC",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SQQLQKEEEARKVKSGIRQMRLFSQDECAKIEARIDEVVSRAEKGLYNEHTVDRAPLRNKYFFGEGYTYGAQLQKRGPGQERLYPPGDVDEIPEWVHQLVIQKLVEHRVIPEGFVNSAVINDYQPGGCIVSHVDPIHIFERPIVSVSFFSDSALCFGCKFQFKPIRVSEPVLSLPVRRGSVTVLSGYAADEITHCIRPQDIKERRAVIILRKTRLDAPRL",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_AKG",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "MN",
+          "count": 1
+        }
+      }
+    ]
+  }
+]
