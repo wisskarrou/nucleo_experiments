@@ -39,9 +39,12 @@ case "$MODE" in
       --pairs "$(ls -d $SCRATCH/nucleo_runs/modnt_9s1d_declared/latest/*/seed_101/predictions/*_sample_0.cif 2>/dev/null | head -1):experiments/modified_nt/stage1_gates/refs_assembly1/9S1D.cif.gz"
     ;;
   sweep)
+    # Write OUTSIDE the mirror: push.sh runs rsync --delete over this checkout, so
+    # a result written into it survives only until the next push.
+    mkdir -p "$SCRATCH/nucleo_runs/modnt_scores"
     python experiments/modified_nt/scripts/score_sweep.py \
       --runs "$SCRATCH/nucleo_runs" \
-      --out experiments/modified_nt/results/scores.tsv
+      --out "$SCRATCH/nucleo_runs/modnt_scores/scores.tsv"
     ;;
   *)
     echo "unknown mode: $MODE" >&2; exit 1 ;;

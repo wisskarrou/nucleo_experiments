@@ -31,6 +31,11 @@ rsync -az --delete "$@" \
   `# already silently removed the protein-MSA job's log (379676) mid-experiment,` \
   `# leaving a COMPLETED job with no record of what it did.` \
   --exclude='*.out' --exclude='*.err' \
+  `# Likewise any results a job writes INTO the mirror. This already destroyed a` \
+  `# finished scoring table once (experiments/modified_nt/results/scores.tsv, 38` \
+  `# min of CPU). Jobs should write to $SCRATCH/nucleo_runs/ instead; this is the` \
+  `# belt to that braces.` \
+  --exclude='/experiments/*/results/' \
   "$REPO/" "$HOST:$DEST/"
 # The commit the mirror was pushed from, '+dirty' when it had uncommitted changes; jobs record it with their outputs.
 rev=$(git -C "$REPO" rev-parse --short HEAD)
