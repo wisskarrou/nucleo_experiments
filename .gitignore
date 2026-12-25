@@ -162,3 +162,7 @@ nucleo/model/layer_norm/build_torch_*/
 
 # wandb downloads
 artifacts/
+
+# Jean Zay workflow: pulled run outputs, the pushed-revision stamp (scripts/jz/)
+/runs/
+/.pushed_rev

@@ -1,0 +1,64 @@
+# Nucleo development environment for macOS (Apple silicon, arm64), env name nucleo_mac.
+#
+# For writing code, unit tests, input-JSON building, scoring and analysis on a laptop. It has no CUDA: GPU jobs
+# (prediction, training) run on Jean Zay in the Linux env from environment.yml.
+#
+# Install: conda env create -f environment-macos.yml && conda activate nucleo_mac && pip install -e .
+#
+# Differences from environment.yml, all GPU-only packages without macOS wheels:
+#   - torch / torchvision / torchaudio from PyPI (CPU + MPS build), not the cu128 index
+#   - dropped: nvidia-ml-py, the four cuequivariance packages, triton, deepspeed
+#     (the code imports triton and cuequivariance lazily and falls back to PyTorch; nothing imports deepspeed)
+# Every other pin matches environment.yml, so CPU results of non-model code agree with Jean Zay.
+
+name: nucleo_mac
+channels:
+  - bioconda
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip
+  # Same pins as environment.yml (see the USalign version note there).
+  - usalign=20241201
+  - mmseqs2=18.8cc5c
+  # GNU userland the shell scripts assume (sha256sum, bash 4+ mapfile); macOS ships BSD tools and bash 3.2.
+  # Activating the env puts them first on PATH.
+  - coreutils
+  - bash
+
+  - pip:
+    - torch==2.7.1
+    - torchvision==0.22.1
+    - torchaudio==2.7.1
+
+    - einops==0.8.1
+    - opt-einsum==3.4.0
+
+    - scipy==1.16.1
+    - ml_collections==1.1.0
+    - tqdm==4.67.1
+    - pandas==2.3.1
+    - PyYAML==6.0.2
+    - matplotlib==3.10.5
+    - rdkit==2025.9.3
+    - biopython==1.85
+    - biotite==1.4.0
+    - gemmi==0.6.7
+    - pdbeccdutils==1.0.0
+    - scikit-learn==1.7.1
+    - pydantic>=2.0.0
+    - optree==0.17.0
+    - protobuf==6.31.1
+    - wandb==0.21.1
+    - numpy==1.26.4
+
+    - OpenMM==8.5.1
+
+    - python-dotenv
+    - h5py
+    - pytest==8.3.5
+
+    - pyarrow==22.0.0
+    - cpdb-protein==0.2.1
+    - arnie==0.2.7
