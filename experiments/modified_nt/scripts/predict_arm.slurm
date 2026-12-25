@@ -39,6 +39,15 @@ set -euo pipefail
 
 PDB=$1
 ARM=$2
+# Sampling budget. The sham placements run as one job over a multi-entry JSON and
+# SHARE one arm's budget: placement, not sampling, is the dominant error in that
+# arm (placement sd 0.0994 vs per-sample sd 0.0249, with the SE of an arm mean over
+# 25 samples already at 0.0050), so spreading the same structures across three
+# placements nearly halves its SE instead of tripling the GPU cost.
+case "$ARM" in
+  sham_all) SEEDS=${SEEDS:-101,102,103}; NSAMP=${NSAMP:-3} ;;   # 3x3 per entry x3 = 27
+  *)        SEEDS=${SEEDS:-101,102,103,104,105}; NSAMP=${NSAMP:-5} ;;  # 25
+esac
 RUN="modnt_${PDB}_${ARM}"
 INPUT_JSON="experiments/modified_nt/inputs/${PDB}/${ARM}.json"
 # One directory per JOB, never a reused one. A re-run with the same seeds used to
@@ -72,6 +81,7 @@ ln -sfn "job_${SLURM_JOB_ID}" "$SCRATCH/nucleo_runs/$RUN/latest"
   echo "code=$(cat .pushed_rev)"
   echo "host=$(hostname) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader)"
   echo "msa=off templates=off relax=none(scored raw)"
+  echo "seeds=$SEEDS n_sample=$NSAMP"
   echo "input_sha256=$(sha256sum "$INPUT_JSON" | cut -d" " -f1)"
   # The CCD actually in force, resolved by configs_data, not a guessed directory.
   # `ls release_data/ccd_cache/` named a FALLBACK path and never showed the
@@ -99,13 +109,15 @@ python runner/predict_rna.py --use_wandb False \
   --dump_dir "$OUT" \
   --load_checkpoint_dir release_data/checkpoints --model_name nucleo_post_casp \
   --use_msa False \
-  --seeds 101,102,103,104,105 --sample_diffusion.N_sample 5 \
+  --seeds "$SEEDS" --sample_diffusion.N_sample "$NSAMP" \
   --ranking.top_n 5 --ranking.rank_by plddt
 
 # predict_rna.py catches a per-target failure, writes it under ERR/ and still exits 0.
 shopt -s nullglob
 errs=("$OUT"/ERR/*)
 n_cif=$(find "$OUT" -type f -name '*.cif' | wc -l)
+n_entries=$(python -c "import json,sys;print(len(json.load(open(sys.argv[1]))))" "$INPUT_JSON")
+echo "input entries=$n_entries"
 (( ${#errs[@]} == 0 )) || { echo "FAILED: $OUT/ERR holds ${#errs[@]} file(s):" >&2; head -20 "${errs[0]}" >&2; exit 1; }
 (( n_cif > 0 )) || { echo "FAILED: no .cif under $OUT" >&2; exit 1; }
 echo "ok: $n_cif structure file(s) under $OUT"

@@ -462,7 +462,7 @@ def main() -> int:
             if any(shams[k].values()):
                 arms[f"sham_{k}"] = k
 
-        written, n_mod = [], {}
+        written, n_mod, sham_entries = [], {}, []
         for arm, k in arms.items():
             seqs = []
             for spec in rna_specs:
@@ -475,11 +475,29 @@ def main() -> int:
             for ps in prot_specs:
                 seqs.append({"proteinChain": dict(ps)})
             seqs.extend(het_entries)
-            (tdir / f"{arm}.json").write_text(
-                json.dumps([{"name": f"{pid}_{arm}", "sequences": seqs}], indent=2) + "\n")
+            entry = {"name": f"{pid}_{arm}", "sequences": seqs}
+            (tdir / f"{arm}.json").write_text(json.dumps([entry], indent=2) + "\n")
+            if arm.startswith("sham_"):
+                sham_entries.append(entry)
             written.append(arm)
             n_mod[arm] = sum(len(s.get("rnaSequence", {}).get("modifications", []))
                              for s in seqs)
+
+        # All sham placements in ONE file, as separate entries. predict_rna.py's
+        # dataloader iterates every entry of the input JSON inside one seed loop
+        # (runner/predict_rna.py:770-773), so the placements share a single model
+        # load and a single job.
+        #
+        # They also share the sampling budget rather than multiplying it. Placement
+        # is the dominant error in this arm, not sampling: on the first series the
+        # placement sd was 0.0994 against a per-sample sd of 0.0249, while the SE of
+        # an arm mean over 25 samples was already 0.0050. At a fixed 25 structures,
+        # 1 placement x 25 samples gives an SE of 0.0996 and 3 placements x 8 gives
+        # 0.0576. So the samples go across placements, not into one of them: three
+        # placements cost one arm, not three.
+        if sham_entries:
+            (tdir / "sham_all.json").write_text(json.dumps(sham_entries, indent=2) + "\n")
+            written.append(f"sham_all({len(sham_entries)} entries)")
 
         sham_sites = ";".join(
             f"k{k}:" + ",".join(f"{m['basePosition']}{m['modificationType'][4:]}"
