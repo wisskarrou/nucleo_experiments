@@ -157,6 +157,29 @@ benchmarked.
   TRUST; an exact or motif match with no legal structure becomes pocket and SS clauses plus contact candidates; an
   embargoed design gets SS conditioning and no template hunt. Why: effort goes where it can pay: designs to SS
   conditioning, aptamers to molecule identification.
+- **RES-20** Rescue a documented modification the input does not carry: when a source places a modified residue at a
+  position of this molecule and the sequence you were given holds the plain parent base there, declare it as
+  `modifications: [{modificationType: "CCD_<code>", basePosition: i}]` on that chain (REFERENCE section 2), and
+  record the source and the code in the brief. Why: nothing downstream infers it — an undeclared modification is
+  predicted as its parent base and the atoms the sources describe are in no model, and no gate reads composition.
+  - Declare what the molecule being predicted carries, not what its family can carry: classify provenance first
+    (RES-03) and do not declare on an in-vitro transcribed or chemically synthesised construct unless the chemistry
+    was put there by design. A family-level map (MODOMICS, Rfam) is inference tier (RES-08), never alone for a
+    position no source ties to this molecule. Why: an IVT construct is unmodified whatever the native molecule's map
+    says, and family occupancy is partial and condition-dependent.
+  - Map the position against the family's reference numbering or the entry's author numbering, not by RES-13's
+    single offset alone, and check that the parent base at the mapped index is the one the modification derives from
+    (PSU / 5MU -> U, 6MZ -> A, 7MG -> G, T6A -> A). Why: tRNA positions are published in Sprinzl numbering and rRNA
+    positions in E. coli numbering, neither an offset of the sequence index, and a wrong-base landing is the
+    likeliest error and the cheapest to catch.
+  - Check every code on the compute host before the pool (REFERENCE section 2): buildable from the run's CCD cache,
+    `get_mol_type` `rna`, and a canonical one-letter code. Only the first fails loudly. Why: a non-`rna` code becomes
+    a per-atom ligand token, breaks polymer continuity and is then dropped by `benchmark/scoring`; a non-canonical
+    one-letter code degrades that position's restype and MSA column to `N`, which is less than the parent base would
+    have given.
+  - A declaration then changes three things downstream (REFERENCE section 2): the default relax fails on the residue
+    and silently ships raw coordinates (RLX-10), contacts and SS on it must be atom-level on C1', and its ~20 atom
+    tokens count toward the POOL-03 budget. CASP files carry the parent residue name and atom set (CASP-02).
 
 ## 2. MSA
 
@@ -542,6 +565,15 @@ benchmarked.
   template-member models, 50 of 61 relax failures on chirality, and the run shipped 0.570 from a pool whose best
   (0.762) was one of its own obedience picks; MOL11BAMHIDIMER's run re-relaxed with the guard and 9 of 9 became
   eligible.
+- **RLX-10** A model with a declared modified residue (RES-20) has no validated relax route: amber14 has no template
+  for the residue, the worker raises, and `postprocess` falls back to the raw file under status `openmm_failed`
+  (REFERENCE SE-18), which `_strip_to_rna` does not prevent — it drops whole non-RNA chains, not residues. Read the
+  status on every shipped model; never assume a bundle was relaxed. The route that works is to strip the modified
+  residue, relax, and restore it with `scripts/restore_pdb_atoms_and_bfactors.py` (SE-21), which leaves that residue
+  at raw coordinates between relaxed neighbours: check its two junctions explicitly and record the route and the
+  residues it covers. Why: a silent fallback ships a raw bundle at
+  clashscore ~35-40 through RLX-01, and the restore route leaves the position of interest the one place that was
+  never relaxed or QC'd.
 - **QC-01** Run OST stereochemistry (0 bad bonds / angles / clashes) and Phenix clashscore (< 30 required, aim < ~1.5
   relaxed) on the exact shipped files (REFERENCE SE-22; tool: `scripts/relax_qc/bundle_qc.py`). Why: the tools see
   different defects.
@@ -584,8 +616,10 @@ benchmarked.
   an explicit chain map (tool: `scripts/casp/casp_build.py`, which refuses a map that breaks the rule). Why: the server
   rejects wrong chain labels.
 - **CASP-02** Keep residue 1's P/OP1/OP2 and protein OXT (omitting OXT is untested); OP3 is optional; never strip
-  terminal atoms to fix a chain error. Why: missing P/OP1/OP2 is rejected, and mass "not in template" errors mean a
-  chain-ID mismatch.
+  terminal atoms to fix a chain error. A declared modified residue (RES-20) ships under its parent residue name and
+  atom set. Why: missing P/OP1/OP2 is rejected, mass "not in template" errors mean a chain-ID mismatch, and
+  `classify_chain` reads a chain carrying a 3-character non-amino-acid resname as protein, which then fails the
+  numeric-chain rule for an R target, while the modification's extra atoms fail the template atom set.
 - **CASP-03** Varied pLDDT B-factors, element column filled, <= 80 columns, at most 5 models, the same polymer atom
   layout in every model (a ligand may be absent from some models; that was accepted once); record order PFRMAT TS,
   TARGET, AUTHOR, METHOD, then per model MODEL n, PARENT N/A, ATOM, TER per chain, ENDMDL, and a final END;

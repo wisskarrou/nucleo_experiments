@@ -60,7 +60,32 @@ A JSON list, one entry per (target, variant):
 
 - Entity keys: `rnaSequence`, `dnaSequence`, `proteinChain`, `ligand`, `ion` (a `proteinSequence` key is rejected).
   RNA alphabet ACGUN plus X and I; DNA ACGTN plus X, I and U. `modifications: [{modificationType: "CCD_xxx",
-  basePosition: i}]` is optional.
+  basePosition: i}]` is optional (protein chains: `ptmType` / `ptmPosition`). The sequence keeps the parent base at
+  that position and `basePosition` counts from 1. Declaring one is PLAYBOOK RES-20; its mechanics:
+  - the code replaces the residue's whole atom set, so the residue becomes per-atom tokenized (~20 tokens, counted
+    in the POOL-03 budget, and that many confidence tokens where one stood before).
+  - **three gates, one loud.** Buildable: `ccd.get_component_atom_array` warns and returns None for a code the cache
+    lacks and the parser then raises, after the GPU is allocated — check on the compute host with the run's `.env`
+    loaded: `python -c "from nucleo.data.core import ccd; print(ccd.get_component_atom_array('2MG') is not None)"`
+    (SE-38 adds a code). `ccd.get_mol_type` `rna`: a code typed NON-POLYMER (GTP, A1L3P) becomes a per-atom ligand
+    token, breaks polymer continuity, and `benchmark/scoring/prep.py` then drops the residue
+    (`entity_type == NonPolymer`), so the residue is not scored at all. Canonical one-letter code: otherwise
+    `parser.add_cano_seq_resname` sets `res_name_in_cano_seq` to `N`, degrading that position's restype and MSA
+    column. Both of the last two fail in silence, and plenty of real wwPDB codes fail one of them, so test every
+    code rather than assuming a common one passes. A 2'-deoxy or 2'-F declaration also loses its residues on the
+    reference side, where `prep._is_rna_residue` requires O2'.
+  - MSA and template indexing are unaffected (the `sequence` string is unchanged; MSA columns key on residue id and
+    template CSVs on residue number), but every atom token of the residue takes the slot's single C1' coordinate.
+  - **contacts and SS must be atom-level on C1'** for a declared residue: a residue-level pair resolves through
+    `tokens.token_of(..., pick="last")`, an arbitrary last atom, and `secondary_structure` dot-bracket is expanded to
+    residue-level pairs automatically, so SS conditioning and the de novo contact arm land off C1' at every declared
+    position without a warning.
+  - OST stereochecks the residue under its new name and removes one that is out of tolerance rather than penalising
+    it, so a declared residue can leave the lDDT denominator instead of costing score: check the scored residue
+    count, not only the score (GEN-04).
+  - relax has no validated route for one (PLAYBOOK RLX-10, SE-18), and CASP files carry the parent residue name and
+    atom set: `scripts/casp_format_check.py::classify_chain` reads a chain holding a 3-character non-amino-acid
+    resname as protein, and the extra atoms fail the official template's atom set (PLAYBOOK CASP-02).
 - One entry per distinct chain, `count: N` for identical copies. Never concatenate chains into one sequence; use the
   same per-chain sequence for the input, the MSA and the template.
 - Ligands: `CCD_<code>` (several codes joined by `_`), a SMILES string, or `FILE_<path>`. Non-CCD ligands get
@@ -592,6 +617,12 @@ The rest of `scripts/msa/` is the training-data pipeline, not per-target runs.
 - **SE-37** A JohnTBM CSV's slots are gap-filled, smoothed and noised (noise scale max(0.05, 0.8 - similarity)),
   and the search wrote five slots where the loader uses at most four in total (it skips blank slots, SE-01). Do not
   trim the staged CSVs; change slots only with `build_template_csv.py` (PLAYBOOK TPL-11).
+- **SE-38** The CCD supplement is merged only when both `$NUCLEO_DATA_ROOT/ccd_cache/supplement_components_*.cif`
+  and its `.rdkit_mol.pkl` exist (`nucleo/data/core/ccd.py`, `_custom_ccd_enabled`): a `.cif` alone is ignored in
+  silence, and the merge is skipped for any code the main CCD already holds. `scripts/gen_custom_ccd.py` builds a
+  supplement from SMILES for invented ligand codes only — its `CODE_RE` is `^[a-z][a-z0-9]{2}$`, so it refuses a
+  real wwPDB code (`A1I9V`, `CY5`), whose official definition carries the ideal coordinates, `_chem_comp.type` and
+  `one_letter_code` a modified residue needs (PLAYBOOK RES-20).
 
 ## 16. Tool status
 

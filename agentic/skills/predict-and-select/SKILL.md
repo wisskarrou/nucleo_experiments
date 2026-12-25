@@ -69,11 +69,12 @@ goes through the scheduler (`$NUCLEO_GPU_QUEUE`, `$NUCLEO_CPU_QUEUE`, `$NUCLEO_L
 the login node.
 Check: `run_log.md` records mode, cutoff, the input mode (reproduction or new-target) and the environment.
 
-### 2. Stage the input (GEN-01, RES-16; REFERENCE sections 2-3)
+### 2. Stage the input (GEN-01, RES-16, RES-20; REFERENCE sections 2-3)
 
 Write `$RUN/fleet_inputs/bare_input.json`: one entity per distinct chain with `count`, never concatenated chains,
 T to U on RNA chains only. Write down the chain letters the fleet will assign (REFERENCE section 2). Add any
-obligate partner the description already names; research may add more (RES-16).
+obligate partner the description already names; research may add more (RES-16). Leave `modifications` out here:
+a documented modified residue is declared in step 3, once research has placed it and checked its code (RES-20).
 Check: length, alphabet and stoichiometry in the log; per-chain sequences saved as `$RUN/inputs/<L>.fasta`.
 
 In new-target mode start the slow jobs now (step 4's rMSA and step 5's MMseqs search need only the sequence and the
@@ -100,12 +101,15 @@ Then write `$RUN/brief.md`:
   family archive cannot be fetched, ask the user for it;
 - constraints tiered experimental / inference / model / guess, each restraint APO-VALID / HOLO-ONLY / AMBIGUOUS
   (RES-08, RES-15); ligands as exact CCD codes (RES-14);
+- every documented modified residue the input does not carry, as chain, input position, CCD code and parent base,
+  with its source and tier, the construct's provenance (native-derived or IVT / synthetic) and its code check, and
+  whether it was declared (RES-20);
 - candidate template parents with identity, release date and tier; fold-uncertainty axes (RES-08);
 - the route research found (RES-19; REFERENCE section 13); an append-only correction log (RES-18).
 
 Check: every claim carries a tier and a source (RES-08); each negative reads "not found by <search>" and papers are
 cited by title (RES-17); no candidate template is the target's own entry (RES-02, TPL-04).
-Update `bare_input.json` for any partner research adds (RES-16).
+Update `bare_input.json` for any partner research adds (RES-16) and for any modification it documents (RES-20).
 
 ### 4. MSA (MSA-01 to MSA-06; REFERENCE section 14)
 
@@ -203,13 +207,17 @@ chain (and any template deviation from step 5.4), pool size and GPU type (POOL-0
 counts with the timeout and memory plan (POOL-03; SE-31). For a complex, say that rnaonly members are dropped
 (POOL-10: a per-run spec copy `$RUN/specs/nucleo_casp_fleet_complex.yaml` without the rnaonly members Distilled-1
 and PDB-2, 3 members, 45 predictions) and that the pool runs with `--max_per_ckpt 2` so BASE has five models
-(step 11). If Nucleo post-CASP is chosen for a complex, say that this path is untested. Wait for a yes.
+(step 11). If Nucleo post-CASP is chosen for a complex, say that this path is untested. If the input declares
+`modifications` (RES-20), list the residues with their sources and codes, and say that those models have no
+validated relax route (RLX-10). Wait for a yes.
 
 ### 7. Preflight and smoke (POOL-03 to POOL-05, POOL-09)
 
 Run `scripts/rna_predict_select/preflight_input.py $RUN/fleet_inputs/bare_input.json --msa-dir $RUN/fleet_inputs
 --tpl-dir $RUN/fleet_inputs` (Nucleo post-CASP: `--tpl-dir $RUN/templates/mmseqs`; it does not check depth or template
-content, SE-15). Smoke one seed x one sample on
+content, SE-15). With any `modifications` declared, also run the three code gates on the compute host before the
+pool (RES-20; REFERENCE section 2): buildable, `get_mol_type` `rna`, canonical one-letter code. Only the first
+raises; the other two change what is tokenized and scored without a message. Smoke one seed x one sample on
 the exact production command into a separate `OUTPUT_DIR`. Two probes also run before the pool:
 - protein chains (MSA-06): one seed x 3 samples, then extract each protein chain from the model and from its
   homolog (gemmi) and score the pair with `$NUCLEO_USALIGN`, both normalisations (unextracted, USalign scores only
@@ -340,7 +348,7 @@ the reserved slot holds an `ITT_contact` model.
 Escalation beyond this (ESC-01, ESC-03, ESC-07 to ESC-11) is motif-screen-and-steer's job; it is off unless the
 campaign shape asks, and it ends with re-scoring and re-selecting here.
 
-### 13. Relax (RLX-01 to RLX-09)
+### 13. Relax (RLX-01 to RLX-10)
 
 Per bundle (`<bundle>` = `base` or `expert`; `R=$RUN/relax/<bundle>`), stage a superset (each pick plus the next
 candidates in the policy's order), copied into `$R/raw/` as `rank_01.pdb`, `rank_02.pdb`, ... in that order; write
@@ -351,6 +359,9 @@ must carry OpenMM (SE-35). The script has no `--variant` flag:
 python scripts/run_openmm_variant.py --input-dir $R/raw --input-glob 'rank_*.pdb' \
   --out-dir $R/openmm_iter100 --model-family v1 --openmm-iter 100   # 20 if <= ~50 nt
 ```
+
+A model carrying a declared modified residue fails here and `postprocess` falls back to the raw file under status
+`openmm_failed`: read the status per model, and take RLX-10's route rather than shipping the fallback as relaxed.
 
 It writes `rank_NN.openmm.pdb`. Arbitration matches a variant to its raw file by exact name, so finish each into its
 own directory under the raw name, `$R/final_iter100/rank_NN.pdb`: restore B-factors with
@@ -467,3 +478,5 @@ Never commit, tag or push unless asked in that turn (GEN-06).
   the test's 2 h limit. Confirm the job reaches RUN (step 4) and log its wall time.
 - Nucleo post-CASP on a complex input is untested in this workflow (the structure evals ran it on complex inputs
   with single-atom ions and crystallisation aids dropped).
+- A declared modified residue (RES-20) has no validated relax route (RLX-10), and the staged benchmark inputs
+  already carry their declarations, so no benchmark or eval run exercises the rescue.
