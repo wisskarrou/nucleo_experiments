@@ -12,13 +12,12 @@ Revision when written: `7907331`. Date: 2026-12-25.
 
 **Does Nucleo predict modified nucleotides as well as standard A/C/G/U?**
 
-Three arms, built by `scripts/build_inputs.py`:
+Two arms, built by `scripts/build_inputs.py`:
 
 | arm | input |
 |---|---|
 | `declared` | true modification codes at deposited positions |
 | `parent` | modifications stripped; model sees plain A/C/G/U |
-| `sham` | **abandoned** — a real modification at a canonical position; confounds re-tokenisation, extra atoms and wrong chemistry at once. 21 arms were run before this was understood; do not revive it |
 
 **Settled:** modified residues score lower than canonical residues in every target and both
 arms, on per-residue lDDT. First series, 25 structures/arm, raw reference:

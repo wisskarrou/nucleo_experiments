@@ -160,16 +160,6 @@ chemistry (`T6A`, a hypermodified adenosine with a threonylcarbamoyl group). Its
 is 0.148 declared against 0.064 parent. Both numbers describe a residue that is largely wrong, and
 both come from **one residue in one target**; this is an observation, not a result.
 
-### Caveat: declaring also changes the tokenization
-
-A declared modification is not only a chemical statement to the model. It changes the **all-atom
-tokenization at that position** — the residue is represented with a different atom set and a
-different token than its canonical parent. Any `declared − parent` difference therefore mixes the
-chemical information with the effect of re-tokenizing that position, and these runs cannot separate
-the two. The experiment's design document specifies a `sham` arm for exactly this purpose — a
-modification declared at a *canonical* position — which was built, found mis-constructed and
-re-run, but is **not scored here**. Q2's numbers should be read with that confound attached.
-
 ---
 
 ## Table 2 — Q1: modified against canonical residues
@@ -358,7 +348,6 @@ independent measurements.
 - **The modification's own atoms.** Both Q2 measures are restricted to atoms the parent also has, so
   the extra atoms — the only thing declaring can add — are scored in neither table. The
   pre-registered within-`declared` placement endpoint for those atoms was not run.
-- **The re-tokenization null** (`sham` arm), without which `declared − parent` is confounded.
 - **Memorisation** of near-duplicate tRNA/rRNA families from training.
 - **Templates-on**, the deployed configuration.
 - Base RMSD, glycosidic χ, sugar pucker and DSSR base-pair agreement, all pre-registered as

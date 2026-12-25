@@ -39,15 +39,8 @@ set -euo pipefail
 
 PDB=$1
 ARM=$2
-# Sampling budget. The sham placements run as one job over a multi-entry JSON and
-# SHARE one arm's budget: placement, not sampling, is the dominant error in that
-# arm (placement sd 0.0994 vs per-sample sd 0.0249, with the SE of an arm mean over
-# 25 samples already at 0.0050), so spreading the same structures across three
-# placements nearly halves its SE instead of tripling the GPU cost.
-case "$ARM" in
-  sham_all) SEEDS=${SEEDS:-101,102,103}; NSAMP=${NSAMP:-3} ;;   # 3x3 per entry x3 = 27
-  *)        SEEDS=${SEEDS:-101,102,103,104,105}; NSAMP=${NSAMP:-5} ;;  # 25
-esac
+# Sampling budget: 5 seeds x 5 samples = 25 structures per arm.
+SEEDS=${SEEDS:-101,102,103,104,105}; NSAMP=${NSAMP:-5}
 RUN="modnt_${PDB}_${ARM}"
 INPUT_JSON="experiments/modified_nt/inputs/${PDB}/${ARM}.json"
 # One directory per JOB, never a reused one. A re-run with the same seeds used to

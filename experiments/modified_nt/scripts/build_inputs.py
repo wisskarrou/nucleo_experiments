@@ -4,10 +4,6 @@
 Arms
   declared  : the true modification CCD codes at their deposited positions
   parent    : identical, modifications removed (each position left as its parent base)
-  sham_<k>  : a modification declared at a CANONICAL position FAR FROM every real
-              one, reference unchanged. This is the null for "re-tokenising a
-              position perturbs the prediction", without which declared-minus-parent
-              cannot be read as chemistry. k indexes independent placements.
 
 Everything below is read from BIOLOGICAL ASSEMBLY 1 (scripts/fetch_refs.py), never
 the asymmetric unit: REFERENCE.md SE-25 requires it of the reference, and the input
@@ -33,35 +29,11 @@ Cofactors
   asking whether the modified residue is placed correctly removes the main
   determinant of the answer. benchmark/scoring strips them before scoring (SE-23),
   so they change the prediction, never the metric.
-
-Sham placement
-  Deterministic in the SEQUENCE alone, and SEPARATED from the treatment:
-    * same parent base as the modification it stands in for;
-    * a genuinely canonical position in `entity_poly_seq`;
-    * at least MIN_SEP nt from EVERY declared position and from every other sham
-      in the same placement set;
-    * chosen by an RNG seeded with sha256(sequence | k), so the choice is stable
-      for a given sequence and differs across placements.
-  Both constraints are corrections of earlier versions. Placement first used
-  burial and pairing read off the reference coordinates, which made the null arm a
-  function of the reference: 9SFQ and 9SDF (the same tRNA, 1 nt apart) drew sham
-  sites 8 residues apart and their sham tm diverged by 0.10 while declared and
-  parent agreed to 0.0006. Replacing that with "nearest eligible position" fixed
-  the determinism but put 11 of 16 shams on the IMMEDIATE sequence neighbour of a
-  declared site -- inside the 15 A lDDT sphere of the very residues the endpoint
-  measures, so the null contaminated the treatment. Hence MIN_SEP, and hence
-  several placements per target, so that the arbitrary choice of site is averaged
-  over instead of being a single nuisance parameter.
-  A target that can place no sham gets NO sham file: an empty `modifications` list
-  would make sham.json byte-identical to parent.json and read as "re-tokenising is
-  free".
 """
 
 import argparse
 import csv
-import hashlib
 import json
-import random
 import sys
 from pathlib import Path
 
@@ -72,9 +44,6 @@ REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "benchmark"))
 
 CANON = {"A", "C", "G", "U"}
-MIN_SEP = 6          # nt, sham to any DECLARED position (protects the endpoint)
-SEP_SHAM = 3         # nt, sham to any other sham in the same placement
-N_PLACEMENTS = 3     # independent sham placements per target
 COORD_CUTOFF = 3.0   # A, ion kept only if it coordinates RNA or a kept cofactor
 
 # Crystallisation aids, cryoprotectants and buffer components. Dropped from every
@@ -140,47 +109,6 @@ def rna_letter(name: str, ccd_one: dict, ccd_atoms: dict) -> str:
     if c2 in CANON:
         return c2
     return c3 if c3 in CANON else ""
-
-
-def sham_positions(sequence: str, names: list, declared: list, k: int,
-                   sep_declared: int = MIN_SEP, sep_sham: int = SEP_SHAM) -> list:
-    """Sham positions for placement k. Pure function of (sequence, names, k).
-
-    Two separations, because they do different jobs.
-
-    `sep_declared` is the one that protects the endpoint. Per-residue lDDT is read
-    at the declared positions, and the sham arm is what says what those positions
-    look like with no modification declared AT them. A sham inside the 15 A
-    inclusion sphere of a declared position would put a modified residue into the
-    very environment being measured, so the null would contaminate the treatment.
-    It must stay at 6+.
-
-    `sep_sham` only keeps shams off each other, and is deliberately smaller. With
-    both at 6 an 86-nt tRNA carrying 8 modifications cannot place all 8 (it placed
-    5-7), so the sham arm held fewer per-atom-tokenised residues than the declared
-    arm and the two were no longer token-matched -- which is the one property that
-    makes declared-minus-sham the better contrast. Clustering two shams is a
-    milder defect than unmatching the arms.
-    """
-    rng = random.Random(hashlib.sha256(f"{sequence}|{k}".encode()).hexdigest())
-    declared_pos = [m["basePosition"] for m in declared]
-    chosen, placed = [], []
-    for m in declared:
-        base = sequence[m["basePosition"] - 1]
-        cands = [
-            q for q, letter in enumerate(sequence, start=1)
-            if letter == base
-            and names[q - 1].strip().upper() in CANON
-            and all(abs(q - p) >= sep_declared for p in declared_pos)
-            and all(abs(q - c) >= sep_sham for c in chosen)
-        ]
-        if not cands:
-            continue
-        q = rng.choice(sorted(cands))
-        chosen.append(q)
-        placed.append({"modificationType": m["modificationType"], "basePosition": q})
-    placed.sort(key=lambda d: d["basePosition"])
-    return placed
 
 
 def cofactors(st: gemmi.Structure, rna_subchains: set, max_ions: int = 8) -> tuple:
@@ -254,11 +182,6 @@ def main() -> int:
                          "code absent from it is substituted by its parent base in "
                          "EVERY arm and recorded, because get_component_atom_array "
                          "returns None for it and json_parser then raises.")
-    ap.add_argument("--placements", type=int, default=N_PLACEMENTS)
-    ap.add_argument("--min-sep", type=int, default=MIN_SEP,
-                    help="minimum nt between a sham and EVERY declared position")
-    ap.add_argument("--sep-sham", type=int, default=SEP_SHAM,
-                    help="minimum nt between two shams in the same placement")
     ap.add_argument("--max-tokens", type=int, default=0)
     ap.add_argument("--band-margin-abs", type=int, default=64,
                     help="reject a target with any arm within this many tokens of a "
@@ -373,7 +296,7 @@ def main() -> int:
                     continue
                 mods.append({"modificationType": f"CCD_{nm}", "basePosition": i})
             rna_specs.append({
-                "entity": ent.name, "names": names, "sequence": "".join(letters),
+                "entity": ent.name, "sequence": "".join(letters),
                 "mods": mods, "count": n_copies,
             })
 
@@ -403,18 +326,6 @@ def main() -> int:
             kept_multi, kept_ions, dropped_het = {}, {}, {}
         else:
             kept_multi, kept_ions, dropped_het = cofactors(st, rna_subchains, args.max_ions)
-
-        # sham placements
-        shams = {}
-        for k in range(1, args.placements + 1):
-            per_entity = {}
-            for spec in rna_specs:
-                if not spec["mods"]:
-                    continue
-                per_entity[spec["entity"]] = sham_positions(
-                    spec["sequence"], spec["names"], spec["mods"], k,
-                    args.min_sep, args.sep_sham)
-            shams[k] = per_entity
 
         # ---- token estimate per ARM, and the precision-band check -----------
         # runner/predict_rna.py:711 update_inference_configs changes the NUMERICAL
@@ -446,9 +357,6 @@ def main() -> int:
             "declared": _tokens({s["entity"]: s["mods"] for s in rna_specs}),
             "parent": _tokens({}),
         }
-        for k in range(1, args.placements + 1):
-            if any(shams[k].values()):
-                arm_tokens[f"sham_{k}"] = _tokens(shams[k])
         est = max(arm_tokens.values())
         bands = {a: _band(t) for a, t in arm_tokens.items()}
         # The estimate is close but not exact (9SDF: 1434 estimated, 1450 actual,
@@ -504,52 +412,22 @@ def main() -> int:
 
         tdir = outdir / pid
         tdir.mkdir(parents=True, exist_ok=True)
-        arms = {"declared": None, "parent": None}
-        for k in range(1, args.placements + 1):
-            if any(shams[k].values()):
-                arms[f"sham_{k}"] = k
-
-        written, n_mod, sham_entries = [], {}, []
-        for arm, k in arms.items():
+        written, n_mod = [], {}
+        for arm in ("declared", "parent"):
             seqs = []
             for spec in rna_specs:
                 e = {"sequence": spec["sequence"], "count": spec["count"]}
                 if arm == "declared" and spec["mods"]:
                     e["modifications"] = spec["mods"]
-                elif k is not None and shams[k].get(spec["entity"]):
-                    e["modifications"] = shams[k][spec["entity"]]
                 seqs.append({"rnaSequence": e})
             for ps in prot_specs:
                 seqs.append({"proteinChain": dict(ps)})
             seqs.extend(het_entries)
             entry = {"name": f"{pid}_{arm}", "sequences": seqs}
             (tdir / f"{arm}.json").write_text(json.dumps([entry], indent=2) + "\n")
-            if arm.startswith("sham_"):
-                sham_entries.append(entry)
             written.append(arm)
             n_mod[arm] = sum(len(s.get("rnaSequence", {}).get("modifications", []))
                              for s in seqs)
-
-        # All sham placements in ONE file, as separate entries. predict_rna.py's
-        # dataloader iterates every entry of the input JSON inside one seed loop
-        # (runner/predict_rna.py:770-773), so the placements share a single model
-        # load and a single job.
-        #
-        # They also share the sampling budget rather than multiplying it. Placement
-        # is the dominant error in this arm, not sampling: on the first series the
-        # placement sd was 0.0994 against a per-sample sd of 0.0249, while the SE of
-        # an arm mean over 25 samples was already 0.0050. At a fixed 25 structures,
-        # 1 placement x 25 samples gives an SE of 0.0996 and 3 placements x 8 gives
-        # 0.0576. So the samples go across placements, not into one of them: three
-        # placements cost one arm, not three.
-        if sham_entries:
-            (tdir / "sham_all.json").write_text(json.dumps(sham_entries, indent=2) + "\n")
-            written.append(f"sham_all({len(sham_entries)} entries)")
-
-        sham_sites = ";".join(
-            f"k{k}:" + ",".join(f"{m['basePosition']}{m['modificationType'][4:]}"
-                                for e in shams[k].values() for m in e)
-            for k in range(1, args.placements + 1) if any(shams[k].values()))
 
         report.append({
             "pdb_id": pid, "status": "ok", "ref_source": "assembly1",
@@ -560,10 +438,6 @@ def main() -> int:
             "rna_len": sum(len(s["sequence"]) * s["count"] for s in rna_specs),
             "prot_len": sum(len(p["sequence"]) * p["count"] for p in prot_specs),
             "n_mod_declared": n_mod.get("declared", 0),
-            "n_mod_sham_per_placement": ";".join(
-                str(n_mod.get(f"sham_{k}", 0)) for k in range(1, args.placements + 1)),
-            "sham_sites": sham_sites,
-            "min_sep": args.min_sep, "sep_sham": args.sep_sham,
             "arm_tokens": ";".join(f"{a}={t}" for a, t in sorted(arm_tokens.items())),
             "precision_band": sorted(set(bands.values()))[0],
             "cofactors_kept": ";".join(f"{k}x{v}" for k, v in sorted(kept_multi.items())),
@@ -579,8 +453,7 @@ def main() -> int:
 
     fields = ["pdb_id", "status", "ref_source", "arms", "est_tokens",
               "n_rna_entities", "n_protein_entities", "rna_copies", "protein_copies",
-              "rna_len", "prot_len", "n_mod_declared", "n_mod_sham_per_placement",
-              "sham_sites", "min_sep", "sep_sham", "arm_tokens", "precision_band",
+              "rna_len", "prot_len", "n_mod_declared", "arm_tokens", "precision_band",
               "cofactors_kept", "ions_kept", "het_dropped",
               "n_substituted_uncovered", "substituted_positions", "parent_conflict",
               "mod_codes"]

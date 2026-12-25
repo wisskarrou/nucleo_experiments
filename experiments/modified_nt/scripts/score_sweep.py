@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent.parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "benchmark"))
 
-ARM_RE = re.compile(r"^modnt_([0-9a-z]+)_(declared|parent|sham_\d+)$")
+ARM_RE = re.compile(r"^modnt_([0-9a-z]+)_(declared|parent)$")
 
 MIN_REF_RES = 20        # below this a target is EXCLUDED, not gated
 RMSD_GATE_A = 5.0       # C1' Kabsch RMSD, pre-registered fold gate

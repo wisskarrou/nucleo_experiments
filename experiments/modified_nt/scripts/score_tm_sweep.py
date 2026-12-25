@@ -36,7 +36,7 @@ def main() -> int:
 
     rows = []
     for rundir in sorted(Path(args.runs).glob("modnt_*")):
-        m = re.match(r"modnt_(\w+)_(declared|parent|sham)$", rundir.name)
+        m = re.match(r"modnt_(\w+)_(declared|parent)$", rundir.name)
         if not m:
             continue
         pid, arm = m.group(1), m.group(2)
@@ -71,7 +71,7 @@ def main() -> int:
     targets = sorted({t for t, _ in agg})
     print(f"\n{'target':8s} {'arm':9s} {'n':>3s} {'mean tm':>8s} {'sd':>7s} {'min':>6s} {'max':>6s}")
     for t in targets:
-        for a in ("declared", "parent", "sham"):
+        for a in ("declared", "parent"):
             v = agg.get((t, a))
             if not v:
                 continue

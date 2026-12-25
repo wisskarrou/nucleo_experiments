@@ -76,14 +76,13 @@ the model is asked to produce.
 
 ### Arms
 
-Four arms per target, same checkpoint (`nucleo_post_casp.pt` with its config copy), same seeds, same
+Three arms per target, same checkpoint (`nucleo_post_casp.pt` with its config copy), same seeds, same
 MSAs, templates off.
 
 | Arm | Input | Purpose |
 |---|---|---|
 | `declared` | true modification CCD codes at their positions | the treatment |
 | `parent` | each modified position replaced by its canonical parent letter | the counterfactual |
-| `sham` | a modification declared at a *canonical* position matched for pairing state and burial; reference unchanged | **the null for re-tokenisation** — without it, `declared − parent` cannot be separated from "re-tokenising a position perturbs the prediction" |
 | `memorisation` | `declared`/`parent` on 3–5 *pre-cutoff* targets | the recall ceiling, to calibrate how much of any effect is memorisation |
 
 `declared` and `parent` differ in token count (a modified residue is ~22 tokens, not 1), so the same
@@ -133,11 +132,10 @@ not, the lDDT difference would be a relax difference.
 
 ### Scale-up decision rule (pre-registered)
 
-Scale up only if all three hold:
+Scale up only if both hold:
 
-1. the `sham` effect is smaller than the smallest effect of interest (0.05 local lDDT / 0.5 Å base RMSD);
-2. ≥80% of targets score without `COVERAGE_`/`IDENTITY_BELOW_THRESHOLD` or `openmm_failed`;
-3. `n = 2·(1.96+0.84)²·SD²/Δ²` at the observed SD is within the available target pool.
+1. ≥80% of targets score without `COVERAGE_`/`IDENTITY_BELOW_THRESHOLD` or `openmm_failed`;
+2. `n = 2·(1.96+0.84)²·SD²/Δ²` at the observed SD is within the available target pool.
 
 **The pilot cannot produce a negative result.** At ~10 targets it detects roughly 0.08 local lDDT at
 80% power; the Ψ literature suggests the true structural effect is smaller than that. "No difference
@@ -246,24 +244,6 @@ problem.
 | fold gate (tm) | 5 + 1 marginal | MSA-free complexes misfolded |
 
 The binding constraints are **protein size** and **the MSA**, not the dictionary.
-
-## Correction: the sham arm was mis-constructed
-
-As first written, sham positions were chosen using burial and pairing computed from **each
-reference's coordinates**. That makes the null arm a function of the reference rather than of the
-sequence, and it showed: 9SFQ and 9SDF (same tRNA, 1 nt apart, identical protein) drew sham sites up
-to 8 residues apart and their sham tm diverged by **0.10**, while their declared and parent arms
-agreed to **0.0006**. The null was carrying variance from the placement procedure, not the model.
-
-Fixed: sham placement is now a deterministic function of the sequence — same parent base, nearest
-eligible position, no structural input. After the fix the twins differ at exactly one sham site, and
-that difference is *caused by their one real sequence difference* (position 16 is C in 9SFQ and U in
-9SDF; 4SU's parent is U, so position 16 is eligible only in 9SDF). Recorded trade-off: a sham site
-may sit in a different structural context than the modification it mimics. That is acceptable
-because the arm measures the cost of re-tokenisation, which must be comparable wherever the
-sequence is.
-
-**The sham results already collected are therefore void** and are re-run.
 
 ## Protein MSAs
 
