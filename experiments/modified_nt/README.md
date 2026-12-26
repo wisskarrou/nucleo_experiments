@@ -273,7 +273,9 @@ code, and OST refuses to load them over its own inconsistency about it.
 changes no number; `SEQRES_PATCH=1` runs it from the scoring job.
 
 Jobs write outputs outside the repository checkout: `scripts/jz/push.sh` mirrors the checkout with
-`rsync --delete`, so anything a job writes into it is destroyed by the next push.
+`rsync --delete`, so anything a job writes into it is destroyed by the next push. The predicted
+structures were copied back afterwards and are committed under `structures/`, with the per-run code
+revision and input hash in `structures/MANIFEST.tsv`.
 
 ## Layout
 
@@ -283,6 +285,7 @@ stage1_gates/     code and coverage gates, per-code CCD definitions, the supplem
 inputs/           per-target input JSON, one file per arm, with a build report
 scripts/          selection, input building, scoring and analysis; Slurm job templates
 results/          every table in RESULTS.md, with its per-structure companion
+structures/       the 500 predicted structures, gzipped mmCIF, with a provenance manifest
 RESULTS.md        the write-up
 ```
 

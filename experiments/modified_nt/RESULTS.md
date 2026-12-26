@@ -464,3 +464,4 @@ fold-gated**, and its canonical lDDT of 0.216 is the lowest in the set.
 | `scripts/ost_seqres_patch.py` | reference repair for entries OST refuses to load |
 | `results/scores.tsv` | global TM, lDDT and C1′ RMSD per structure, with flags and provenance |
 | `results/*.tsv` | every table above, with its per-structure companion |
+| `structures/` | the 500 predicted structures these numbers are computed from, gzipped mmCIF, with `MANIFEST.tsv` |
