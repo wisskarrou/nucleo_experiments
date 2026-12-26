@@ -63,34 +63,10 @@ if a checkpoint is being inspected).
 - `docs/lsf.md` and `agentic/` launchers are LSF; translate their submit lines to `sbatch`, do not run them.
 - Compute on the scheduler, never on a login node (`AGENTS.md`) — env builds, tests, scoring and relax included.
 
-## What goes in the code, and what does not
+## What goes in the code
 
-- **Commit messages are one line.** No body.
-- **Nothing in a commit message or a code comment refers to this internal setup**: the reviewer
-  subagents below, their findings by id ("review finding F6"), or the skills machinery. The
-  code is read by users of Nucleo; how the work gets made is not part of what is delivered.
-  A reviewer's finding becomes the technical reason in the code's own terms — write "a
-  stereocheck removes a residue with out-of-tolerance bonds instead of penalising it, so a
-  failed graft vanishes from the mean", never "review finding F6". Reasoning longer than one
-  line belongs in a comment or a doc, not a commit body.
-
-## Reviewer subagents
-
-Three reviewers in `.claude/agents/`, **local to this machine and not tracked in git**. Use them by name with
-the Agent tool; each reports, none edits.
-
-| Agent | Call it | Asks |
-|---|---|---|
-| `scientific-reviewer` | before running an experiment | is the design sound, controlled and able to answer the question? |
-| `code-reviewer` | before a GPU run, and before any commit | is the implementation correct, non-duplicative, honest about failure? |
-| `integrity-reviewer` | before writing down a conclusion | do these numbers support this claim, at this scope? |
-
-`code-reviewer` is deliberately independent and adversarial: it assumes the code is wrong until shown otherwise,
-and reports findings with a concrete failure path rather than agreeing. Pass it the diff or the files, and do
-not defend the code to it — fix what it finds or state why the finding does not apply.
-
-Give each reviewer the artefact and its context explicitly (the proposal text, the files or diff, the run
-outputs with their paths); a subagent starts without this conversation.
+- **Commit messages are one line.** No body. Reasoning longer than one line belongs in a comment or a
+  doc.
 
 ## Experiment conventions for this fork
 

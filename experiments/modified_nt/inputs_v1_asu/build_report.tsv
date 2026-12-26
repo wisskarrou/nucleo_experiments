@@ -1,7 +1,0 @@
-pdb_id	status	est_tokens	n_rna_entities	n_protein_entities	rna_len	prot_len	n_mod_declared	n_mod_sham	n_substituted_uncovered	mod_codes	substituted_positions
-9sfq	ok	686	1	1	86	432	8	8	0	1MA;2MG;4SU;A1I9V;MIA;OMC;PSU	
-9sdf	ok	686	1	1	86	432	8	8	0	1MA;2MG;4SU;A1I9V;MIA;OMC;PSU	
-9s1d	ok	125	3	0	62	0	3	3	0	1MA;OMC;OMU	
-9j5p	ok	471	1	1	89	340	2	2	0	A1L3P;MIA	
-13fn	ok	873	1	2	76	776	1	1	0	T6A	
-11zj	ok	947	2	1	41	864	2	2	0	OMU;SRA	
