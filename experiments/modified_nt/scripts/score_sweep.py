@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """Score every prediction of every arm, keeping the WHOLE ScoreRecord.
 
-Replaces score_tm_sweep.py, which kept only `tm` and `status` and threw away
-`flags`, `coverage`, `identity`, `n_ref_res`, `n_ref_chains`, `chain_map` and the
-provenance. Those were exactly the fields that would have shown, at the time of
-the first run, that four of nine targets were flagged SHORT_TARGET and three
-CHAIN_MAP_AMBIGUOUS -- i.e. that the global TM-score being used as a fold gate was
-not a fold quality for them. Three targets were dropped as "failed to fold" on
-that basis, including the two ALKBH5 m6A complexes, which are the most on-topic
-targets in the study.
+Keeping only `tm` and `status` is not enough. `flags`, `coverage`, `identity`,
+`n_ref_res`, `n_ref_chains`, `chain_map` and the provenance are what show that a
+target was flagged SHORT_TARGET or CHAIN_MAP_AMBIGUOUS -- i.e. that its global
+TM-score is not a fold quality at all. Without them, targets get dropped as
+"failed to fold" on a number that never measured folding, as happened here to the
+two ALKBH5 m6A complexes, the most on-topic targets in the study.
 
 The fold gate here is `rmsd_c1p_kabsch`, not `tm`:
   * TM-score's d0 collapses below SHORT_TARGET_N (= 54, benchmark/scoring/score.py)
@@ -65,15 +63,24 @@ def main() -> int:
                     help="skip OST (no lDDT, no Kabsch RMSD). Triage only: the fold "
                          "gate and the endpoint both need the full record.")
     ap.add_argument("--targets", nargs="*", default=None)
+    # Run directories of superseded series sit beside the current ones under the
+    # same $SCRATCH tree, and their arms carry their own names. Scoring them
+    # against this series' references costs CPU and puts rows in the output that
+    # belong to another input definition.
+    ap.add_argument("--arms", nargs="*", default=None)
     args = ap.parse_args()
 
     from scoring.score import score_pair
 
+    # The compute-side checkout is an rsync mirror with no .git, so `git describe`
+    # fails there and every row would record the scoring code as "unknown". push.sh
+    # leaves the pushed commit in .pushed_rev for exactly this case.
     try:
         rev = subprocess.run(["git", "-C", str(REPO), "describe", "--always", "--dirty"],
                              capture_output=True, text=True, check=True).stdout.strip()
     except Exception:                                             # noqa: BLE001
-        rev = "unknown"
+        pushed = REPO / ".pushed_rev"
+        rev = pushed.read_text().strip() if pushed.exists() else "unknown"
 
     rows = []
     for rundir in sorted(Path(args.runs).glob("modnt_*")):
@@ -83,6 +90,8 @@ def main() -> int:
             continue
         pid, arm = m.group(1), m.group(2)
         if args.targets and pid not in args.targets:
+            continue
+        if args.arms and arm not in args.arms:
             continue
         ref = Path(args.refs) / f"{pid.upper()}.cif.gz"
         if not ref.exists():

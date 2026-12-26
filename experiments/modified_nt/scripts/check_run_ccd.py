@@ -9,9 +9,9 @@ real code, so `b1_buildable` was True for all 75 and the gate printed
 returns None for a code the cache lacks, and `json_parser` (line 293) then does
 `residue.res_id[:]` on it and raises AttributeError.
 
-The guard downstream was inert too: ccd_available_on_jz.txt was written with ALL
-75 codes, missing ones included, so `if available and u not in available` never
-fired.
+The guard downstream was inert too: its list of available codes was written with
+ALL 75 codes, the missing ones included, so `if available and u not in available`
+never fired.
 
 This script calls the real loader, with the real config, on the machine that will
 run the prediction. Run it THERE (it is read-only and cheap, so a login node is

@@ -11,3 +11,5 @@ target	arm	channel	n_struct	reference	n_mod_sites_ref	n_mod_sites_scored	lddt_mo
 9sfq	parent	lddt_stereochecked	25	9SFQ.cif.gz	16	16	0.66006	0.660506923076923	-0.000446923076923067	True
 9sdf	declared	lddt_stereochecked	25	9SDF.cif.gz	16	16	0.662465	0.6664705128205128	-0.004005512820512869	True
 9sdf	parent	lddt_stereochecked	25	9SDF.cif.gz	16	16	0.6807425	0.6779707692307693	0.0027717307692307624	True
+13fk	declared	lddt_stereochecked	25	13FK.cif.gz	1	1	0.11368	0.2794369230769231	-0.16575692307692308	True
+13fk	parent	lddt_stereochecked	25	13FK.cif.gz	1	1	0.07552	0.3283446153846154	-0.2528246153846154	True

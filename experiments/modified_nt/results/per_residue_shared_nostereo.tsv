@@ -9,3 +9,5 @@ target	arm	channel	n_struct	reference	n_mod_sites_ref	n_mod_sites_scored	lddt_mo
 9sfq	parent	lddt_no_stereochecks	25	9SFQ.shared_canon.cif	16	16	0.7327425	0.7014635897435897	0.031278910256410275	True
 9sdf	declared	lddt_no_stereochecks	25	9SDF.shared_mod.cif	16	16	0.71002	0.7021689743589744	0.007851025641025577	True
 9sdf	parent	lddt_no_stereochecks	25	9SDF.shared_canon.cif	16	16	0.7436975	0.708275641025641	0.03542185897435901	True
+13fk	declared	lddt_no_stereochecks	25	13FK.shared_mod.cif	1	1	0.24172	0.38810153846153844	-0.14638153846153845	True
+13fk	parent	lddt_no_stereochecks	25	13FK.shared_canon.cif	1	1	0.09468	0.3708646153846154	-0.2761846153846154	True

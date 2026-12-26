@@ -46,7 +46,7 @@ if [ "${SEQRES_PATCH:-0}" = "1" ]; then
     --control "${SEQRES_CONTROL:-9h8g}" --runs "$SCRATCH/nucleo_runs"
 fi
 
-# The per-residue sweep is the slow block; SWEEP=0 runs only the oracle below.
+# The per-residue sweep is the slow block; SWEEP=0 skips it.
 if [ "${SWEEP:-1}" = "1" ]; then
   python -u experiments/modified_nt/scripts/per_residue_sweep.py \
     --runs "$SCRATCH/nucleo_runs" \
@@ -56,14 +56,4 @@ if [ "${SWEEP:-1}" = "1" ]; then
     ${SHARED_REFS:+--shared-refs "$SHARED_REFS"} \
     ${NOSTEREO:+--no-stereochecks} \
     --out "$OUT/$TAG.tsv"
-fi
-
-# The shape oracle: the ceiling for any placement-blind method (see shape_oracle.py).
-if [ "${ORACLE:-0}" = "1" ]; then
-  python -u experiments/modified_nt/scripts/shape_oracle.py \
-    --runs "$SCRATCH/nucleo_runs" \
-    --targets $TARGETS \
-    --per-arm "${PERARM:-5}" \
-    ${REFS:+--refs "$REFS"} \
-    --out "$OUT/${TAG}_shape_oracle.tsv"
 fi

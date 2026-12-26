@@ -42,9 +42,14 @@ case "$MODE" in
     # Write OUTSIDE the mirror: push.sh runs rsync --delete over this checkout, so
     # a result written into it survives only until the next push.
     mkdir -p "$SCRATCH/nucleo_runs/modnt_scores"
+    # ARMS defaults to the two arms of this series: the run tree also holds
+    # directories from the superseded asymmetric-unit series, whose inputs are a
+    # different definition of the same target.
     python experiments/modified_nt/scripts/score_sweep.py \
       --runs "$SCRATCH/nucleo_runs" \
-      --out "$SCRATCH/nucleo_runs/modnt_scores/scores.tsv"
+      ${TARGETS:+--targets $TARGETS} \
+      --arms ${ARMS:-declared parent} \
+      --out "$SCRATCH/nucleo_runs/modnt_scores/${TAG:-scores}.tsv"
     ;;
   localtest)
     # Does the per-residue channel work on structures ALREADY on disk?
