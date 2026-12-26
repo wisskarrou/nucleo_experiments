@@ -16,8 +16,8 @@ to reproduce the runs.
 
 | | Question | Status |
 |---|---|---|
-| **Q1** | Are modified positions built less accurately than canonical positions in the same chain? | Measured on 6 targets |
-| **Q2** | Does declaring the CCD code change accuracy against the modified reference, compared with giving the model the canonical parent? | Measured on 5 targets |
+| **Q1** | Are modified positions built less accurately than canonical positions in the same chain? | Measured on 7 targets |
+| **Q2** | Does declaring the CCD code change accuracy against the modified reference, compared with giving the model the canonical parent? | Measured on 6 targets |
 | **Q3** | Does the model miss the *structural consequence* of a modification? | Out of scope — needs matched modified/unmodified structures of one construct |
 
 Q2 is the question with consequences for users: a null result would say the `modifications` block
@@ -61,6 +61,10 @@ OpenMM fails on the `declared` arm (`docs/postprocessing.md` §10). If `parent` 
 
 Templates-on is the deployed configuration and is **not** what is measured here. Runs with and
 without protein MSAs are likewise different conditions and must not be pooled.
+
+**MSA-free is a cost decision and a temporary one**, taken because rMSA needs large databases
+staged and hours of CPU per sequence; the crossed condition, protein MSAs plus rMSA RNA alignments,
+is the next series.
 
 ### Metrics
 
@@ -175,15 +179,15 @@ truncation over 20 nt). Coverage alone would not separate an ordinary frayed 3�
 | natural stratum | 47 | synthetic chemistry — a different study |
 | fits the measured token budget | 14 | ribosomes and spliceosomes, median 4,728 tokens |
 | ≥20 reference residues and ≥1 modification survive loading | 8 | 6-nt RNAs; 2′-F constructs whose reference evaporates under the O2′ rule |
-| fold gate | 5 + 1 marginal | MSA-free complexes that misfolded |
+| fold gate | 6 + 1 marginal | two 8-mers: one whose lDDT is 0.32, one with 4 modelled reference residues |
 
 The coverage gate applies to every candidate and bites hardest on the larger entries added later: of
 the nine ribosomal entries that pass the earlier gates, all nine are masked domain reconstructions
 and are excluded, and they are two particles rather than nine independent targets.
 
 The binding constraints are **protein size** and **the MSA**, not the chemical dictionary. The
-token budget comes from measurement, not assumption: peak GPU memory was probed against token count
-(`scripts/probe_memory.slurm`), giving a practical ceiling near 3,250 tokens on an 80 GB card, above
+token budget comes from measurement, not assumption: peak GPU memory was sampled against token count
+while real predictions ran, giving a practical ceiling near 3,250 tokens on an 80 GB card, above
 which targets OOM or fail to produce a structure within the wall clock.
 
 ## CCD coverage
@@ -277,7 +281,6 @@ Jobs write outputs outside the repository checkout: `scripts/jz/push.sh` mirrors
 stage0_targets/   candidate table from the post-cutoff RCSB query
 stage1_gates/     code and coverage gates, per-code CCD definitions, the supplement, references
 inputs/           per-target input JSON, one file per arm, with a build report
-inputs_v1_asu/    superseded inputs (asymmetric unit, no cofactors), kept only for traceability
 scripts/          selection, input building, scoring and analysis; Slurm job templates
 results/          every table in RESULTS.md, with its per-structure companion
 RESULTS.md        the write-up

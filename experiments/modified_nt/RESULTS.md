@@ -365,8 +365,8 @@ model does not flag these sites despite building them poorly.
 
 9J5P passes coverage yet is **excluded from Q2 and unpaired in Q1**. Its `A1L3P` is typed
 non-polymer in the CCD, so OST does not score it inside the polymer under its own name — but does
-once it is renamed to the canonical parent. The arms would be averaged over different residues. The
-gate catches this and names it: `only in parent [('A', 35)]`.
+once it is renamed to the canonical parent. The arms would therefore be averaged over different
+residues, and the pairing gate marks the target `paired = False` rather than differencing them.
 
 Its declared-arm figure therefore rests on **one residue, `MIA`** (Δ −0.6022). Its parent-arm figure
 (−0.6754) is over both sites, so the two are not strictly comparable, and 9J5P is kept out of
