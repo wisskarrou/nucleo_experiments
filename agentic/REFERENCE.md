@@ -1,5 +1,8 @@
 # Agentic Folding reference
 
+> **Modified file.** Changed by wisskarrou in 2026 in the `nucleo_experiments` fork, from Nucleo v1.0.4
+> (`c48a9cb`): modified-residue mechanics added to section 2, and SE-38 added.
+
 Formats, checkpoint facts, sharp edges and the scripts behind `PLAYBOOK.md`. This file holds mechanics; the
 reasons are in PLAYBOOK, cited by rule id. Paths are relative to the checkout root. Every site-specific path or
 name is an environment variable (section 1); this file never spells one out.

@@ -1,5 +1,8 @@
 # Agentic Folding playbook
 
+> **Modified file.** Changed by wisskarrou in 2026 in the `nucleo_experiments` fork, from Nucleo v1.0.4
+> (`c48a9cb`): rules RES-20 and RLX-10 added, CASP-02 extended, for modified residues.
+
 Decision rules for an agent that predicts an RNA (or RNA complex) structure and selects five models. Each rule
 states the method and, after "Why:", the reason. This file holds the rationale; formats, flags, scripts and
 checkpoint facts are in `REFERENCE.md`, and each rule points there instead of restating them. Site paths and tools

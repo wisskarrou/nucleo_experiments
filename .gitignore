@@ -1,3 +1,5 @@
+# Modified by wisskarrou in 2026 (nucleo_experiments fork of Nucleo v1.0.4): entries added at the end.
+
 # Byte-compiled / optimized / DLL files
 *__pycache__/
 *.py[cod]

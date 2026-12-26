@@ -1,5 +1,10 @@
 <h1 align="center">Nucleo</h1>
 
+> **Unofficial fork.** This is `nucleo_experiments`, a modified copy of
+> [Nucleo](https://github.com/RNA-Structure-AI-HHMI/nucleo) v1.0.4 (`c48a9cb`) used for experiments on modified
+> nucleotides ([`experiments/modified_nt/`](experiments/modified_nt/README.md)). It is not affiliated with or endorsed
+> by the Nucleo authors. The rest of this README is theirs.
+
 <p align="center">
   <b>Improved global accuracy in RNA structure prediction with Nucleo + Agentic Folding</b>
 </p>

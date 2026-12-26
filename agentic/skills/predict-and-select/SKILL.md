@@ -6,6 +6,9 @@ description: Use when given an RNA (or RNA complex) sequence and a one-line desc
 
 # predict-and-select
 
+> **Modified file.** Changed by wisskarrou in 2026 in the `nucleo_experiments` fork, from Nucleo v1.0.4
+> (`c48a9cb`): steps extended to declare and check modified residues (RES-20, RLX-10).
+
 The main Agentic Folding workflow, from a sequence to a relaxed, checked five-model bundle, driven by the Nucleo
 CASP fleet. The decision rules are in `agentic/PLAYBOOK.md`, cited here by rule id; formats, flags and sharp edges are
 in `agentic/REFERENCE.md`, cited by section or SE id; tool status is REFERENCE section 16. This file gives the order,
