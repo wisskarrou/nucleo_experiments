@@ -61,7 +61,6 @@ Each target is folded in **four configurations**, the crossing of two deliberate
 | **Q1** | Are modified positions built less accurately than canonical positions in the same chain? | modified vs canonical residues *within* an arm | 7 paired targets, plus 9J5P unpaired |
 | **Q2** | Does declaring the CCD code change accuracy against the modified reference, compared with giving the model the canonical parent? | `declared` vs `parent` | 6 targets |
 | **—** | How much of either answer depends on having alignments? | the two MSA conditions, never pooled | 10 targets |
-| **Q3** | Does the model miss the *structural consequence* of a modification? | — | Out of scope: needs matched modified/unmodified structures of one construct |
 
 Q2 is the question with consequences for users: a null result would say the `modifications` block
 changes little in the output.
