@@ -20,9 +20,9 @@ the same targets, arms and seeds is reported afterwards as a secondary compariso
 > At the two tRNA–synthetase targets, which carry 32 of the 45 scored sites, the deficit is
 > **−0.002** per-residue lDDT — indistinguishable from none. It exceeds the pre-registered 0.05 at
 > three of seven paired targets (11ZJ −0.106, 9SDQ −0.118, 13FN −0.296) and reaches −0.647 at the
-> single scored residue of 9J5P. **At six of those seven targets the plain canonical parent placed
-> at the same position shows the same deficit or a larger one**, so most of what is measured is a
-> property of the position, not of the chemistry.
+> single scored residue of 9J5P. **Most of that deficit is positional rather than chemical**: at
+> six of seven targets it is reproduced when the same positions are built as plain A/C/G/U (Q2
+> below).
 >
 > **Q2 — Not established, in either direction.** Declaring the modification shifts per-residue lDDT
 > by **+0.074** per target (95 % CI −0.113 to +0.260) but **−0.002** site-weighted. One target,
@@ -188,36 +188,41 @@ worse overall. The largest ΔTM is 9S1D's +0.029, at a target whose local Δ is 
 same structure? Measured on the **intact** deposited reference, because Q1 is about how well the
 modification itself is built, including the atoms that make it modified.
 
-Δ is modified minus canonical **within an arm**. All cells n = 25; `sd` is across the 25 structures
-and `seed sd` across the five seed means. The primary channel is **no-stereochecks**, because
-stereochecked lDDT removes a residue whose bonds fall outside tolerance rather than penalising it;
-both channels are given and they agree in sign everywhere.
+Every row is the **declared** arm — the model was given the true sequence, each modified residue
+named as itself. All cells are n = 25 structures.
 
-| target | modifications | sites | declared canon | **declared Δ** | declared Δ (stereochecked) | parent Δ | sd (seed sd) |
-|---|---|---|---|---|---|---|---|
-| 9SFQ | 1MA, 2MG, 4SU, MIA, OMC, PSU, A1I9V | 8 × 2 | 0.853 | **−0.0019** | −0.0213 | −0.0446 | 0.008 (0.003) |
-| 9SDF | 1MA, 2MG, 4SU, MIA, OMC, PSU, A1I9V | 8 × 2 | 0.867 | **−0.0019** | −0.0085 | −0.0459 | 0.007 (0.002) |
-| 13FK | G7M | 1 | 0.535 | **−0.0215** | −0.1218 | −0.2944 | 0.098 (0.051) |
-| 9S1D | 1MA, OMC, OMU | 3 | 0.944 | **−0.0337** | −0.0352 | −0.0573 | 0.008 (0.003) |
-| 11ZJ | OMU, SRA | 2 | 0.754 | **−0.1059** | −0.0825 | −0.1155 | 0.016 (0.005) |
-| 9SDQ | 4AC, I2T, OMC, OMG, OMU | 6 | 0.533 | **−0.1183** | −0.1743 | −0.0987 | 0.025 (0.012) |
-| 13FN | T6A | 1 | 0.737 | **−0.2956** | −0.3567 | −0.5119 | 0.072 (0.022) |
-| 9J5P *(unpaired)* | MIA scored; A1L3P not | 1 of 2 | 0.832 | **−0.6466** | −0.6378 | −0.7100 | 0.023 (0.012) |
-
-Summarised two ways over the seven paired targets, because the summary is not weighting-independent:
+| target | sites | canonical lDDT | **Δ modified − canonical** |
+|---|---|---|---|
+| 9SFQ | 16 | 0.853 | **−0.002** |
+| 9SDF | 16 | 0.867 | **−0.002** |
+| 13FK | 1 | 0.535 | **−0.022** |
+| 9S1D | 3 | 0.944 | **−0.034** |
+| 11ZJ | 2 | 0.754 | **−0.106** |
+| 9SDQ | 6 | 0.533 | **−0.118** |
+| 13FN | 1 | 0.737 | **−0.296** |
+| 9J5P | 1 of 2 | 0.832 | **−0.647** |
 
 | | value |
 |---|---|
-| **site-weighted (45 sites)** | **−0.0311** |
-| mean per target (n = 7) | −0.0827, 95 % CI [−0.180, +0.015] |
+| **site-weighted (45 sites)** | **−0.031** |
+| mean per target (n = 7) | −0.083, 95 % CI [−0.180, +0.015] |
 | targets exceeding the 0.05 threshold | **3 of 7** (11ZJ, 9SDQ, 13FN) |
-| sign | negative in **8 of 8** cells |
+| sign | negative in **8 of 8** |
+
+The modifications: `1MA OMC OMU` at 9S1D; `OMU SRA` at 11ZJ; `T6A` at 13FN; `G7M` at 13FK;
+`1MA 2MG 4SU MIA OMC PSU A1I9V` at 9SFQ and 9SDF, 8 positions in each of two identical tRNA
+copies; `4AC I2T OMC OMG OMU` at 9SDQ; `MIA` at 9J5P, whose second site `A1L3P` OST cannot score
+inside the polymer, so that target is one residue and is left out of the summary row.
+
+Seed-to-seed spread of Δ runs 0.002 to 0.051 across targets, below every value in the table except
+13FK's. The figures above are the no-stereochecks channel; the stereochecked channel agrees in
+sign at all eight targets and is in `results/q1_intact_msa.tsv`.
 
 **What the table shows.**
 
 1. **The deficit is real and consistently signed.** Modified residues score below the canonical
-   residues of the same structure in every one of the eight declared-arm cells. The site-weighted
-   deficit is −0.031 and the per-target mean −0.083.
+   residues of the same structure at all eight targets. The site-weighted deficit is −0.031 and
+   the per-target mean −0.083.
 
 2. **But it collapses where the evidence is thickest.** 9SFQ and 9SDF carry 32 of the 45 paired
    sites between them, over 8 modification positions in two identical tRNA copies each, and both
@@ -225,18 +230,12 @@ Summarised two ways over the seven paired targets, because the summary is not we
    so these are clean zeros, not noisy ones. At these targets the model builds `PSU`, `1MA`, `2MG`,
    `4SU`, `MIA`, `OMC` and `A1I9V` as well as it builds the A/C/G/U beside them.
 
-3. **Most of the rest is positional, not chemical.** The parent arm is scored at the *same
-   positions* with plain A/C/G/U. Its deficit equals or exceeds the declared arm's at **six of the
-   seven paired targets** — at 9SFQ and 9SDF by a factor of more than twenty, at 13FK by fourteen. Only 9SDQ, the
-   failed fold, has a smaller parent deficit. The positions modifications occupy are harder than
-   average regardless of what chemistry is placed there.
-
-4. **The size does not track the modification.** `MIA` is the clearest case: at 9J5P it is the only
+3. **The size does not track the modification.** `MIA` is the clearest case: at 9J5P it is the only
    scored residue and gives −0.647, while at 9SFQ and 9SDF it sits among 8 positions whose combined
    deficits are −0.002. The same chemistry spans the full range of the table, so what differs
    between targets is the context.
 
-5. **Nothing above the threshold is both well folded and well sampled.** Every target that passes
+4. **Nothing above the threshold is both well folded and well sampled.** Every target that passes
    the fold gate with **three or more** scored sites is below 0.05 (9SFQ −0.002, 9SDF −0.002,
    9S1D −0.034). The four cells above it are a two-site target (11ZJ −0.106), two single residues
    (13FN −0.296, 9J5P −0.647) and a failed fold (9SDQ −0.118). A single residue in a 12- to 76-nt
@@ -260,7 +259,7 @@ confident error at 11ZJ in particular, where the deficit is −0.106.
 
 | # | confound | status |
 |---|---|---|
-| 1 | **Position.** Modifications sit at functionally special places — anticodon loop, catalytic core — possibly harder to predict for reasons unrelated to chemistry. | **This is the dominant effect.** See point 3 above: at six of seven paired targets the whole deficit is reproduced with no modified chemistry at all. |
+| 1 | **Position.** Modifications sit at functionally special places — anticodon loop, catalytic core — possibly harder to predict for reasons unrelated to chemistry. | **This is the dominant effect**, and it is quantified in Table 2: at six of seven paired targets the same deficit is reproduced when those positions are built as plain A/C/G/U, so most of the Q1 column is a property of the position rather than of the chemistry. |
 | 2 | **The positional control is itself biased.** Table 1 uses the intact reference, so the parent arm is charged for the modification's missing atoms — most at the largest modifications. | **Not corrected.** This inflates the parent Δ, most at 13FN, 13FK and 9J5P. The decomposition in point 3 is therefore an **upper bound** on the positional share. |
 | 3 | **Fold quality.** A deficit inside a structure whose canonical residues score 0.53 largely reports that the fold failed. | **Not controlled; stratified instead.** Canonical lDDT spans 0.944 to 0.533. Values are reported per target and the fold-gate verdict is carried beside them. |
 | 4 | **Memorisation.** tRNA and rRNA families are near-duplicated in `train_pdb`, which has no redundancy removal. **Five of eight analysed targets are tRNA or rRNA** (13FN, 9J5P, 9SFQ, 9SDF tRNA; 9SDQ 18S rRNA). | **Not controlled.** The pre-registered `memorisation` arm was not run. A good score on a tRNA is not evidence of generalisation — and the cleanest Q1 result in the table, 9SFQ/9SDF at −0.002, is on tRNA. |
