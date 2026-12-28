@@ -172,6 +172,12 @@ def confidence_for(cif: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True)
+    ap.add_argument("--condition", default="", choices=["", "msa"],
+                    help="which MSA condition's runs to read: '' = the MSA-free series "
+                         "(modnt_<target>_<arm>), 'msa' = the series with alignments "
+                         "(modnt_<target>_<arm>_msa). One condition per sweep: the two "
+                         "are never mixed, and this also selects the declared-arm run "
+                         "the modified-site positions are read from.")
     ap.add_argument("--refs", default=str(EXP / "stage1_gates/refs_assembly1"))
     ap.add_argument("--targets", nargs="+", required=True)
     ap.add_argument("--arms", nargs="+", default=["declared", "parent"])
@@ -209,6 +215,8 @@ def main():
               "--no-stereochecks, or run without --shared-refs.", file=sys.stderr)
         return 1
     runs = Path(a.runs)
+    # "" or "_msa"; appended to every run directory name below.
+    suffix = f"_{a.condition}" if a.condition else ""
     # Targets whose two shared-atom variants do not cover the same residues even
     # with stereochecks off have no paired contrast at all; build_shared_ref.py
     # records them rather than letting the arms be averaged over different sets.
@@ -251,7 +259,10 @@ def main():
         sites = ref_sites(ref)
         ref_mods = sorted({v for v in sites.values() if v not in CANON})
         # modified positions in MODEL numbering, from the declared arm
-        dec = sorted((runs / f"modnt_{tgt}_declared" / "latest").glob(
+        # Same condition as the arms below: reading the modified-site positions from
+        # the MSA-free declared run while scoring MSA arms would silently cross the
+        # two conditions in the experiment's headline metric.
+        dec = sorted((runs / f"modnt_{tgt}_declared{suffix}" / "latest").glob(
             "*/seed_*/predictions/*_sample_*.cif"))
         if not dec:
             print(f"{tgt}: no declared structures; skipping", file=sys.stderr)
@@ -281,7 +292,7 @@ def main():
                     print(f"  {arm}: no shared reference {cand}", file=sys.stderr)
                     continue
                 ref_for_arm = cand
-            d = runs / f"modnt_{tgt}_{arm}" / "latest"
+            d = runs / f"modnt_{tgt}_{arm}{suffix}" / "latest"
             cifs = sorted(d.glob("*/seed_*/predictions/*_sample_*.cif"))[:a.per_arm]
             if not cifs:
                 print(f"  {arm}: no structures under {d}", file=sys.stderr); continue

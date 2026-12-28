@@ -1,0 +1,124 @@
+[
+  {
+    "name": "9sdq_declared_msa",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "AUUGACGGAAGGGCACCACCAGGAGUGGAGCCUGCGGCUUAAUUUGACUCAACACGGGGAAACUUACCAGGUCCAGACAUAGUAAGGAUUGACAGACUGAGAGCUCUUUCUUGAUUCUAUGGGUGGUGGUGCAUGGCCGUUCUUAGUUGGUGGAGCGAUUUGUCUGGUUAAUUCCGUUAACGAACGAGACCUCAGCCUGCUAACUAGCUACGUGGAGGCAUCCCUUCACGGCCGGCUUCUUAGAGGGACUAUGGCCGUUUAGGCCAAGGAAGUUUGAGGCAAUAACAGGUCUGUGAUGCCCUUAGAUGUUCUGGGCCGCACGCGCGCUACACUGAUGUAUUCAACGAGUUCACACCUUGGCCGACAGGCCCGGGUAAUCUUUGAAAUUUCAUCGUGAUGGGGAUAGAUCAUUGCAAUUGUUGGUCUUCAACGAGGAAUUCCUAGUAAGCGCGAGUCAUCAGCUCGCGUUGACUACGUCCCUGCCCUUUGUACACACCG",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_I2T",
+              "basePosition": 49
+            },
+            {
+              "modificationType": "CCD_OMC",
+              "basePosition": 73
+            },
+            {
+              "modificationType": "CCD_OMG",
+              "basePosition": 129
+            },
+            {
+              "modificationType": "CCD_4AC",
+              "basePosition": 138
+            },
+            {
+              "modificationType": "CCD_OMU",
+              "basePosition": 238
+            },
+            {
+              "modificationType": "CCD_OMG",
+              "basePosition": 288
+            }
+          ],
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_2010026559.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MATQISKKRKFVADGVFYAELNEVLTRELAEDGYSGVEVRVTPMRTEIIIRATRTQNVLGEKGRRIRELTSLVQKRFKFPVDSVELYAEKVNNRGLCAIAQAESLRYKLLGGLAVRRACYGVLRFVMESGAKGCEVIVSGKLRAARAKSMKFKDGYMVSSGQPTKEYIDAAVRHVLLRQGVLGIKVKIMLDWDPTGKSGPKTPLPDVVIIHAPKDDVVYSAPAQAAAPVTLVQEAPLTTVDYPEMIPPVA",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p07_ed577b3aca.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MAASAEIDAEIQQQLTNEVKLFNRWSFDDVSVTDISLVDYIGVQPSKHATFVPHTAGRYSVKRFRKAQCPIVERLTNSLMMHGRNNGKKLMAVRIVKHAMEIIHLLSDLNPIQVIIDAIVNSGPREDATRIGSAGVVRRQAVDISPLRRVNQAIFLLTTGAREAAFRNIKTIAECLADELINAAKGSSNSYAIKKKDEIERVAKANR",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p08_5cd5ab43b4.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MADVEPEVAAAGVPKKRTFKKFAFKGVDLDALLDMSTDDLVKLFSSRIRRRFSRGLTRKPMALIKKLRKAKREAPAGEKPEPVRTHLRNMIIVPEMIGSIIGVYNGKTFNQVEIKPEMIGHYLAEFSISYKPVKHGRPGVGATHSSRFIPLK",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p09_10fe179d68.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MATQPATESVQCFGRKKTAVAVTHCKRGSGLIKLNGCPIELFQPEILRFKIFEPILLLGKHRFAGVNMRIRVNGGGHTSQVYAIRQSIAKALVAYYQKYVDEQSKKEIKDILVRYDRTLLVADPRRCEPKKFGGRGARSRYQKSYR",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p10_a5b03e97dc.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MSLVANEEFQHILRVLNTNVDGKQKIMFALTSIKGIGRRLANIVCKKADVDMNKRAGELSAAEIDNLMTIVANPRQFKIPDWFLNRQKDYKDGKYSQVVSNALDMKLRDDLERLKKIRNHRGLRHYWGLRVRGQHTKTTGRRGKTVGVSKKR",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p11_3c3f81461e.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MATGKTVKDVSPHEFVKAYAAHLKRSGKIELPLWTDIVKTGKLKELAPYDPDWYYIRAASMARKVYLRGGLGVGAFRRIYGGSKRNGSRPPHFCKSSGGVARHILQQLQTMNIVDLDTKGGRKITSSGQRDLDQVAGRIAAA",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p12_198afcb221.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MATAYQPMKPGKAGLEEPLEQIHKIRITLSSKNVKNLEKVCTDLVRGAKDKRLRVKGPVRMPTKVLKITTRKAPCGEGTNTWDRFELRVHKRVIDLFSSPDVVKQITSITIEPGVEVEVTIADS",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p13_f4d00837ae.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MDSQIKHAVVVKVMGRTGSRGQVTQVRVKFTDSDRFIMRNVKGPVREGDVLTLLESEREARRLR",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p14_d4f13e23d4.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MGHSNVWNSHPKKYGPGSRLCRVCGNSHGLIRKYGLNCCRQCFRSNAKEIGFIKYR",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p15_61b53dd889.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MAPKKDKVPPPSSKPAKSGGGKQKKKKWSKGKQKEKVNNMVLFDQGTYDKLLTEAPKFKLITPSILSDRMRINGSLARRAIRELMAKGLIRMVSAHSSQQIYTRATNT",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p16_376b899e79.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MIISEANRKEICKYLFKEGVCFAKKDFNLAKHPLIDVPNLQVIKLMQSFKSKEYVRETFAWMHYYWFLTNEGIEFLRTYLNLPSDVVPATLKKSAKPGGRPFGGPPGDRSRGPRHEGGDRPRFGDRDGYRAGPRAGGEFGGEKGGAPADYQPSFQGSGRGFGRGAGGYSAAAPSGSGLP",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p17_24cbe4a022.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MGRVRTKTVKKSSRQVIEKYYSRMTLDFHTNKKILEEVAIIPSKRLRNKIAGFSTHLMKRIQKGPVRGISLKLQEEERERRMDFVPDESAIKTDEIKVDKETLEMLASLGMSDTPGISAVEPQQAMAPIAAFGGGRAPRRY",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p18_7ca36a6db9.a3m"
+        }
+      }
+    ]
+  }
+]

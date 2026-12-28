@@ -1,0 +1,111 @@
+[
+  {
+    "name": "rna_2010026559",
+    "sha256_10": "2010026559",
+    "length": 498,
+    "targets": [
+      "9sdq"
+    ],
+    "sequence": "AUUGACGGAAGGGCACCACCAGGAGUGGAGCCUGCGGCUUAAUUUGACUCAACACGGGGAAACUUACCAGGUCCAGACAUAGUAAGGAUUGACAGACUGAGAGCUCUUUCUUGAUUCUAUGGGUGGUGGUGCAUGGCCGUUCUUAGUUGGUGGAGCGAUUUGUCUGGUUAAUUCCGUUAACGAACGAGACCUCAGCCUGCUAACUAGCUACGUGGAGGCAUCCCUUCACGGCCGGCUUCUUAGAGGGACUAUGGCCGUUUAGGCCAAGGAAGUUUGAGGCAAUAACAGGUCUGUGAUGCCCUUAGAUGUUCUGGGCCGCACGCGCGCUACACUGAUGUAUUCAACGAGUUCACACCUUGGCCGACAGGCCCGGGUAAUCUUUGAAAUUUCAUCGUGAUGGGGAUAGAUCAUUGCAAUUGUUGGUCUUCAACGAGGAAUUCCUAGUAAGCGCGAGUCAUCAGCUCGCGUUGACUACGUCCCUGCCCUUUGUACACACCG"
+  },
+  {
+    "name": "rna_fdb2050163",
+    "sha256_10": "fdb2050163",
+    "length": 89,
+    "targets": [
+      "9j5p"
+    ],
+    "sequence": "GCCGGGGUGGUGGAAUUGGCAGACACACAGGACUUAAAAUCCUGCGGUAGGUGACUACCGUGCCGGUUCAAGUCCGGCCCUCGGCACCA"
+  },
+  {
+    "name": "rna_2d45ce74f4",
+    "sha256_10": "2d45ce74f4",
+    "length": 86,
+    "targets": [
+      "9sdf"
+    ],
+    "sequence": "GGGCAGGUGCCCGAGUGGCCAAAGGGGACGGUCUGUAAAACCGUUGGCGUAUGCCUUCGCUGGUUCGAAUCCAGCCCUGCCCACCA"
+  },
+  {
+    "name": "rna_917b9181f2",
+    "sha256_10": "917b9181f2",
+    "length": 86,
+    "targets": [
+      "9sfq"
+    ],
+    "sequence": "GGGCAGGUGCCCGAGCGGCCAAAGGGGACGGUCUGUAAAACCGUUGGCGUAUGCCUUCGCUGGUUCGAAUCCAGCCCUGCCCACCA"
+  },
+  {
+    "name": "rna_d68ea1b372",
+    "sha256_10": "d68ea1b372",
+    "length": 76,
+    "targets": [
+      "13fn"
+    ],
+    "sequence": "GCCGAUAUAGCUCAGUUGGUAGAGCAGCGCAUUCGUAAUGCGAAGGUCGUAGGUUCGACUCCUAUUAUCGGCACCA"
+  },
+  {
+    "name": "rna_60b4651fb1",
+    "sha256_10": "60b4651fb1",
+    "length": 24,
+    "targets": [
+      "9s1d"
+    ],
+    "sequence": "GCUGGGACAACUAGACAUACAGUG"
+  },
+  {
+    "name": "rna_625f1372ae",
+    "sha256_10": "625f1372ae",
+    "length": 24,
+    "targets": [
+      "9s1d"
+    ],
+    "sequence": "GGAAGCUCUGACCGACCCCCAGCC"
+  },
+  {
+    "name": "rna_7c1cadb27a",
+    "sha256_10": "7c1cadb27a",
+    "length": 23,
+    "targets": [
+      "11zj"
+    ],
+    "sequence": "UAAAGUGCUUAUAGUGCAGGUAG"
+  },
+  {
+    "name": "rna_ac065408c6",
+    "sha256_10": "ac065408c6",
+    "length": 18,
+    "targets": [
+      "11zj"
+    ],
+    "sequence": "CACUAUAAGCACUUUAAA"
+  },
+  {
+    "name": "rna_89ee5d5e33",
+    "sha256_10": "89ee5d5e33",
+    "length": 16,
+    "targets": [
+      "13fk"
+    ],
+    "sequence": "GCAGCCGCCGCGGUAA"
+  },
+  {
+    "name": "rna_acc3cb8259",
+    "sha256_10": "acc3cb8259",
+    "length": 14,
+    "targets": [
+      "9s1d"
+    ],
+    "sequence": "CCACUGAGAGCUUC"
+  },
+  {
+    "name": "rna_252c958028",
+    "sha256_10": "252c958028",
+    "length": 8,
+    "targets": [
+      "21hp",
+      "21km"
+    ],
+    "sequence": "UGGACUGC"
+  }
+]

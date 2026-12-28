@@ -22,9 +22,12 @@ export NUCLEO_OST=/lustre/fswork/projects/rech/wnk/$USER/conda/envs/nucleo_ost/b
 conda activate /lustre/fswork/projects/rech/wnk/$USER/conda/envs/nucleo
 echo "code=$(cat .pushed_rev)"
 OUT=$SCRATCH/nucleo_runs/modnt_scores
+# See per_residue.slurm: without this the script defaults to the MSA-free runs.
+CONDITION=${CONDITION:-}
 python -u experiments/modified_nt/scripts/shared_atom_quality.py \
   --runs "$SCRATCH/nucleo_runs" \
   --shared-refs "$OUT/shared_refs" \
   --targets ${TARGETS:-9s1d 11zj 9j5p 13fn 9sfq 9sdf} \
   --per-arm "${PERARM:-25}" \
-  --out "$OUT/${TAG:-shared_atom_quality}.tsv"
+  ${CONDITION:+--condition "$CONDITION"} \
+  --out "$OUT/${TAG:-shared_atom_quality${CONDITION:+_$CONDITION}}.tsv"

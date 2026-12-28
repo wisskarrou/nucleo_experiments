@@ -26,7 +26,12 @@ mkdir -p "$OUT"
 TARGETS=${TARGETS:-9s1d 11zj 9j5p 13fn 9sfq 9sdf}
 # TAG names this job's output files. Per-target jobs run in parallel and would
 # otherwise all write $OUT/per_residue.tsv over each other.
-TAG=${TAG:-per_residue}
+# Which MSA condition's runs to read. The sweep scripts default to the MSA-FREE
+# series, so a job that does not pass this would silently re-score the old runs
+# and write them under an MSA-looking name. The condition is also folded into
+# the default TAG so the two conditions cannot overwrite each other's output.
+CONDITION=${CONDITION:-}
+TAG=${TAG:-per_residue${CONDITION:+_$CONDITION}}
 
 # Shared-atom references: see build_shared_ref.py. Built BEFORE the sweep, since
 # the sweep is what consumes them. Only when asked, so the raw-reference numbers
@@ -52,6 +57,7 @@ if [ "${SWEEP:-1}" = "1" ]; then
     --runs "$SCRATCH/nucleo_runs" \
     --targets $TARGETS \
     --per-arm "${PERARM:-5}" \
+    ${CONDITION:+--condition "$CONDITION"} \
     ${REFS:+--refs "$REFS"} \
     ${SHARED_REFS:+--shared-refs "$SHARED_REFS"} \
     ${NOSTEREO:+--no-stereochecks} \

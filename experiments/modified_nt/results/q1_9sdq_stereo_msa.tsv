@@ -1,0 +1,3 @@
+target	arm	channel	n_struct	reference	n_mod_sites_ref	n_mod_sites_scored	lddt_modified	lddt_canonical	delta_mod_minus_can	paired
+9sdq	declared	lddt_stereochecked	25	9SDQ.ostseqres.cif	6	6	0.25998	0.43428431771894094	-0.17430431771894095	True
+9sdq	parent	lddt_stereochecked	25	9SDQ.ostseqres.cif	6	6	0.37302	0.43888570264765786	-0.06586570264765784	True

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "9s1d_parent_msa",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "CCACUGAGAGCUUC",
+          "count": 1,
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_acc3cb8259.a3m"
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGCUCUGACCGACCCCCAGCC",
+          "count": 1,
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_625f1372ae.a3m"
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GCUGGGACAACUAGACAUACAGUG",
+          "count": 1,
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_60b4651fb1.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GUN",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "NA",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

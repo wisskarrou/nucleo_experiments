@@ -24,8 +24,10 @@ set -euo pipefail
 
 CF=/lustre/fshomisc/sup/hpe/pub/miniforge/26.1.1-3/envs/colabfold-1.6.3-v100/bin
 DB=/lustre/fsmisc/dataset/ColabFold/230517
-QUERY=experiments/modified_nt/inputs/proteins.fasta
-OUT=$SCRATCH/nucleo_runs/modnt_protein_msa
+# QUERY/OUT are overridable: the 9SDQ chains were searched after the first seven,
+# against the same database, rather than re-running the whole set.
+QUERY=${QUERY:-experiments/modified_nt/inputs/proteins.fasta}
+OUT=${OUT:-$SCRATCH/nucleo_runs/modnt_protein_msa}
 
 cd "$SLURM_SUBMIT_DIR"
 [[ -f $QUERY ]] || { echo "no query fasta: $QUERY" >&2; exit 1; }

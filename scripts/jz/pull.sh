@@ -17,5 +17,10 @@ RUNS=${JZ_RUNS:-$(ssh "$HOST" 'bash -lc "printf %s \"\$SCRATCH\""')/nucleo_runs}
 SRC=$RUNS/$RUN
 
 mkdir -p "$REPO/runs/$RUN"
-rsync -az "$@" "$HOST:$SRC/" "$REPO/runs/$RUN/"
+# --copy-unsafe-links: the ranked bundle in top_5_by_plddt/ is symlinks to absolute
+# $SCRATCH paths, which do not exist here, so a plain -az lands them dangling and the
+# headline five models of every run are unreadable on this machine. This materialises
+# links that point outside the transferred tree (all absolute ones) and leaves internal
+# relative links as links.
+rsync -az --copy-unsafe-links "$@" "$HOST:$SRC/" "$REPO/runs/$RUN/"
 echo "pulled $HOST:$SRC -> runs/$RUN"

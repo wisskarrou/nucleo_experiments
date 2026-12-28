@@ -1,0 +1,15 @@
+target	arm	channel	n_struct	reference	n_mod_sites_ref	n_mod_sites_scored	lddt_modified	lddt_canonical	delta_mod_minus_can	paired
+9s1d	declared	lddt_no_stereochecks	25	9S1D.cif.gz	3	3	0.91064	0.9443403389830508	-0.033700338983050804	True
+9s1d	parent	lddt_no_stereochecks	25	9S1D.cif.gz	3	3	0.86856	0.9258549152542372	-0.057294915254237244	True
+11zj	declared	lddt_no_stereochecks	25	11ZJ.cif.gz	2	2	0.64796	0.7539083870967742	-0.10594838709677423	True
+11zj	parent	lddt_no_stereochecks	25	11ZJ.cif.gz	2	2	0.64584	0.7613574193548387	-0.11551741935483872	True
+9j5p	declared	lddt_no_stereochecks	25	9J5P.cif.gz	2	1	0.18492	0.8315108045977011	-0.6465908045977011	False
+9j5p	parent	lddt_no_stereochecks	25	9J5P.cif.gz	2	2	0.12704000000000001	0.8369911627906976	-0.7099511627906976	False
+13fn	declared	lddt_no_stereochecks	25	13FN.cif.gz	1	1	0.44112	0.7366754285714285	-0.2955554285714285	True
+13fn	parent	lddt_no_stereochecks	25	13FN.cif.gz	1	1	0.22108	0.7329662857142857	-0.5118862857142856	True
+9sfq	declared	lddt_no_stereochecks	25	9SFQ.cif.gz	16	16	0.850675	0.852616923076923	-0.001941923076923091	True
+9sfq	parent	lddt_no_stereochecks	25	9SFQ.cif.gz	16	16	0.8040825	0.8486502564102564	-0.04456775641025634	True
+9sdf	declared	lddt_no_stereochecks	25	9SDF.cif.gz	16	16	0.86476	0.8666328205128205	-0.001872820512820561	True
+9sdf	parent	lddt_no_stereochecks	25	9SDF.cif.gz	16	16	0.8165225	0.8623892307692308	-0.04586673076923076	True
+13fk	declared	lddt_no_stereochecks	25	13FK.cif.gz	1	1	0.5132	0.53472	-0.021519999999999984	True
+13fk	parent	lddt_no_stereochecks	25	13FK.cif.gz	1	1	0.08744	0.38180000000000003	-0.29436	True

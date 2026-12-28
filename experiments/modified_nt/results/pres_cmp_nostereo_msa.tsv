@@ -1,0 +1,15 @@
+target	arm	channel	n_struct	reference	n_mod_sites_ref	n_mod_sites_scored	lddt_modified	lddt_canonical	delta_mod_minus_can	paired
+9s1d	declared	lddt_no_stereochecks	25	9S1D.shared_mod.cif	3	3	0.9106133333333334	0.9443593220338983	-0.03374598870056489	True
+9s1d	parent	lddt_no_stereochecks	25	9S1D.shared_canon.cif	3	3	0.9154666666666667	0.9278874576271187	-0.01242079096045201	True
+11zj	declared	lddt_no_stereochecks	25	11ZJ.shared_mod.cif	2	2	0.6488200000000001	0.7539509677419355	-0.10513096774193542	True
+11zj	parent	lddt_no_stereochecks	25	11ZJ.shared_canon.cif	2	2	0.68758	0.7629961290322581	-0.07541612903225814	True
+9j5p	declared	lddt_no_stereochecks	25	9J5P.shared_mod.cif	2	1	0.23104	0.8315379310344828	-0.6004979310344828	False
+9j5p	parent	lddt_no_stereochecks	25	9J5P.shared_canon.cif	2	2	0.16871999999999998	0.8302868965517242	-0.6615668965517242	False
+13fn	declared	lddt_no_stereochecks	25	13FN.shared_mod.cif	1	1	0.4202	0.7367005714285714	-0.31650057142857135	True
+13fn	parent	lddt_no_stereochecks	25	13FN.shared_canon.cif	1	1	0.32632	0.7331108571428572	-0.4067908571428572	True
+9sfq	declared	lddt_no_stereochecks	25	9SFQ.shared_mod.cif	16	16	0.8526575	0.8529697435897435	-0.00031224358974357713	True
+9sfq	parent	lddt_no_stereochecks	25	9SFQ.shared_canon.cif	16	16	0.8679525	0.8542815384615384	0.01367096153846159	True
+9sdf	declared	lddt_no_stereochecks	25	9SDF.shared_mod.cif	16	16	0.86698	0.8669917948717949	-1.1794871794923445e-05	True
+9sdf	parent	lddt_no_stereochecks	25	9SDF.shared_canon.cif	16	16	0.882485	0.8681351282051282	0.014349871794871794	True
+13fk	declared	lddt_no_stereochecks	25	13FK.shared_mod.cif	1	1	0.51488	0.5347723076923077	-0.019892307692307654	True
+13fk	parent	lddt_no_stereochecks	25	13FK.shared_canon.cif	1	1	0.09132	0.38192923076923074	-0.29060923076923073	True

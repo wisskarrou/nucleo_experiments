@@ -109,6 +109,12 @@ def model_mod_sites(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True)
+    ap.add_argument("--condition", default="", choices=["", "msa"],
+                    help="which MSA condition's runs to read: '' = the MSA-free series "
+                         "(modnt_<target>_<arm>), 'msa' = the series with alignments "
+                         "(modnt_<target>_<arm>_msa). One condition per sweep: the two "
+                         "are never mixed, and this also selects the declared-arm run "
+                         "the modified-site positions are read from.")
     ap.add_argument("--shared-refs", required=True)
     ap.add_argument("--targets", nargs="+", required=True)
     ap.add_argument("--arms", nargs="+", default=["declared", "parent"])
@@ -119,6 +125,8 @@ def main():
     from scoring import tools
     tools.assert_environment()
     runs = Path(a.runs)
+    # "" or "_msa"; appended to every run directory name below.
+    suffix = f"_{a.condition}" if a.condition else ""
 
     # Targets the shared-atom build declared unusable have no paired contrast.
     blocked = set()
@@ -134,7 +142,8 @@ def main():
         if tgt.upper() in blocked:
             print(f"{tgt}: no shared-atom contrast; skipped", file=sys.stderr)
             continue
-        dec = sorted((runs / f"modnt_{tgt}_declared" / "latest").glob(
+        # Same condition as the arms below; see --condition.
+        dec = sorted((runs / f"modnt_{tgt}_declared{suffix}" / "latest").glob(
             "*/seed_*/predictions/*_sample_*.cif"))
         if not dec:
             print(f"{tgt}: no declared structures", file=sys.stderr)
@@ -155,7 +164,7 @@ def main():
                 print(f"{tgt} {arm}: no {ref}", file=sys.stderr)
                 ok = False
                 break
-            cifs = sorted((runs / f"modnt_{tgt}_{arm}" / "latest").glob(
+            cifs = sorted((runs / f"modnt_{tgt}_{arm}{suffix}" / "latest").glob(
                 "*/seed_*/predictions/*_sample_*.cif"))[:a.per_arm]
             if not cifs:
                 print(f"{tgt} {arm}: no structures", file=sys.stderr)

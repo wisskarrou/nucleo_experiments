@@ -36,7 +36,16 @@ HERE = Path(__file__).resolve().parent.parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "benchmark"))
 
-ARM_RE = re.compile(r"^modnt_([0-9a-z]+)_(declared|parent)$")
+# modnt_<target>_<arm>, optionally followed by a condition suffix. Without a suffix
+# the run is the original MSA-free series, named before there was a second
+# condition; "_msa" is the series with alignments. The suffix is carried through as
+# its own column and into every aggregation key, so the two are reported side by
+# side and can never be averaged together -- pooling them is exactly what the
+# experiment's own rules forbid. An unanchored or suffix-blind regex would instead
+# have dropped every MSA run on the floor while still writing a scores.tsv that
+# looked complete.
+ARM_RE = re.compile(r"^modnt_([0-9a-z]+)_(declared|parent)(?:_(msa))?$")
+NO_MSA = "nomsa"
 
 MIN_REF_RES = 20        # below this a target is EXCLUDED, not gated
 RMSD_GATE_A = 5.0       # C1' Kabsch RMSD, pre-registered fold gate
@@ -68,6 +77,8 @@ def main() -> int:
     # against this series' references costs CPU and puts rows in the output that
     # belong to another input definition.
     ap.add_argument("--arms", nargs="*", default=None)
+    ap.add_argument("--conditions", nargs="*", default=None,
+                    help=f"which MSA conditions to score: {NO_MSA}, msa. Default: all found.")
     args = ap.parse_args()
 
     from scoring.score import score_pair
@@ -89,9 +100,12 @@ def main() -> int:
             print(f"skipped (name does not parse): {rundir.name}", file=sys.stderr)
             continue
         pid, arm = m.group(1), m.group(2)
+        cond = m.group(3) or NO_MSA
         if args.targets and pid not in args.targets:
             continue
         if args.arms and arm not in args.arms:
+            continue
+        if args.conditions and cond not in args.conditions:
             continue
         ref = Path(args.refs) / f"{pid.upper()}.cif.gz"
         if not ref.exists():
@@ -128,9 +142,9 @@ def main() -> int:
             if not sm:
                 continue
             r = score_pair(p, ref, target_key=pid, method="nucleo_post_casp",
-                           condition=arm, tm_only=args.tm_only)
+                           condition=f"{arm}+{cond}", tm_only=args.tm_only)
             row = {
-                "target": pid, "arm": arm,
+                "target": pid, "arm": arm, "condition": cond,
                 "seed": sm.group(1), "sample": sm.group(2),
                 "coverage": r.coverage, "identity": r.identity,
                 "n_model_res": r.n_model_res, "n_ref_res": r.n_ref_res,
@@ -169,12 +183,12 @@ def main() -> int:
         w.writerows(rows)
 
     # ---- the fold gate, reported but not applied here -----------------------
-    print(f"\n{'target':8s} {'n_ref':>6s} {'chains':>6s} {'verdict':<26s} flags")
+    print(f"\n{'target':8s} {'cond':6s} {'n_ref':>6s} {'chains':>6s} {'verdict':<26s} flags")
     by_t = defaultdict(list)
     for r in rows:
-        by_t[r["target"]].append(r)
+        by_t[(r["target"], r["condition"])].append(r)
     gate = {}
-    for t, rs in sorted(by_t.items()):
+    for (t, c), rs in sorted(by_t.items()):
         n_ref = max(int(x["n_ref_res"] or 0) for x in rs)
         n_ch = max(int(x["n_ref_chains"] or 0) for x in rs)
         vals = [float(x["rmsd_c1p_kabsch"]) for x in rs
@@ -188,30 +202,31 @@ def main() -> int:
             best = min(vals)
             v = (f"{'PASS' if best <= RMSD_GATE_A else 'FAIL'} "
                  f"rmsd_c1p={best:.2f}A")
-        gate[t] = v
-        print(f"{t:8s} {n_ref:6d} {n_ch:6d} {v:<26s} {','.join(flags)}")
+        gate[(t, c)] = v
+        print(f"{t:8s} {c:6s} {n_ref:6d} {n_ch:6d} {v:<26s} {','.join(flags)}")
 
     # ---- per target-arm summary --------------------------------------------
     for metric in ("rmsd_c1p_kabsch", "lddt_ost", "tm"):
         agg = defaultdict(list)
         for r in rows:
             if r.get(metric):
-                agg[(r["target"], r["arm"])].append(float(r[metric]))
+                agg[(r["target"], r["arm"], r["condition"])].append(float(r[metric]))
         if not agg:
             continue
         print(f"\n== {metric} ==")
-        print(f"{'target':8s} {'arm':10s} {'n':>3s} {'mean':>8s} {'sd':>7s} "
+        print(f"{'target':8s} {'arm':10s} {'cond':6s} {'n':>3s} {'mean':>8s} {'sd':>7s} "
               f"{'seed-SE':>8s}")
-        for t in sorted({a for a, _ in agg}):
-            for a in sorted({b for x, b in agg if x == t}):
-                v = agg[(t, a)]
+        for t in sorted({a for a, _, _ in agg}):
+            for a, c in sorted({(b, c) for x, b, c in agg if x == t}):
+                v = agg[(t, a, c)]
                 per_seed = defaultdict(list)
                 for r in rows:
-                    if r["target"] == t and r["arm"] == a and r.get(metric):
+                    if (r["target"] == t and r["arm"] == a and r["condition"] == c
+                            and r.get(metric)):
                         per_seed[r["seed"]].append(float(r[metric]))
                 sm = [statistics.mean(x) for x in per_seed.values()]
                 se = (statistics.stdev(sm) / len(sm) ** 0.5) if len(sm) > 1 else 0.0
-                print(f"{t:8s} {a:10s} {len(v):3d} {statistics.mean(v):8.4f} "
+                print(f"{t:8s} {a:10s} {c:6s} {len(v):3d} {statistics.mean(v):8.4f} "
                       f"{statistics.stdev(v) if len(v) > 1 else 0:7.4f} {se:8.4f}")
     print(f"\nwritten: {out}")
     print("The gate above is reported, not applied. Applying it, and the "

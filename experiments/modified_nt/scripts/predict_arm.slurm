@@ -6,10 +6,17 @@
 # Submitted from the Jean Zay checkout ($SCRATCH/nucleo_experiments).
 # Outputs: $SCRATCH/nucleo_runs/modnt_<pdb_id>_<arm>/
 #
-# MSA policy: --use_msa False, for EVERY arm and every target, in THIS series.
-# MSA-free is uniform, identical across arms, and recorded here. It lowers absolute
-# accuracy; the arm contrast is what is measured. A protein-MSA series is a separate,
-# crossed condition and its runs must never be pooled with these.
+# MSA policy: two conditions, selected by MSA= below, never pooled. MSA=0 (the
+# default, and the first series) passes --use_msa False, so no chain gets an
+# alignment. MSA=1 gives EVERY chain its a3m -- protein from the ColabFold search,
+# RNA from rMSA over Rfam + RNAcentral -- and passes --use_msa True. Whichever is
+# chosen, it is uniform across arms and targets within a series, and the job meta
+# records which ran.
+#
+# The RNA alignments carry a stated limit: rMSA ran without nt (378 GB compressed,
+# not staged at this site), so they are shallower than the ones Nucleo was trained
+# on, and seven of the twelve RNA queries are 24 nt or shorter and align to little
+# or nothing. Depth per chain is recorded by rmsa_one.slurm, not assumed here.
 #
 # Stoichiometry and cofactors come from biological assembly 1 (scripts/fetch_refs.py
 # and scripts/build_inputs.py), not the asymmetric unit. The first series used the
@@ -41,8 +48,25 @@ PDB=$1
 ARM=$2
 # Sampling budget: 5 seeds x 5 samples = 25 structures per arm.
 SEEDS=${SEEDS:-101,102,103,104,105}; NSAMP=${NSAMP:-5}
-RUN="modnt_${PDB}_${ARM}"
-INPUT_JSON="experiments/modified_nt/inputs/${PDB}/${ARM}.json"
+# MSA=1 runs the crossed protein-MSA condition: the inputs under inputs_msa/, which
+# carry an unpairedMsaPath per protein chain, with --use_msa True. The two conditions
+# write to different run names and are never pooled. RNA chains have no alignment in
+# either condition (no rMSA where these jobs run), so MSA=1 means protein MSAs on.
+MSA=${MSA:-0}
+if [ "$MSA" = "1" ]; then
+  RUN="modnt_${PDB}_${ARM}_msa"
+  # The committed inputs carry __MSA_DIR__ and __RNA_MSA_DIR__ instead of real
+  # directories, so they are tied to no filesystem and no account; the real ones are
+  # substituted into a copy below.
+  SRC_JSON="experiments/modified_nt/inputs_msa/${PDB}/${ARM}.json"
+  MSA_DIR=${MSA_DIR:-$SCRATCH/nucleo_runs/modnt_protein_msa}
+  RNA_MSA_DIR=${RNA_MSA_DIR:-$SCRATCH/nucleo_runs/modnt_rna_msa/a3m}
+  USE_MSA=True
+else
+  RUN="modnt_${PDB}_${ARM}"
+  INPUT_JSON="experiments/modified_nt/inputs/${PDB}/${ARM}.json"
+  USE_MSA=False
+fi
 # One directory per JOB, never a reused one. A re-run with the same seeds used to
 # overwrite file-for-file, and a re-run with different seeds would have left both
 # generations in place for the scorer to average under one label. Two job metas
@@ -62,10 +86,91 @@ conda activate "$CONDA_ENV"
 set -a; . ./.env; set +a
 export PYTHONPATH=$PWD
 
-[[ -f $INPUT_JSON ]] || { echo "no input json: $INPUT_JSON" >&2; exit 1; }
+[[ -f ${SRC_JSON:-$INPUT_JSON} ]] || { echo "no input json: ${SRC_JSON:-$INPUT_JSON}" >&2; exit 1; }
 
 mkdir -p "$OUT"
-cp "$INPUT_JSON" "$OUT/"
+if [ "$MSA" = "1" ]; then
+  # Materialise beside the output, so the file the model read is kept with the run.
+  cp "$SRC_JSON" "$OUT/${ARM}.source.json"
+  sed -e "s|__RNA_MSA_DIR__|${RNA_MSA_DIR}|g" -e "s|__MSA_DIR__|${MSA_DIR}|g" \
+      "$SRC_JSON" > "$OUT/${ARM}.json"
+  # The two placeholders are disjoint -- __MSA_DIR__ needs two underscores before
+  # MSA and __RNA_MSA_DIR__ offers only one -- so neither substitution can damage
+  # the other and the order does not matter. Both are checked for all the same.
+  if grep -q '__MSA_DIR__\|__RNA_MSA_DIR__' "$OUT/${ARM}.json"; then
+    echo "an MSA directory placeholder was left unsubstituted in $OUT/${ARM}.json" >&2; exit 1
+  fi
+  INPUT_JSON="$OUT/${ARM}.json"
+else
+  cp "$INPUT_JSON" "$OUT/"
+fi
+# Every a3m the input names must exist AND start with the chain's own sequence. For
+# RNA as for protein the loader checks only that the first record has the chain's
+# LENGTH, so an alignment of a different molecule of the same length would be used
+# without a word -- and with twelve RNA queries keyed by sequence hash, a mix-up
+# would be invisible in the output. Depth is printed, not enforced: an alignment of
+# one row is a legitimate result for an 8-nt chain and must be recorded, not refused.
+if [ "$MSA" = "1" ]; then
+  python - "$INPUT_JSON" "$OUT/msa_depths.txt" <<'PYEOF' || exit 1
+import json, sys
+
+
+def first_record_and_depth(path):
+    """(first record's sequence, number of records) of an a3m."""
+    head, first, rows = None, [], 0
+    with open(path) as fh:
+        for line in fh:
+            line = line.rstrip("\n")
+            if line.startswith(">"):
+                rows += 1
+                if head is None:
+                    head = line
+                continue
+            if rows == 1:
+                first.append(line.strip())
+    return head, "".join(first), rows
+
+
+bad, depths = [], []
+for entry in json.load(open(sys.argv[1])):
+    for e in entry["sequences"]:
+        for kind, key in (("protein", "proteinChain"), ("RNA", "rnaSequence")):
+            c = e.get(key)
+            if not c:
+                continue
+            p = c.get("unpairedMsaPath")
+            if not p:
+                bad.append(f"{kind} chain of {len(c['sequence'])} residues has no unpairedMsaPath")
+                continue
+            try:
+                head, first, rows = first_record_and_depth(p)
+            except OSError as exc:
+                bad.append(f"{p}: {exc}")
+                continue
+            if head is None:
+                bad.append(f"{p}: not an a3m (no header line)")
+                continue
+            # a3m insertions are lower case or '.' and are not part of the query row.
+            query = "".join(ch for ch in first if not ch.islower() and ch != ".").replace("-", "")
+            if query != c["sequence"]:
+                bad.append(f"{p}: first record is not this chain's sequence "
+                           f"({len(query)} vs {len(c['sequence'])} residues)")
+            else:
+                depths.append(f"{kind:7} {len(c['sequence']):>4}  {p.rsplit('/', 1)[-1]:<24} rows={rows}")
+# Written beside the structures, not only to stdout: the job log lives in the
+# pushed checkout, which the next push.sh --delete removes, while pull.sh brings
+# $OUT back. For the seven chains of 24 nt or less the depth IS the result of the
+# rMSA step, and it must survive with the run it describes.
+with open(sys.argv[2], "w") as fh:
+    for d in sorted(depths):
+        print("msa depth:", d)
+        fh.write(d + "\n")
+for b in bad:
+    print("MSA CHECK FAILED:", b, file=sys.stderr)
+sys.exit(1 if bad else 0)
+PYEOF
+fi
+
 ln -sfn "job_${SLURM_JOB_ID}" "$SCRATCH/nucleo_runs/$RUN/latest"
 {
   echo "run=$RUN"
@@ -73,7 +178,24 @@ ln -sfn "job_${SLURM_JOB_ID}" "$SCRATCH/nucleo_runs/$RUN/latest"
   echo "input=$INPUT_JSON"
   echo "code=$(cat .pushed_rev)"
   echo "host=$(hostname) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader)"
-  echo "msa=off templates=off relax=none(scored raw)"
+  # The condition is read off the input that will be used, not assumed from MSA=1:
+  # build_msa_inputs.py --no-rna produces a protein-only input under the same name,
+  # and a meta that guessed would label two different conditions identically.
+  if [ "$MSA" = "1" ]; then
+    echo "msa=$(python -c '
+import json, sys
+kinds = set()
+for entry in json.load(open(sys.argv[1])):
+    for e in entry["sequences"]:
+        for kind, key in (("protein", "proteinChain"), ("rna", "rnaSequence")):
+            c = e.get(key)
+            if c and c.get("unpairedMsaPath"):
+                kinds.add(kind)
+print("+".join(sorted(kinds)) if kinds else "none")
+' "$INPUT_JSON") templates=off relax=none(scored raw)"
+  else
+    echo "msa=off templates=off relax=none(scored raw)"
+  fi
   echo "seeds=$SEEDS n_sample=$NSAMP"
   echo "input_sha256=$(sha256sum "$INPUT_JSON" | cut -d" " -f1)"
   # The CCD actually in force, resolved by configs_data, not a guessed directory.
@@ -101,7 +223,7 @@ python runner/predict_rna.py --use_wandb False \
   --input_json_path "$INPUT_JSON" \
   --dump_dir "$OUT" \
   --load_checkpoint_dir release_data/checkpoints --model_name nucleo_post_casp \
-  --use_msa False \
+  --use_msa "$USE_MSA" \
   --seeds "$SEEDS" --sample_diffusion.N_sample "$NSAMP" \
   --ranking.top_n 5 --ranking.rank_by plddt
 

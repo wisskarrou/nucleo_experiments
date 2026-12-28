@@ -8,10 +8,23 @@
 # runs $NUCLEO_OST. The nucleo env supplies gemmi and the scoring package itself.
 #SBATCH --job-name=modnt_score
 #SBATCH --account=wnk@v100
-#SBATCH --partition=prepost
+# gpu_p13, not prepost. prepost is 4 nodes with a fixed qos_prepost and no dev QOS;
+# at 2 cores these jobs were still scheduled 3-23 hours out on (Priority). The GPU
+# goes unused -- OST scoring is CPU work -- but there is no @cpu allocation on this
+# project, and per_residue.slurm already runs the same OST scoring on gpu_p13 for
+# this reason. 4 cores here is 16 GB (gpu_p13 gives ~4 GB/core), not the 240 GB the
+# same request meant on prepost.
+#SBATCH --partition=gpu_p13
+#SBATCH --gres=gpu:1
+#SBATCH --qos=qos_gpu-t3
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=8
+# 2, not 8. IDRIS forbids --mem, so cores ARE the memory dial: on prepost each core
+# carries 60 GB, so 8 cores silently reserved 480 GB. score_sweep.py has no
+# parallelism (no Pool, no threads) and job 384701 peaked at MaxRSS=193336K = 189 MB,
+# so the extra cores bought nothing and the reservation was ~2500x the need -- which
+# is what makes these jobs queue for hours behind prepost's 4 nodes.
+#SBATCH --cpus-per-task=4
 #SBATCH --hint=nomultithread
 #SBATCH --time=06:00:00
 #SBATCH --output=%x_%j.out

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "9j5p_parent_msa",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GCCGGGGUGGUGGAAUUGGCAGACACACAGGACUUAAAAUCCUGCGGUAGGUGACUACCGUGCCGGUUCAAGUCCGGCCCUCGGCACCA",
+          "count": 1,
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_fdb2050163.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MGSHHHHHHGSNIVALHVVLYQPEIPANTGNIARTCAATNTTLHLIRPLGFSTDDKMLKRAGLDYWEFVNVVYHDSLEELFEAYKKGKFFFITKFGQQPHTSFDYTDLDEDYFFVFGRETSGLPKDLIQNNMDRCLRLPMTEHVRSLNLSNTAAILVYEALRQQNYRDLK",
+          "count": 2,
+          "unpairedMsaPath": "__MSA_DIR__/p06_9ccb5dea07.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_SFG",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

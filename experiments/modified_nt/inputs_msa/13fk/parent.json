@@ -1,0 +1,27 @@
+[
+  {
+    "name": "13fk_parent_msa",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GCAGCCGCCGCGGUAA",
+          "count": 1,
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_89ee5d5e33.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GSHMLEGITEEKIREAEELIKRGYSEKKLRARLGKDWELIAEIARARIRAKDKFSRSDLWMDMEGLRYATHEVVAKYRAERLKEFGVESIADVSCGIGIQLIFYAMKVERAYGIDIDPLKIEFARRNAEKYGVSNIEFINADSLSPETVERVDAEVVFSDPARPPEAPERDLEGLLPSPLKIYEAYKKKTRAFIFDLPPQMKREKVPWKGEFEYIDLFGALNRLTFYTEPLARAERSAVILPAGARLESDPSLEDIVEWADRPGDYLYEIPQSIDYADLINELFHRLPVEARMLLREKRRVLATGDEPIKSPYLKRTYSVVGVLPFHPVRINDFLRKEGFGRATLRISVPESEYWRIRKKIEENLRGERRAFVFKVGEKAVIAEEL",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p02_0217c3ceec.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_SAO",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

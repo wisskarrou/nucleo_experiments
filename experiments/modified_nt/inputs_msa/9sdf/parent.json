@@ -1,0 +1,39 @@
+[
+  {
+    "name": "9sdf_parent_msa",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGGCAGGUGCCCGAGUGGCCAAAGGGGACGGUCUGUAAAACCGUUGGCGUAUGCCUUCGCUGGUUCGAAUCCAGCCCUGCCCACCA",
+          "count": 2,
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_2d45ce74f4.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MAGTGHTPEEALALLKRGAEEIVPEEELLAKLKEGRPLTVKLGADPTRPDLHLGHAVVLRKMRQFQELGHKVVLIIGDFTGMIGDPSGRSKTRPPLTLEETRENAKTYVAQAGKILRQEPHLFELRYNSEWLEGLTFKEVVRLTSLMTVAQMLEREDFKKRYEAGIPISLHELLYPFAQAYDSVAIRADVEMGGTDQRFNLLVGREVQRAYGQSPQVCFLMPLLVGLDGREKMSKSLDNYIGLTEPPEAMFKKLMRVPDPLLPSYFRLLTDLEEEEIEALLKAGPVPAHRVLARLLTAAYALPQIPPRIDRAFYESLGYAWEAFGRDKEAGPEEVRRAEARYDEVAKGGIPEEIPEVTIPASELKEGRIWVARLFTLAGLTPSNAEARRLIQNRGLRLDGEVLTDPMLQVDLSRPRILQRGKDRFVRVRLSD",
+          "count": 2,
+          "unpairedMsaPath": "__MSA_DIR__/p01_556da14296.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_AMP",
+          "count": 2
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_TYR",
+          "count": 2
+        }
+      },
+      {
+        "ion": {
+          "ion": "MG",
+          "count": 2
+        }
+      }
+    ]
+  }
+]

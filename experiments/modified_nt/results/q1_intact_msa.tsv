@@ -1,0 +1,15 @@
+target	arm	channel	n_struct	reference	n_mod_sites_ref	n_mod_sites_scored	lddt_modified	lddt_canonical	delta_mod_minus_can	paired
+9s1d	declared	lddt_stereochecked	25	9S1D.cif.gz	3	3	0.9070133333333333	0.9422461016949152	-0.035232768361581845	True
+9s1d	parent	lddt_stereochecked	25	9S1D.cif.gz	3	3	0.8464133333333334	0.9227566101694915	-0.07634327683615816	True
+11zj	declared	lddt_stereochecked	25	11ZJ.cif.gz	2	2	0.5652200000000001	0.6476941935483871	-0.08247419354838703	True
+11zj	parent	lddt_stereochecked	25	11ZJ.cif.gz	2	2	0.5714	0.6511832258064516	-0.07978322580645159	True
+9j5p	declared	lddt_stereochecked	25	9J5P.cif.gz	2	1	0.18388	0.8216409195402299	-0.6377609195402298	False
+9j5p	parent	lddt_stereochecked	25	9J5P.cif.gz	2	2	0.12598	0.8291962790697675	-0.7032162790697675	False
+13fn	declared	lddt_stereochecked	25	13FN.cif.gz	1	1	0.37016	0.7268171428571428	-0.35665714285714284	True
+13fn	parent	lddt_stereochecked	25	13FN.cif.gz	1	1	0.19244	0.705296	-0.512856	True
+9sfq	declared	lddt_stereochecked	25	9SFQ.cif.gz	16	16	0.8012725	0.8225589743589744	-0.02128647435897435	True
+9sfq	parent	lddt_stereochecked	25	9SFQ.cif.gz	16	16	0.797595	0.8310479487179487	-0.03345294871794868	True
+9sdf	declared	lddt_stereochecked	25	9SDF.cif.gz	16	16	0.8465325	0.8549992307692308	-0.008466730769230768	True
+9sdf	parent	lddt_stereochecked	25	9SDF.cif.gz	16	16	0.8164625	0.850475641025641	-0.034013141025641014	True
+13fk	declared	lddt_stereochecked	25	13FK.cif.gz	1	1	0.29412	0.41595692307692306	-0.12183692307692306	True
+13fk	parent	lddt_stereochecked	25	13FK.cif.gz	1	1	0.0828	0.34928615384615386	-0.2664861538461539	True

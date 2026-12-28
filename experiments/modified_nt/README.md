@@ -12,18 +12,46 @@ contain modified residues and measures what happens at those positions.
 **Results: [`RESULTS.md`](RESULTS.md).** This file covers the design, the target selection and how
 to reproduce the runs.
 
+### Where the predicted structures are
+
+All 1,000 of them are committed in this repository, under
+[`structures/`](structures/) — nothing needs to be downloaded or re-run to look at them or build
+on them:
+
+```
+experiments/modified_nt/structures/<target>/<arm>/      MSA-free series       (secondary)
+experiments/modified_nt/structures/<target>/<arm>_msa/  protein MSA + rMSA    (primary)
+```
+
+`<target>` is one of `9s1d 9j5p 13fn 13fk 11zj 9sfq 9sdf 9sdq 21hp 21km` and `<arm>` is `declared`
+or `parent`; each directory holds 25 gzipped mmCIF files, 5 seeds × 5 samples.
+
+```bash
+# look at one model
+gunzip -c experiments/modified_nt/structures/9sfq/declared_msa/9sfq_declared_msa_seed_101_sample_0.cif.gz | less
+
+# open the primary-condition declared models of one target in ChimeraX
+open experiments/modified_nt/structures/13fn/declared_msa/*.cif.gz
+```
+
+These are **raw model output** — no relax, no pLDDT restore, no 5′-phosphate repair — so they are
+the exact files the scorer read. The B-factor column carries pLDDT. Every row of
+`results/scores_cmp_<target>.tsv` names one of them; its `condition` column says which of the two
+directories to look in. Per-run code revision, input hash and reproducibility flag are in
+`structures/MANIFEST.tsv`, and `structures/README.md` explains the layout in full.
+
 ## The questions
 
 | | Question | Status |
 |---|---|---|
-| **Q1** | Are modified positions built less accurately than canonical positions in the same chain? | Measured on 7 targets |
+| **Q1** | Are modified positions built less accurately than canonical positions in the same chain? | Measured on 7 paired targets, plus 9J5P unpaired |
 | **Q2** | Does declaring the CCD code change accuracy against the modified reference, compared with giving the model the canonical parent? | Measured on 6 targets |
 | **Q3** | Does the model miss the *structural consequence* of a modification? | Out of scope — needs matched modified/unmodified structures of one construct |
 
 Q2 is the question with consequences for users: a null result would say the `modifications` block
 changes little in the output.
 
-Both are answered as a **pilot**, on single-digit numbers of targets, in one condition. At ~10
+Both are answered as a **pilot**, on single-digit numbers of targets, in two MSA conditions. At ~10
 targets this design detects roughly 0.08 per-residue lDDT at 80 % power, and the smallest effect
 considered worth detecting was fixed in advance at 0.05. It can therefore show an effect of that
 size, but it cannot establish the absence of one, and `RESULTS.md` does not claim to.
@@ -49,7 +77,7 @@ a paired observation across arms. Seeds are a variance component; pairing is at 
 |---|---|
 | checkpoint | `nucleo_post_casp`, the single released checkpoint |
 | sampling | 5 seeds × `N_sample` 5 = 25 structures per arm |
-| MSA | off, uniformly across arms and targets |
+| MSA | **protein MSA + RNA rMSA on every chain**, uniformly across arms and targets. An MSA-free series over the same targets, arms and seeds is reported as a secondary condition |
 | templates | off — template CSVs are C1′-only, so the channel cannot express chemistry, and a homologous template would silently carry the modification's structural consequence |
 | relax | none; raw coordinates are scored |
 | reference | biological assembly 1 of the deposited entry, never the asymmetric unit |
@@ -59,12 +87,16 @@ Relax is omitted deliberately: a modified residue inside an RNA chain has no amb
 OpenMM fails on the `declared` arm (`docs/postprocessing.md` §10). If `parent` relaxed and
 `declared` did not, an lDDT difference between the arms would partly be a relax difference.
 
-Templates-on is the deployed configuration and is **not** what is measured here. Runs with and
-without protein MSAs are likewise different conditions and must not be pooled.
+Templates-on is the deployed configuration and is **not** what is measured here. The two MSA
+conditions are likewise different conditions: they are reported side by side and must not be
+pooled.
 
-**MSA-free is a cost decision and a temporary one**, taken because rMSA needs large databases
-staged and hours of CPU per sequence; the crossed condition, protein MSAs plus rMSA RNA alignments,
-is the next series.
+**The RNA alignments are rMSA over RNAcentral and Rfam, built for this experiment; NCBI `nt` was
+not staged.** They are therefore shallower than the alignments the released checkpoint was trained
+on, and absolute accuracy here is a lower bound on what the full training-time stack would give.
+Depth is recorded per chain by each prediction job (`latest/msa_depths.txt`, reproducible with
+`scripts/msa_depth_report.py`): 34 chains, none without an alignment file, 5 query-only. The
+MSA-free series that preceded this one is kept as the secondary condition rather than discarded.
 
 ### Metrics
 
@@ -256,15 +288,32 @@ python scripts/build_ccd_supplement.py --parent-to-one-letter
 python scripts/build_inputs.py --targets 9s1d 11zj 9j5p 13fn 9sfq 9sdf 9sdq
 python scripts/reference_coverage_gate.py --targets 9S1D ... --out stage1_gates/reference_coverage.tsv
 
-# 5. predict: one job per target per arm
-sbatch scripts/predict_arm.slurm 9s1d declared
-sbatch scripts/predict_arm.slurm 9s1d parent
+# 5. alignments (primary condition). The RNA database is built once and reused.
+sbatch scripts/rmsa_db_fetch.slurm                  # RNAcentral + Rfam, ~13 GB download
+sbatch scripts/rmsa_db_build.slurm                  # makeblastdb + cmpress; needs the fetch
+sbatch scripts/protein_msa.slurm                    # ColabFold/MMseqs2, one a3m per protein chain
+QUERY=experiments/modified_nt/inputs/proteins_9sdq.fasta sbatch scripts/protein_msa.slurm
+python scripts/build_rna_queries.py                 # unique RNA queries, keyed by sequence hash
+sbatch scripts/rmsa_one.slurm rna_<hash>            # one job per unique RNA query
+python scripts/msa_depth_report.py --rna-msa-dir <dir> --protein-msa-dir <dir>
 
-# 6. fold gate, then the per-residue endpoints
-sbatch scripts/score.slurm sweep
-SHARED_REF=1 SHARED_REFS=<dir> NOSTEREO=1 PERARM=25 sbatch scripts/per_residue.slurm   # Q2
-PERARM=25 sbatch scripts/per_residue.slurm                                             # Q1
-PERARM=25 sbatch scripts/shared_atom_quality.slurm
+# 6. inputs for the primary condition, with unpairedMsaPath on every RNA and protein chain
+python scripts/build_msa_inputs.py --targets 9s1d 11zj 9j5p 13fn 13fk 9sfq 9sdf 9sdq 21hp 21km
+
+# 7. predict: one job per target per arm. MSA=1 selects inputs_msa/ and substitutes the
+#    alignment directories; the job refuses to start if a placeholder survives or an a3m
+#    does not match its chain sequence.
+MSA=1 sbatch scripts/predict_arm.slurm 9s1d declared     # primary condition
+MSA=1 sbatch scripts/predict_arm.slurm 9s1d parent
+sbatch scripts/predict_arm.slurm 9s1d declared           # secondary, MSA-free
+
+# 8. fold gate, then the per-residue endpoints. CONDITION picks the series to read;
+#    omitting it reads the MSA-free runs, so pass it explicitly for the primary condition.
+sbatch scripts/score.slurm sweep                                        # both conditions, side by side
+CONDITION=msa SHARED_REF=1 SHARED_REFS=<dir> NOSTEREO=1 PERARM=25 \
+    sbatch scripts/per_residue.slurm                                    # Q2
+CONDITION=msa PERARM=25 sbatch scripts/per_residue.slurm                # Q1
+CONDITION=msa PERARM=25 sbatch scripts/shared_atom_quality.slurm
 ```
 
 Four references carry a component OpenStructure's compound library knows but gives no one-letter
@@ -273,19 +322,24 @@ code, and OST refuses to load them over its own inconsistency about it.
 changes no number; `SEQRES_PATCH=1` runs it from the scoring job.
 
 Jobs write outputs outside the repository checkout: `scripts/jz/push.sh` mirrors the checkout with
-`rsync --delete`, so anything a job writes into it is destroyed by the next push. The predicted
-structures were copied back afterwards and are committed under `structures/`, with the per-run code
-revision and input hash in `structures/MANIFEST.tsv`.
+`rsync --delete`, so anything a job writes into it is destroyed by the next push.
+`scripts/jz/pull.sh` brings a run back; it passes `--copy-unsafe-links` so the ranked
+`top_5_by_plddt` entries, which are absolute symlinks on the cluster, arrive as real files rather
+than dangling links. Both series' structures were copied back afterwards and are committed under
+`structures/`, with the per-run code revision and input hash in `structures/MANIFEST.tsv`.
 
 ## Layout
 
 ```
 stage0_targets/   candidate table from the post-cutoff RCSB query
 stage1_gates/     code and coverage gates, per-code CCD definitions, the supplement, references
-inputs/           per-target input JSON, one file per arm, with a build report
-scripts/          selection, input building, scoring and analysis; Slurm job templates
-results/          every table in RESULTS.md, with its per-structure companion
-structures/       the 500 predicted structures, gzipped mmCIF, with a provenance manifest
+inputs/           per-target input JSON, one file per arm, with a build report (MSA-free)
+inputs_msa/       the same inputs with unpairedMsaPath on every RNA and protein chain (primary)
+scripts/          selection, alignments, input building, scoring and analysis; Slurm job templates
+results/          every table in RESULTS.md, with its per-structure companion; *_msa.tsv is the
+                  primary condition, the unsuffixed files the MSA-free one
+structures/       all 1,000 predicted structures, gzipped mmCIF, with a provenance manifest:
+                  <target>/<arm>/ is the MSA-free series, <target>/<arm>_msa/ the primary one
 RESULTS.md        the write-up
 ```
 

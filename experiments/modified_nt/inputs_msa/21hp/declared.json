@@ -1,0 +1,39 @@
+[
+  {
+    "name": "21hp_declared_msa",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "UGGACUGC",
+          "count": 1,
+          "modifications": [
+            {
+              "modificationType": "CCD_MA6",
+              "basePosition": 4
+            }
+          ],
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_252c958028.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "SQQLQKEEEARKVKSGIRQMRLFSQDECAKIEARIDEVVSRAEKGLYNEHTVDRAPLRNKYFFGEGYTYGAQLQKRGPGQERLYPPGDVDEIPEWVHQLVIQKLVEHRVIPEGFVNSAVINDYQPGGCIVSHVDPIHIFERPIVSVSFFSDSALCFGCKFQFKPIRVSEPVLSLPVRRGSVTVLSGYAADEITHCIRPQDIKERRAVIILRKTRLDAPRL",
+          "count": 1,
+          "unpairedMsaPath": "__MSA_DIR__/p04_00afdbe586.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_AKG",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "MN",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

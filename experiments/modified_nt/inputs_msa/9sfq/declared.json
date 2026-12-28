@@ -1,0 +1,61 @@
+[
+  {
+    "name": "9sfq_declared_msa",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGGCAGGUGCCCGAGCGGCCAAAGGGGACGGUCUGUAAAACCGUUGGCGUAUGCCUUCGCUGGUUCGAAUCCAGCCCUGCCCACCA",
+          "count": 2,
+          "modifications": [
+            {
+              "modificationType": "CCD_2MG",
+              "basePosition": 6
+            },
+            {
+              "modificationType": "CCD_4SU",
+              "basePosition": 8
+            },
+            {
+              "modificationType": "CCD_OMC",
+              "basePosition": 20
+            },
+            {
+              "modificationType": "CCD_PSU",
+              "basePosition": 36
+            },
+            {
+              "modificationType": "CCD_MIA",
+              "basePosition": 38
+            },
+            {
+              "modificationType": "CCD_A1I9V",
+              "basePosition": 64
+            },
+            {
+              "modificationType": "CCD_PSU",
+              "basePosition": 65
+            },
+            {
+              "modificationType": "CCD_1MA",
+              "basePosition": 68
+            }
+          ],
+          "unpairedMsaPath": "__RNA_MSA_DIR__/rna_917b9181f2.a3m"
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MAGTGHTPEEALALLKRGAEEIVPEEELLAKLKEGRPLTVKLGADPTRPDLHLGHAVVLRKMRQFQELGHKVVLIIGDFTGMIGDPSGRSKTRPPLTLEETRENAKTYVAQAGKILRQEPHLFELRYNSEWLEGLTFKEVVRLTSLMTVAQMLEREDFKKRYEAGIPISLHELLYPFAQAYDSVAIRADVEMGGTDQRFNLLVGREVQRAYGQSPQVCFLMPLLVGLDGREKMSKSLDNYIGLTEPPEAMFKKLMRVPDPLLPSYFRLLTDLEEEEIEALLKAGPVPAHRVLARLLTAAYALPQIPPRIDRAFYESLGYAWEAFGRDKEAGPEEVRRAEARYDEVAKGGIPEEIPEVTIPASELKEGRIWVARLFTLAGLTPSNAEARRLIQNRGLRLDGEVLTDPMLQVDLSRPRILQRGKDRFVRVRLSD",
+          "count": 2,
+          "unpairedMsaPath": "__MSA_DIR__/p01_556da14296.a3m"
+        }
+      },
+      {
+        "ion": {
+          "ion": "MG",
+          "count": 2
+        }
+      }
+    ]
+  }
+]
