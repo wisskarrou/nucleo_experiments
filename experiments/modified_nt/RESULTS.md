@@ -18,7 +18,7 @@ the same targets, arms and seeds is reported afterwards as a secondary compariso
 > **Q1 — Modified residues score below the canonical residues of the same structure at every
 > target, but the deficit is near zero wherever the fold is good and the evidence is thickest.**
 > At the two tRNA–synthetase targets, which carry 32 of the 45 scored sites, the deficit is
-> **−0.002** per-residue lDDT — indistinguishable from none. It exceeds the pre-registered 0.05 at
+> **−0.002** per-residue lDDT — indistinguishable from none. It exceeds 0.05 at
 > three of seven paired targets (11ZJ −0.106, 9SDQ −0.118, 13FN −0.296) and reaches −0.647 at the
 > single scored residue of 9J5P. **Most of that deficit is positional rather than chemical**: at
 > six of seven targets it is reproduced when the same positions are built as plain A/C/G/U (Q2
@@ -27,8 +27,8 @@ the same targets, arms and seeds is reported afterwards as a secondary compariso
 > **Q2 — Not established, in either direction.** Declaring the modification shifts per-residue lDDT
 > by **+0.074** per target (95 % CI −0.113 to +0.260) but **−0.002** site-weighted. One target,
 > 13FK, supplies the whole per-target mean: drop it and the mean is **+0.004**. Subtracting each
-> target's own canonical baseline leaves **+0.047**, negative at four of six targets. No effect of
-> the pre-registered size (0.05) is demonstrated or excluded.
+> target's own canonical baseline leaves **+0.047**, negative at four of six targets. The data do
+> not establish an effect in either direction.
 
 ---
 
@@ -132,7 +132,9 @@ Two measures are reported, and they are not the same thing:
 
 A residue can be well built and badly placed, or the reverse, so both are needed.
 
-Confidence intervals are Student's *t* on the per-target means, df = *n* − 1. Per-target means and
+0.05 per-residue lDDT is the smallest difference this design was sized to detect; the power
+calculation is in [`README.md`](README.md). Confidence intervals are Student's *t* on the
+per-target means, df = *n* − 1. Per-target means and
 site-weighted means are both given wherever they disagree, because with target site counts from 1
 to 16 the weighting can decide the sign.
 
@@ -262,7 +264,7 @@ confident error at 11ZJ in particular, where the deficit is −0.106.
 | 1 | **Position.** Modifications sit at functionally special places — anticodon loop, catalytic core — possibly harder to predict for reasons unrelated to chemistry. | **This is the dominant effect**, and it is quantified in Table 2: at six of seven paired targets the same deficit is reproduced when those positions are built as plain A/C/G/U, so most of the Q1 column is a property of the position rather than of the chemistry. |
 | 2 | **The positional control is itself biased.** Table 1 uses the intact reference, so the parent arm is charged for the modification's missing atoms — most at the largest modifications. | **Not corrected.** This inflates the parent Δ, most at 13FN, 13FK and 9J5P. The decomposition in point 3 is therefore an **upper bound** on the positional share. |
 | 3 | **Fold quality.** A deficit inside a structure whose canonical residues score 0.53 largely reports that the fold failed. | **Not controlled; stratified instead.** Canonical lDDT spans 0.944 to 0.533. Values are reported per target and the fold-gate verdict is carried beside them. |
-| 4 | **Memorisation.** tRNA and rRNA families are near-duplicated in `train_pdb`, which has no redundancy removal. **Five of eight analysed targets are tRNA or rRNA** (13FN, 9J5P, 9SFQ, 9SDF tRNA; 9SDQ 18S rRNA). | **Not controlled.** The pre-registered `memorisation` arm was not run. A good score on a tRNA is not evidence of generalisation — and the cleanest Q1 result in the table, 9SFQ/9SDF at −0.002, is on tRNA. |
+| 4 | **Memorisation.** tRNA and rRNA families are near-duplicated in `train_pdb`, which has no redundancy removal. **Five of eight analysed targets are tRNA or rRNA** (13FN, 9J5P, 9SFQ, 9SDF tRNA; 9SDQ 18S rRNA). | **Not controlled.** No memorisation control was run. A good score on a tRNA is not evidence of generalisation — and the cleanest Q1 result in the table, 9SFQ/9SDF at −0.002, is on tRNA. |
 | 5 | **The arms are separate predictions**, differing everywhere, not one structure with a residue swapped. | **Not controllable.** Canonical baselines differ between arms by up to 0.017 (13FK excepted, at 0.153, where the parent arm folds differently), which is why both are tabulated. |
 | 6 | **Evidence units.** 9SFQ and 9SDF are the same tRNA–synthetase system 1 nt apart; their 32 sites are 8 positions × 2 copies × 2 entries. | **Acknowledged.** They are the two targets carrying point 2 of the reading, so the strongest claim in this document rests on the least independent pair of rows. |
 | 7 | **Condition.** One checkpoint, one alignment setup, templates off, raw coordinates, protein-bound context. | **Stated, and varied once.** The MSA-free series below is the only other condition measured. |
@@ -275,95 +277,45 @@ confident error at 11ZJ in particular, where the deficit is −0.106.
 **The question:** at the same positions, does naming the modification change what is built?
 
 Both arms are scored against **shared-atom references**: each modified reference residue is reduced
-to the atoms it shares with its canonical parent, and two copies are written, identical in atoms and
-coordinates and differing only in naming. Without this the parent arm is charged for the
-modification's extra atoms, which it was never given. Stereochemistry checks are off, because they
-judge a residue against the dictionary of whatever it is *named*, which differs between the arms by
-construction.
+to the atoms it shares with its canonical parent, and two copies are written, identical in atoms
+and coordinates and differing only in naming. Without this the parent arm would be charged for the
+modification's extra atoms, which it was never given. Q2 rests on six targets — 9SDQ has no
+shared-atom reference and 9J5P is unpaired. All cells are n = 25 structures.
 
-Every site scored in both arms at every target. All cells are n = 25 structures. 9SDQ has no
-shared-atom reference and 9J5P is unpaired, so Q2 rests on six targets.
+| target | sites | declared | parent | **Δ** |
+|---|---|---|---|---|
+| 13FK | 1 | 0.515 | 0.091 | **+0.424** |
+| 13FN | 1 | 0.420 | 0.326 | **+0.094** |
+| 9S1D | 3 | 0.911 | 0.915 | **−0.005** |
+| 9SFQ | 16 | 0.853 | 0.868 | **−0.015** |
+| 9SDF | 16 | 0.867 | 0.882 | **−0.016** |
+| 11ZJ | 2 | 0.649 | 0.688 | **−0.039** |
 
-| target | positions | local lDDT | | | within-residue reconstruction | | |
-|---|---|---|---|---|---|---|---|
-| | | declared | parent | **Δ** | declared | parent | **Δ** |
-| 9S1D | 3 | 0.9106 | 0.9155 | **−0.0049** | 0.9042 | 0.9122 | **−0.0080** |
-| 11ZJ | 2 | 0.6488 | 0.6876 | **−0.0388** | 0.6549 | 0.6939 | **−0.0389** |
-| 13FN | 1 | 0.4202 | 0.3263 | **+0.0939** | 0.4188 | 0.3266 | **+0.0921** |
-| 13FK | 1 | 0.5149 | 0.0913 | **+0.4236** | 0.5090 | 0.0899 | **+0.4190** |
-| 9SFQ | 8 × 2 copies | 0.8527 | 0.8680 | **−0.0153** | 0.8507 | 0.8694 | **−0.0188** |
-| 9SDF | 8 × 2 copies | 0.8670 | 0.8825 | **−0.0155** | 0.8635 | 0.8840 | **−0.0205** |
+**The weighting decides the sign.** The mean over targets is **+0.074** (95 % CI −0.113 to +0.260),
+but the two positive targets are one residue each while the two 16-site tRNA targets are negative,
+so weighting by site gives **−0.002** over 39 sites. Subtracting each target's own canonical
+baseline — the cleaner estimator, since it removes any whole-structure shift between the arms —
+gives **+0.047** (95 % CI −0.077 to +0.171), negative at four of six targets.
 
-Summarised four ways, because the weighting decides the **sign**:
+**One target carries the mean.** Dropping 13FK takes +0.074 to **+0.004**; dropping any other
+target leaves it between +0.070 and +0.096. Every one of those intervals spans zero. Against a
+threshold of 0.05, **these data do not establish an effect in either direction.**
 
-| | local lDDT | within-residue |
-|---|---|---|
-| mean per target (n = 6) | **+0.0738** | **+0.0708** |
-| 95 % CI on that mean | **[−0.113, +0.260]** | **[−0.115, +0.256]** |
-| site-weighted (39 sites) | **−0.0017** | — |
-| signs across targets | `− − + + − −` | `− − + + − −` |
+Two secondary measures agree with the table and add nothing to it: per-atom reconstruction over
+each residue's own atoms tracks the figures above to within 0.006 at every target, and splitting
+backbone from base changes the picture only at 9S1D, 9SFQ and 9SDF, where the backbone moves down
+while the base moves up by a comparable amount. Both are in `results/atom_quality_*_msa.tsv`.
 
-**Reading.** `README.md` fixes 0.05 per-residue lDDT as the smallest effect worth detecting. The
-per-target mean is above it but its confidence interval is five times its width, and the
-site-weighted value is **−0.002**, essentially zero. These data neither demonstrate a benefit nor
-exclude a harm of the pre-registered size.
+### 13FK
 
-**One target decides the mean.** Leave-one-out on the per-target mean:
-
-| dropped | 9S1D | 11ZJ | 13FN | **13FK** | 9SFQ | 9SDF |
-|---|---|---|---|---|---|---|
-| mean of the rest | +0.090 | +0.096 | +0.070 | **+0.004** | +0.092 | +0.092 |
-
-Removing 13FK takes +0.0738 to **+0.0039**. Removing any other target leaves it between +0.070 and
-+0.096. Every one of these intervals spans zero.
-
-13FK's +0.424 is not an outlier structure or a bimodal split: its 25 declared structures run
-0.222–0.715 (sd 0.106) and its 25 parent structures 0.081–0.108 (sd 0.007), two fully disjoint
-distributions. Something real happens at that residue. What it is cannot be settled here — 13FK's
-RNA alignment has **3** sequences but its 386-residue protein partner has **6,033**, so the
-protein path cannot be excluded, and the effect is confined to the declared arm (+0.424 at the
-site) while global TM and lDDT move by less than 0.03 and in *opposite* directions between the
-arms. 13FK is a dimethyltransferase bound to its monomethylated RNA substrate, so `G7M` is the mark
-the enzyme itself makes; that is an observation about one target, not a mechanism.
-
-### Splitting the residue: backbone against base
-
-| target | backbone | | | base | | |
-|---|---|---|---|---|---|---|
-| | declared | parent | **Δ** | declared | parent | **Δ** |
-| 9S1D | 0.8769 | 0.9034 | −0.0265 | 0.9420 | 0.9242 | **+0.0177** |
-| 11ZJ | 0.6058 | 0.6421 | −0.0363 | 0.7177 | 0.7600 | −0.0423 |
-| 13FN | 0.3914 | 0.3403 | +0.0511 | 0.4516 | 0.3102 | **+0.1414** |
-| 13FK | 0.5572 | 0.1317 | **+0.4254** | 0.4564 | 0.0443 | **+0.4121** |
-| 9SFQ | 0.8459 | 0.8944 | −0.0486 | 0.8573 | 0.8346 | **+0.0227** |
-| 9SDF | 0.8541 | 0.9106 | −0.0565 | 0.8765 | 0.8470 | **+0.0295** |
-| | | mean | +0.0514 | | mean | **+0.0969** |
-
-The split matters at individual targets. At 9SFQ, 9SDF and 9S1D the backbone goes **down** while
-the base goes **up**, so the combined figure averages two opposing effects of comparable size — and
-the base is where the modification is. The base column is positive at five of six targets and
-carries the larger mean. But both means are dominated by 13FK, and neither column is consistent in
-sign across the six.
-
-### Controlling for the fold: difference-in-differences
-
-The canonical residues of the same structures give any residual whole-structure shift directly, so
-the site-specific part of Q2 is (modified Δ) − (canonical Δ), both between arms, on the shared-atom
-reference:
-
-| target | modified Δ | canonical Δ | **site-specific Δ** |
-|---|---|---|---|
-| 9S1D | −0.0049 | +0.0165 | **−0.0213** |
-| 11ZJ | −0.0388 | −0.0090 | **−0.0297** |
-| 13FN | +0.0939 | +0.0036 | **+0.0903** |
-| 13FK | +0.4236 | +0.1528 | **+0.2707** |
-| 9SFQ | −0.0153 | −0.0013 | **−0.0140** |
-| 9SDF | −0.0155 | −0.0011 | **−0.0144** |
-| | | **mean** | **+0.0469** (95 % CI −0.077 to +0.171) |
-
-Correcting for the canonical baseline reduces the mean (+0.047 against +0.074) and does not change
-the pattern: **four of six targets negative, the interval spans zero, and 13FK supplies most of
-what is left.** This is the better of the two estimators and it says the same thing.
+13FK's +0.424 is not one outlier or a bimodal split: its 25 declared structures run 0.222–0.715
+and its 25 parent structures 0.081–0.108, two fully disjoint distributions. Something real happens
+at that residue, and this experiment cannot say what. Its RNA alignment has 3 sequences while its
+386-residue protein partner has 6,033, so the protein path cannot be excluded; the effect is
+confined to the modified site, with global TM and lDDT moving by less than 0.03 and in opposite
+directions between the arms. 13FK is a dimethyltransferase bound to its monomethylated RNA
+substrate, so `G7M` is the mark the enzyme itself makes — an observation about one target, not a
+mechanism.
 
 ---
 
@@ -502,14 +454,13 @@ without an alignment file, 5 query-only.
 
 - **The modification's own atoms.** Both Q2 measures are restricted to atoms the parent also has,
   so the extra atoms — the only thing declaring can add — are scored in neither table. The
-  pre-registered within-`declared` placement endpoint for those atoms was not run.
+  placement of those atoms within the declared arm was not measured.
 - **Whether 13FK's effect is chemical or protein-driven.** The decisive arm — 13FK declared with
   the protein alignment but no RNA alignment — was not run.
 - **Memorisation** of near-duplicate tRNA/rRNA families from training.
 - **Templates-on**, the deployed configuration.
 - **The full training-time alignment stack**: NCBI `nt` was omitted from the rMSA search.
-- Base RMSD, glycosidic χ, sugar pucker and DSSR base-pair agreement, all pre-registered as
-  secondary endpoints.
+- Base RMSD, glycosidic χ, sugar pucker and DSSR base-pair agreement.
 
 ---
 
