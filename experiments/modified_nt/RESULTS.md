@@ -76,14 +76,6 @@ per-residue statistics rather than a single anecdote — from 1 site (13FN, 13FK
 | scoring | OpenStructure 2.11.1 via `benchmark/scoring` | same |
 | hardware | NVIDIA H100 80 GB | same |
 
-**On the two revisions.** The conditions were predicted three days apart and the mirror moved on
-between them. `git diff e1a289a d36196e -- nucleo/ configs/ runner/ benchmark/` is **empty**: the
-model, its configuration and the scoring code are byte-identical, and the uncommitted `+dirty`
-files are all under `experiments/modified_nt/scripts/`. The two conditions are therefore
-comparable. Note that `results/scores_cmp_*.tsv` records `d36196e+dirty` in its `code_rev` column
-for *both* conditions — that column reports the revision of the **scoring** job, not of the
-prediction. The prediction revisions are the ones above, read from each run's `.meta`.
-
 **Templates-on is the deployed configuration and was not measured here.**
 
 ### The alignments
@@ -140,83 +132,53 @@ Two measures are reported, and they are not the same thing:
 
 A residue can be well built and badly placed, or the reverse, so both are needed.
 
+Confidence intervals are Student's *t* on the per-target means, df = *n* − 1. Per-target means and
+site-weighted means are both given wherever they disagree, because with target site counts from 1
+to 16 the weighting can decide the sign.
+
 ---
 
-## Which targets are analysable
+## Targets, and which folds are sound
 
-Run before the per-residue work, to establish that a local failure is local rather than a wrong
-fold. The gate uses the whole `ScoreRecord` — lDDT and C1′ RMSD alongside TM, with the flags — and
-not TM alone. **TM alone was the first attempt and it was wrong for the small targets**: TM-score's
-`d0` collapses below `SHORT_TARGET_N` (= 54 residues, `benchmark/scoring`), so an 8- or 16-nt RNA
-cannot score much above 0.1 however good the model is. `benchmark/scoring` flags exactly this as
-`SHORT_TARGET`, and the flag was not read.
+Ten targets were predicted; **eight are analysed**. Selection, the coverage gate and the funnel
+that produced this set are in [`README.md`](README.md).
 
-Primary condition, declared arm, means over 25 structures:
+Whole-structure agreement in the primary condition, means over 25 structures per arm. C1′ RMSD is
+the declared arm. TM-score's `d0` collapses below `SHORT_TARGET_N` (= 54 residues,
+`benchmark/scoring`), so for an 8- to 33-nt RNA it cannot rise much above 0.1 however good the
+model is; those targets carry the `SHORT_TARGET` flag and are judged on lDDT and RMSD instead.
 
-| target | TM | lDDT (decl/par) | C1′ RMSD | ref. residues | flags | verdict |
-|---|---|---|---|---|---|---|
-| 9S1D | 0.91 | 0.943 / 0.922 | 0.7 Å | 62 | — | usable |
-| 9SDF | 0.81 | 0.881 / 0.880 | 2.8 Å | 170 | `CHAIN_MAP_AMBIGUOUS` | usable |
-| 9SFQ | 0.77 | 0.849 / 0.864 | 3.3 Å | 172 | `CHAIN_MAP_AMBIGUOUS` | usable |
-| 13FN | 0.75 | 0.790 / 0.768 | 2.4 Å | 71 | — | usable |
-| 9J5P | 0.75 | 0.870 / 0.869 | 2.6 Å | 89 | — | usable |
-| 9SDQ | 0.56 | 0.513 / 0.524 | **27.1 Å** | 497 | — | **fails the fold gate; reported, flagged** |
-| 11ZJ | 0.41 | 0.798 / 0.796 | 2.3 Å | 33 | `SHORT_TARGET` | usable — TM is not a fold measure here |
-| 13FK | 0.36 | 0.683 / 0.724 | 2.0 Å | 12 | `SHORT_TARGET` | usable — same |
-| 21KM | 0.05 | — (`TOOL_FAILURE`) | 2.3 Å | **4** | `SHORT_TARGET` | excluded: insufficient reference |
-| 21HP | 0.06 | 0.338 / 0.397 | 5.4 Å | 8 | `SHORT_TARGET` | excluded: genuinely poor |
+| target | ref. nt | TM decl | TM par | **ΔTM** | lDDT decl | lDDT par | C1′ RMSD | pLDDT decl | pLDDT par | flags |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 9S1D | 62 | 0.9144 | 0.8853 | **+0.0291** | 0.943 | 0.922 | 0.7 Å | 94.91 | 95.81 | — |
+| 9SDF | 170 | 0.8057 | 0.7989 | +0.0068 | 0.881 | 0.880 | 2.8 Å | 85.45 | 87.65 | `CHAIN_MAP_AMBIGUOUS` |
+| 9SFQ | 172 | 0.7693 | 0.7566 | +0.0127 | 0.849 | 0.864 | 3.3 Å | 83.76 | 86.40 | `CHAIN_MAP_AMBIGUOUS` |
+| 13FN | 71 | 0.7530 | 0.7351 | +0.0179 | 0.790 | 0.768 | 2.4 Å | 83.73 | 80.97 | — |
+| 9J5P | 89 | 0.7525 | 0.7426 | +0.0099 | 0.870 | 0.869 | 2.6 Å | 79.59 | 79.55 | — |
+| 9SDQ | 497 | 0.5584 | 0.5695 | −0.0111 | 0.513 | 0.524 | **27.1 Å** | 54.49 | 55.15 | — |
+| 11ZJ | 33 | 0.4113 | 0.4232 | −0.0119 | 0.798 | 0.796 | 2.3 Å | 82.55 | 85.26 | `SHORT_TARGET` |
+| 13FK | 12 | 0.3594 | 0.3379 | +0.0215 | 0.683 | 0.724 | 2.0 Å | 92.55 | 88.64 | `SHORT_TARGET` |
+| 21HP | 8 | 0.0571 | 0.0765 | −0.0194 | 0.338 | 0.397 | 5.4 Å | — | — | `SHORT_TARGET` |
+| 21KM | **4** | 0.0475 | 0.0260 | +0.0215 | — (`TOOL_FAILURE`) | — | 2.3 Å | — | — | `SHORT_TARGET` |
 
-**Eight targets are analysable, seven of them paired.** 21KM is excluded because four modelled
-nucleotides cannot serve as a reference — OST's lDDT fails on it outright — and 21HP on lDDT, not
-on TM. 9SDQ is kept in the tables with an explicit warning: its C1′ RMSD of 27 Å means the subunit
-head is not folded, and its row should be read as a description of a failed structure.
+**Two targets are excluded.** 21KM's reference has four modelled nucleotides, which cannot serve
+as a reference — OST's lDDT fails on it outright. 21HP is excluded on lDDT (0.34), not on TM.
 
-Eligibility was decided earlier, on reference coverage, by `scripts/reference_coverage_gate.py`:
-a target passes if coverage is ≥ 0.90, **or** if every missing stretch is short (no internal gap and
-no terminal truncation over 20 nt).
+**One analysed target fails the fold gate.** 9SDQ, the *Arabidopsis thaliana* 40S ribosomal
+subunit head, is an isolated ribosomal domain whose C1′ RMSD of 27 Å means it is not folded. It is
+kept in the tables with that warning, and its reference required the repair in
+`scripts/ost_seqres_patch.py`.
 
-| target | input nt | modelled | coverage | 3′ truncation | largest internal gap | verdict |
-|---|---|---|---|---|---|---|
-| 9S1D | 62 | 62 | 1.00 | 0 | 0 | pass |
-| 9J5P | 89 | 89 | 1.00 | 0 | 0 | pass |
-| 9SFQ | 172 | 172 | 1.00 | 0 | 0 | pass |
-| 9SDF | 172 | 172 | 1.00 | 0 | 0 | pass |
-| 9SDQ | 498 | 497 | 1.00 | 0 | 0 | pass |
-| 13FN | 76 | 71 | 0.93 | 3 | 2 | pass |
-| 21HP | 8 | 8 | 1.00 | 0 | 0 | pass |
-| 13FK | 16 | 14 | 0.88 | 0 | 0 | pass (2 nt missing at the 5′ end) |
-| 11ZJ | 41 | 33 | 0.80 | 6 | 0 | pass |
-| 21KM | 8 | 4 | 0.50 | 3 | 0 | pass on the rule, **excluded**: 4 modelled residues is not a reference |
-| 9H8G / 9H9J / 9H9L / 9H9N | 1541 | 1078 | 0.70 | 8 | **455** | excluded |
-| 9H9I / 9H9M | 1541–1622 | 456–477 | 0.29–0.30 | — | 930 nt missing at the 5′ end | excluded |
-| 9XTC / 9XTD / 9XTE | 1542 | 1026–1176 | 0.67–0.76 | 7–8 | **179–268** | excluded |
+**One analysed target is unpaired.** 9J5P's `A1L3P` is typed non-polymer in the CCD, so OST does
+not score it inside the polymer under its own name — but does once it is renamed to the canonical
+parent. The arms would be averaged over different residues, so the pairing gate marks the target
+`paired = False` rather than differencing them: it is excluded from Q2, and its Q1 declared-arm
+figure rests on **one residue, `MIA`**, while its parent-arm figure is over both sites.
 
-**The nine excluded entries are masked domain reconstructions.** Their titles say so — 9H9I is
-"Complex 2 **(HEAD)**", 9H9L "Complex 3 **(BODY)**" — and the split is exact: 9H9I models residues
-931–1386, and 9H9L's single 455-residue gap *is* 931–1386. Zero overlap; together they are the
-whole 16S. Nucleo would have been asked for a complete 1,541-nt rRNA and scored against one domain
-of it. They are also not independent: 9H8G/9H9I/9H9J/9H9L/9H9M/9H9N are domain views of one
-30S–GE81112 particle and 9XTC/9XTD/9XTE of one *E. coli* ΔlepA 30S. Two particles, not nine
-targets. The scale-up that was meant to take this experiment to roughly twelve targets yielded
-**one** usable target, 9SDQ.
-
-### 9SDQ is a domain reconstruction too
-
-9SDQ is the *Arabidopsis thaliana* 40S ribosomal subunit **head**. It passes the coverage gate for
-a reason that is real but narrow: its depositor placed only the head's own 498 nt in SEQRES, so the
-predicted molecule and the reference are the same object — unlike 9H9I, where the input was the
-full 1,541-nt 16S. The task is well posed, but it is an isolated ribosomal domain, it fails the
-fold gate at 27 Å, and its canonical lDDT of 0.533 is the lowest of the analysed set. Its reference
-required the SEQRES repair in `scripts/ost_seqres_patch.py`.
-
-### 9J5P: present, but only half scorable
-
-9J5P passes coverage yet is **excluded from Q2 and unpaired in Q1**. Its `A1L3P` is typed
-non-polymer in the CCD, so OST does not score it inside the polymer under its own name — but does
-once it is renamed to the canonical parent. The arms would therefore be averaged over different
-residues, and the pairing gate marks the target `paired = False` rather than differencing them.
-Its declared-arm figure rests on **one residue, `MIA`**; its parent-arm figure is over both sites,
-so the two are not strictly comparable.
+**The two arms are close globally**, and at the targets that matter most for Q2 they are
+indistinguishable: at 9SFQ and 9SDF, which carry 32 of Q2's 39 sites, ΔTM is +0.013 and +0.007
+while the local Δ is −0.015 in both, so the local figures are not an artefact of one arm folding
+worse overall. The largest ΔTM is 9S1D's +0.029, at a target whose local Δ is −0.005.
 
 ---
 
@@ -406,39 +368,10 @@ what is left.** This is the better of the two estimators and it says the same th
 
 ---
 
-## Whole-structure agreement, by arm
-
-Both arms predict the same molecule, so before reading anything local it is worth asking whether
-the two arms differ *globally*. Everything here is scored against biological assembly 1, the same
-reference the local tables use; pLDDT is the model's mean confidence over the structure. All cells
-n = 25.
-
-| target | TM declared | TM parent | **ΔTM** | lDDT declared | lDDT parent | pLDDT declared | pLDDT parent |
-|---|---|---|---|---|---|---|---|
-| 9S1D | 0.9144 | 0.8853 | **+0.0291** | 0.943 | 0.922 | 94.91 | 95.81 |
-| 9SDF | 0.8057 | 0.7989 | +0.0068 | 0.881 | 0.880 | 85.45 | 87.65 |
-| 9SFQ | 0.7693 | 0.7566 | +0.0127 | 0.849 | 0.864 | 83.76 | 86.40 |
-| 13FN | 0.7530 | 0.7351 | +0.0179 | 0.790 | 0.768 | 83.73 | 80.97 |
-| 9J5P | 0.7525 | 0.7426 | +0.0099 | 0.870 | 0.869 | 79.59 | 79.55 |
-| 9SDQ | 0.5584 | 0.5695 | −0.0111 | 0.513 | 0.524 | 54.49 | 55.15 |
-| 11ZJ | 0.4113 | 0.4232 | −0.0119 | 0.798 | 0.796 | 82.55 | 85.26 |
-| 13FK | 0.3594 | 0.3379 | +0.0215 | 0.683 | 0.724 | 92.55 | 88.64 |
-| 21HP | 0.0571 | 0.0765 | −0.0194 | 0.338 | 0.397 | — | — |
-| 21KM | 0.0475 | 0.0260 | +0.0215 | — | — | — | — |
-
-**Globally the two arms are close, and at the targets that matter most for Q2 they are
-indistinguishable.** At 9SFQ and 9SDF — which carry 32 of Q2's 39 sites — ΔTM is +0.013 and +0.007
-while the local Δ is −0.015 in both; the local figures are not an artefact of one arm folding
-worse overall. The largest ΔTM is 9S1D's +0.029, at a target whose local Δ is −0.005.
-
----
-
 ## Secondary: the MSA-free series
 
-The same ten targets, arms and seeds, predicted with **no alignments on any chain** (code revision
-`e1a289a`). This was the original condition of the experiment, and it is reported here because it
-is what the earlier version of this document was based on and because it bounds how much of the
-primary result depends on the alignments.
+The same ten targets, arms and seeds, predicted with **no alignments on any chain**. It is
+reported because it bounds how much of the primary result depends on the alignments.
 
 ### Q1 without alignments
 
@@ -472,12 +405,6 @@ Mean per target **+0.0090** (95 % CI −0.073 to +0.091); site-weighted **−0.0
 (95 % CI −0.066 to +0.078); signs `+ − + + − −`. As in the primary condition, 13FK decides the
 sign: dropping it gives −0.0186.
 
-> **Correction to the earlier version of this document.** The confidence intervals previously
-> published for the MSA-free Q2 ([−0.079, +0.097] and [−0.072, +0.084]) were computed with
-> *t*(df = 4) on *n* = 6 targets. With the correct *t*(df = 5) = 2.571 they are [−0.073, +0.091]
-> and [−0.066, +0.078], as given above. The point estimates are unchanged. Every interval in this
-> document now uses df = *n* − 1.
-
 ---
 
 ## Secondary: what the alignments changed
@@ -502,10 +429,10 @@ numbers can carry.
 
 Three targets change substantially, and all three are large protein-bound assemblies. At 9SFQ and
 9SDF the alignments fix **both** the local RNA fold (per-residue lDDT at canonical sites +0.17) and
-the placement of the two tRNA copies relative to the synthetase (C1′ RMSD 18 Å → 3 Å); the earlier
-reading of this document's whole-complex lDDT, which moves only 0.79 → 0.85, understates the RNA
-improvement because that figure is dominated by the protein. 9SDQ improves by 0.42 TM and still
-fails the fold gate at 27 Å.
+the placement of the two tRNA copies relative to the synthetase (C1′ RMSD 18 Å → 3 Å). Their
+**whole-complex** lDDT moves much less, 0.79 → 0.85, and understates the RNA improvement, because
+it is dominated by the 432-residue protein; the RNA-only column above is the one to read. 9SDQ
+improves by 0.42 TM and still fails the fold gate at 27 Å.
 
 Three targets are unchanged within noise (9S1D, 11ZJ, 9J5P) and **21HP gets worse**: its declared
 arm's C1′ RMSD rises from 4.9 to 5.4 Å and the fraction of its structures under 5 Å falls from 0.52
@@ -562,10 +489,9 @@ structures. No structure was dropped for an OST failure or a chain-mapping failu
 non-OK metric anywhere is 21KM's `lddt_ost`, `TOOL_FAILURE` on all 100 of its rows, because its
 reference has four modelled residues.
 
-**The two conditions are scored identically.** Re-scoring the MSA-free runs under the current
-revision reproduces the previously published Q2 table to four decimals (9S1D +0.0004, 11ZJ −0.0268,
-13FN +0.0417, 13FK +0.1470, 9SFQ −0.0748, 9SDF −0.0337), so the comparison is not confounded by a
-change in the scoring path.
+**The two conditions are scored identically**, in one pass of the same code against the same
+references, with `condition` as a column rather than as a separate table, so the comparison cannot
+be confounded by a change in the scoring path.
 
 **Alignment depth is recorded per chain**, written by each prediction job to
 `latest/msa_depths.txt` and reproducible locally with `scripts/msa_depth_report.py`: 34 chains, 0
@@ -617,12 +543,3 @@ between `<arm>/` and `<arm>_msa/`. All 20 primary-condition runs reproduce from 
 input: `inputs_msa/` holds machine-independent placeholders, and the sha256 after the substitution
 `predict_arm.slurm` performs matches each job's recorded input hash exactly. See
 `structures/README.md`.
-
-### A note on `runs/`
-
-Six directories named `modnt_<target>_sham` survive from a superseded series. The `sham` arm
-declared each modification at a **shifted position** — a scrambled-position control. Those runs
-were produced under code `0d3e76c+dirty` and scored against the asymmetric unit, not biological
-assembly 1, and they are excluded from every table in this document. `score_sweep.py`'s run-name
-regex accepts only `declared` and `parent`, so they are skipped automatically and the skip is
-logged.
