@@ -1,42 +1,78 @@
-# Modified nucleotides in Nucleo: how well are they built?
+# Modified nucleotides in Nucleo
 
 RNA is chemically modified in the cell — pseudouridine, 2′-O-methylation, the hypermodified
-nucleosides of the tRNA anticodon loop. Nucleo accepts these residues as input. This experiment asks
-two questions about what it does with them.
+nucleosides of the tRNA anticodon loop. Nucleo accepts these residues as input, but they are
+effectively absent from the evaluation set it ships with, so nothing published about the model
+says how it treats them.
 
-- **Q1** — Are modified residues built as accurately as the canonical residues around them?
-- **Q2** — Does *telling* the model a residue is modified change the structure at that position,
-  compared with giving it the plain canonical parent?
+**So we folded some.** Ten post-cutoff PDB entries that do carry modified residues, predicted in
+four configurations each, and scored per residue. This directory is the record of those runs: the
+structures, the numbers taken from them, and the scripts that produced both.
 
-Both are answered in the **full-alignment condition**: rMSA alignments for every RNA chain and
-ColabFold alignments for every protein chain. That is the condition closest to how the checkpoint
-was trained and how it is deployed, and it is the primary result throughout. An MSA-free series over
-the same targets, arms and seeds is reported afterwards as a secondary comparison.
-
-**Answers, in one line each.**
-
-> **Q1 — Modified residues score below the canonical residues of the same structure at every
-> target, but the deficit is near zero wherever the fold is good and the evidence is thickest.**
-> At the two tRNA–synthetase targets, which carry 32 of the 45 scored sites, the deficit is
-> **−0.002** per-residue lDDT — indistinguishable from none. It exceeds 0.05 at
-> three of seven paired targets (11ZJ −0.106, 9SDQ −0.118, 13FN −0.296) and reaches −0.647 at the
-> single scored residue of 9J5P. **Most of that deficit is positional rather than chemical**: at
-> six of seven targets it is reproduced when the same positions are built as plain A/C/G/U (Q2
-> below).
->
-> **Q2 — Not established, in either direction.** Declaring the modification shifts per-residue lDDT
-> by **+0.074** per target (95 % CI −0.113 to +0.260) but **−0.002** site-weighted. One target,
-> 13FK, supplies the whole per-target mean: drop it and the mean is **+0.004**. Subtracting each
-> target's own canonical baseline leaves **+0.047**, negative at four of six targets. The data do
-> not establish an effect in either direction.
+**It is a small set, and the numbers below are trends rather than findings.** Six to eight targets
+support per-target statistics, several carry a single modified residue, and two tRNA–synthetase
+entries that behave almost identically contribute a third of all scored sites. Confidence
+intervals are wide and some of them are dominated by one target; where that happens it is said so.
+Nothing here is powered to establish the absence of an effect.
 
 ---
 
-## Why this experiment exists
+## Where the predicted structures are
 
-Nucleo's published evaluation cannot answer either question, because modified nucleotides are almost
-absent from it. Measured over every reference structure shipped in `benchmark/data/` — the 27
-external evaluation targets plus the 5 released internal ones:
+All 1,000 are committed in this repository, under [`structures/`](structures/) — nothing needs to
+be downloaded or re-run to look at them or build on them:
+
+```
+experiments/modified_nt/structures/<target>/<arm>/      MSA-free
+experiments/modified_nt/structures/<target>/<arm>_msa/  protein MSA + RNA rMSA
+```
+
+`<target>` is one of `9s1d 9j5p 13fn 13fk 11zj 9sfq 9sdf 9sdq 21hp 21km`, `<arm>` is `declared` or
+`parent`; each directory holds 25 gzipped mmCIF files, 5 seeds × 5 samples.
+
+```bash
+gunzip -c experiments/modified_nt/structures/9sfq/declared_msa/9sfq_declared_msa_seed_101_sample_0.cif.gz | head -40
+```
+
+Raw model output — no relax, no pLDDT restore, no 5′-phosphate repair — so these are the exact
+files the scorer read; the B-factor column carries pLDDT. Per-run code revision, input hash and
+reproducibility flag are in `structures/MANIFEST.tsv`; `structures/README.md` has the layout in
+full.
+
+---
+
+## What was run
+
+Each target was folded in **four configurations**, the crossing of two deliberate variables, with
+5 seeds × 5 samples in each:
+
+| | `declared` | `parent` |
+|---|---|---|
+| **protein MSA + RNA rMSA** | true sequence, modified residues named as themselves | same sequence, each modified residue replaced by its canonical parent |
+| **no MSA** | " | " |
+
+10 targets × 2 arms × 2 conditions × 25 structures = **1,000 predictions**.
+
+The two variables answer two separate questions:
+
+- **The arms** (`declared` vs `parent`) ask whether *telling* the model a residue is modified
+  changes what is built at that position — **Q2** below. Both arms are also scored internally,
+  modified residues against the canonical residues of the same structure, which asks whether
+  modified positions are built as accurately as their neighbours — **Q1**.
+- **The MSA conditions** ask how much of the answer depends on having alignments at all. The
+  full-alignment condition is the one closest to how the checkpoint was trained and deployed and
+  is reported first throughout; the MSA-free series follows as a secondary comparison. They are
+  never pooled.
+
+A third input variable — the **content of the evaluation set itself** — is measured rather than
+predicted, and is the reason the rest exists.
+
+---
+
+## Measurement 1 — how many modified nucleotides are in the shipped evaluation set?
+
+Every reference structure shipped in `benchmark/data/` was counted: the 27 external evaluation
+targets plus the 5 released internal ones.
 
 | | |
 |---|---|
@@ -55,9 +91,9 @@ headline TM-score and lDDT are silent on modified-residue accuracy: the question
 them. (References ship for 32 of the 60 evaluation targets; the 28 unreleased internal targets were
 not inspected, so this is a statement about what ships, not about all 60.)
 
-The only way to get an answer is to fold structures that do contain them. The targets below are PDB
-depositions **after the training cutoff**, chosen for carrying enough modified residues to support
-per-residue statistics rather than a single anecdote — from 1 site (13FN, 13FK) to 16 (9SFQ, 9SDF).
+This is what the rest of the directory responds to. The targets folded here are PDB depositions
+**after the training cutoff**, chosen for carrying modified residues at all — from 1 site (13FN,
+13FK) to 16 (9SFQ, 9SDF).
 
 ---
 
@@ -184,7 +220,7 @@ worse overall. The largest ΔTM is 9S1D's +0.029, at a target whose local Δ is 
 
 ---
 
-## Table 1 — Q1: are modified residues built as well as the canonical residues around them?
+## Measurement 2 (Q1) — are modified residues built as well as the canonical residues around them?
 
 **The question:** within one arm, do modified residues score below the canonical residues of the
 same structure? Measured on the **intact** deposited reference, because Q1 is about how well the
@@ -220,17 +256,17 @@ Seed-to-seed spread of Δ runs 0.002 to 0.051 across targets, below every value 
 13FK's. The figures above are the no-stereochecks channel; the stereochecked channel agrees in
 sign at all eight targets and is in `results/q1_intact_msa.tsv`.
 
-**What the table shows.**
+**What the table shows**, bearing in mind that this is eight targets.
 
-1. **The deficit is real and consistently signed.** Modified residues score below the canonical
-   residues of the same structure at all eight targets. The site-weighted deficit is −0.031 and
-   the per-target mean −0.083.
+1. **Δ is negative everywhere.** Modified residues score below the canonical residues of the same
+   structure at all eight targets. The site-weighted figure is −0.031 and the per-target mean
+   −0.083.
 
-2. **But it collapses where the evidence is thickest.** 9SFQ and 9SDF carry 32 of the 45 paired
-   sites between them, over 8 modification positions in two identical tRNA copies each, and both
-   give **−0.002** — an effect two orders of magnitude below the threshold. Seed sd is 0.002–0.003,
-   so these are clean zeros, not noisy ones. At these targets the model builds `PSU`, `1MA`, `2MG`,
-   `4SU`, `MIA`, `OMC` and `A1I9V` as well as it builds the A/C/G/U beside them.
+2. **It is near zero where the fold is good.** 9SFQ and 9SDF both give **−0.002**, two orders of
+   magnitude below the threshold, with a seed spread of 0.002–0.003. At those two targets the
+   model builds `PSU`, `1MA`, `2MG`, `4SU`, `MIA`, `OMC` and `A1I9V` about as well as the A/C/G/U
+   beside them. They carry 32 of the 45 sites between them — but they are the same tRNA–synthetase
+   system 1 nt apart, in two copies each, so that is one observation repeated, not 32.
 
 3. **The size does not track the modification.** `MIA` is the clearest case: at 9J5P it is the only
    scored residue and gives −0.647, while at 9SFQ and 9SDF it sits among 8 positions whose combined
@@ -238,11 +274,11 @@ sign at all eight targets and is in `results/q1_intact_msa.tsv`.
    between targets is the context.
 
 4. **Nothing above the threshold is both well folded and well sampled.** Every target that passes
-   the fold gate with **three or more** scored sites is below 0.05 (9SFQ −0.002, 9SDF −0.002,
-   9S1D −0.034). The four cells above it are a two-site target (11ZJ −0.106), two single residues
+   the fold gate with three or more scored sites is below 0.05 (9SFQ −0.002, 9SDF −0.002,
+   9S1D −0.034). The four above it are a two-site target (11ZJ −0.106), two single residues
    (13FN −0.296, 9J5P −0.647) and a failed fold (9SDQ −0.118). A single residue in a 12- to 76-nt
-   reference is an anecdote, not a measurement — and 13FK, also a single residue, lands at −0.022,
-   so one site gives no consistent answer in either direction.
+   reference is an anecdote — and 13FK, also a single residue, lands at −0.022, so one site points
+   in no consistent direction.
 
 ### The model's own confidence
 
@@ -261,10 +297,10 @@ confident error at 11ZJ in particular, where the deficit is −0.106.
 
 | # | confound | status |
 |---|---|---|
-| 1 | **Position.** Modifications sit at functionally special places — anticodon loop, catalytic core — possibly harder to predict for reasons unrelated to chemistry. | **This is the dominant effect**, and it is quantified in Table 2: at six of seven paired targets the same deficit is reproduced when those positions are built as plain A/C/G/U, so most of the Q1 column is a property of the position rather than of the chemistry. |
+| 1 | **Position.** Modifications sit at functionally special places — anticodon loop, catalytic core — possibly harder to predict for reasons unrelated to chemistry. | **This is the dominant effect**, and it is quantified by the `parent` arm in Q2: at six of seven paired targets the same deficit is reproduced when those positions are built as plain A/C/G/U, so most of the Q1 column is a property of the position rather than of the chemistry. |
 | 2 | **The positional control is itself biased.** Table 1 uses the intact reference, so the parent arm is charged for the modification's missing atoms — most at the largest modifications. | **Not corrected.** This inflates the parent Δ, most at 13FN, 13FK and 9J5P. The decomposition in point 3 is therefore an **upper bound** on the positional share. |
 | 3 | **Fold quality.** A deficit inside a structure whose canonical residues score 0.53 largely reports that the fold failed. | **Not controlled; stratified instead.** Canonical lDDT spans 0.944 to 0.533. Values are reported per target and the fold-gate verdict is carried beside them. |
-| 4 | **Memorisation.** tRNA and rRNA families are near-duplicated in `train_pdb`, which has no redundancy removal. **Five of eight analysed targets are tRNA or rRNA** (13FN, 9J5P, 9SFQ, 9SDF tRNA; 9SDQ 18S rRNA). | **Not controlled.** No memorisation control was run. A good score on a tRNA is not evidence of generalisation — and the cleanest Q1 result in the table, 9SFQ/9SDF at −0.002, is on tRNA. |
+| 4 | **Memorisation.** tRNA and rRNA families are near-duplicated in `train_pdb`, which has no redundancy removal. **Five of eight analysed targets are tRNA or rRNA** (13FN, 9J5P, 9SFQ, 9SDF tRNA; 9SDQ 18S rRNA). | **Not controlled.** No memorisation control was run. A good score on a tRNA is not evidence of generalisation — and the two targets with the smallest deficit, 9SFQ and 9SDF at −0.002, are tRNA. |
 | 5 | **The arms are separate predictions**, differing everywhere, not one structure with a residue swapped. | **Not controllable.** Canonical baselines differ between arms by up to 0.017 (13FK excepted, at 0.153, where the parent arm folds differently), which is why both are tabulated. |
 | 6 | **Evidence units.** 9SFQ and 9SDF are the same tRNA–synthetase system 1 nt apart; their 32 sites are 8 positions × 2 copies × 2 entries. | **Acknowledged.** They are the two targets carrying point 2 of the reading, so the strongest claim in this document rests on the least independent pair of rows. |
 | 7 | **Condition.** One checkpoint, one alignment setup, templates off, raw coordinates, protein-bound context. | **Stated, and varied once.** The MSA-free series below is the only other condition measured. |
@@ -272,7 +308,7 @@ confident error at 11ZJ in particular, where the deficit is −0.106.
 
 ---
 
-## Table 2 — Q2: does declaring the modification change the structure?
+## Measurement 3 (Q2) — does declaring the modification change the structure?
 
 **The question:** at the same positions, does naming the modification change what is built?
 
@@ -319,7 +355,7 @@ mechanism.
 
 ---
 
-## Secondary: the MSA-free series
+## The MSA-free series
 
 The same ten targets, arms and seeds, predicted with **no alignments on any chain**. It is
 reported because it bounds how much of the primary result depends on the alignments.
@@ -358,7 +394,7 @@ sign: dropping it gives −0.0186.
 
 ---
 
-## Secondary: what the alignments changed
+## Measurement 4 — what the alignments changed
 
 This comparison is **not** the question this experiment asks, and the two conditions are reported
 side by side rather than pooled. It matters only because it determines how much weight the primary
@@ -404,11 +440,10 @@ neither deserves weight, but the direction is recorded.
 | Q2 site-weighted | −0.041 | **−0.002** |
 | Q2 decided by 13FK | yes | yes |
 
-The qualitative answer to Q1 is the same in both conditions — a deficit that is real, consistently
-signed, mostly positional, and small where the fold is good. The alignments make the "small where
-the fold is good" part much sharper, because they move 9SFQ and 9SDF from a 0.68–0.70 canonical
-baseline to 0.85–0.87, where the modified sites track the canonical ones almost exactly. The
-answer to Q2 is "not established" in both.
+Q1 looks the same in both conditions — negative everywhere, mostly positional, and smallest where
+the fold is good. The alignments sharpen that last part: they move 9SFQ and 9SDF from a 0.68–0.70
+canonical baseline to 0.85–0.87, and at the higher baseline the modified sites track the canonical
+ones almost exactly. Q2 is unresolved in both.
 
 A ceiling effect is the obvious alternative reading of the shrinking deficits at 9SFQ and 9SDF: at
 a canonical lDDT of 0.85 there is less room for a negative delta than at 0.68. It cannot be
@@ -416,7 +451,7 @@ separated from a genuine improvement with these data.
 
 ---
 
-## Guarantees behind these numbers
+## Checks run on these numbers
 
 **Every reference is self-scored.** Each shared-atom reference is scored against itself and must
 load, return lDDT exactly 1.0, and cover the same residue set on both channels. All fourteen pass —
@@ -432,7 +467,8 @@ target carries `paired = True` on both channels in both conditions.
 tolerance rather than penalising it, and judges it against the dictionary of whatever it is named.
 Since the arms name the same residue differently, a cross-arm comparison on that channel would use
 two different dictionaries; the scoring code refuses to combine shared-atom references with it.
-Q1 was run on both channels and the conclusions agree, as Table 1's two Δ columns show.
+Q1 was run on both the stereochecked and the no-stereochecks channel, and the two agree in sign
+at every target.
 
 **Realised sample size is recorded, not assumed.** Every cell in Tables 1 and 2 is n = 25 in both
 conditions; the 40 target × condition × arm cells of the global table all hold exactly 25
@@ -450,7 +486,7 @@ without an alignment file, 5 query-only.
 
 ---
 
-## What this experiment does not measure
+## What was not measured
 
 - **The modification's own atoms.** Both Q2 measures are restricted to atoms the parent also has,
   so the extra atoms — the only thing declaring can add — are scored in neither table. The

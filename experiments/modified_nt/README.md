@@ -1,18 +1,20 @@
 # Modified nucleotides
 
-Does Nucleo build modified nucleotides — pseudouridine, 2′-O-methylation, the hypermodified
-nucleosides of the tRNA anticodon loop — as well as it builds plain A/C/G/U?
+Nucleo accepts modified nucleotides — pseudouridine, 2′-O-methylation, the hypermodified
+nucleosides of the tRNA anticodon loop — through the `modifications` block of its input JSON. Its
+published evaluation says nothing about how well it places them: across the 32 reference
+structures shipped in `benchmark/data/`, 4,910 RNA residues carry **one** non-canonical residue,
+and that one is a brominated cytidine used for crystallographic phasing.
 
-Nucleo accepts modified residues through the `modifications` block of its input JSON, but its
-published evaluation cannot say how well it places them: across the 32 reference structures shipped
-in `benchmark/data/`, 4,910 RNA residues carry **one** non-canonical residue, and that one is a
-brominated cytidine used for crystallographic phasing. This directory folds structures that do
-contain modified residues and measures what happens at those positions.
+**So this directory folds some.** Ten post-cutoff PDB entries that do carry modified residues,
+each in four configurations, scored per residue. It is a small exploratory set: the numbers it
+yields are trends worth knowing about, not a powered study, and `RESULTS.md` says where each of
+them is thin.
 
-**Results: [`RESULTS.md`](RESULTS.md).** This file covers the design, the target selection and how
-to reproduce the runs.
+**What came out: [`RESULTS.md`](RESULTS.md).** This file covers the design, the target selection
+and how to reproduce the runs.
 
-### Where the predicted structures are
+## Where the predicted structures are
 
 All 1,000 of them are committed in this repository, under
 [`structures/`](structures/) — nothing needs to be downloaded or re-run to look at them or build
@@ -40,36 +42,47 @@ the exact files the scorer read. The B-factor column carries pLDDT. Every row of
 directories to look in. Per-run code revision, input hash and reproducibility flag are in
 `structures/MANIFEST.tsv`, and `structures/README.md` explains the layout in full.
 
-## The questions
+## What was run
 
-| | Question | Status |
+Each target is folded in **four configurations**, the crossing of two deliberate variables, with
+5 seeds × `N_sample` 5 = 25 structures in each:
+
+| | `declared` arm | `parent` arm |
 |---|---|---|
-| **Q1** | Are modified positions built less accurately than canonical positions in the same chain? | Measured on 7 paired targets, plus 9J5P unpaired |
-| **Q2** | Does declaring the CCD code change accuracy against the modified reference, compared with giving the model the canonical parent? | Measured on 6 targets |
-| **Q3** | Does the model miss the *structural consequence* of a modification? | Out of scope — needs matched modified/unmodified structures of one construct |
+| **protein MSA + RNA rMSA** | true sequence, modified residues named as themselves | same sequence, each modified residue replaced by its canonical parent |
+| **no MSA** | " | " |
+
+10 targets × 2 arms × 2 conditions × 25 = **1,000 predictions**, all committed above.
+
+## The questions they answer
+
+| | Question | From | Status |
+|---|---|---|---|
+| **Q1** | Are modified positions built less accurately than canonical positions in the same chain? | modified vs canonical residues *within* an arm | 7 paired targets, plus 9J5P unpaired |
+| **Q2** | Does declaring the CCD code change accuracy against the modified reference, compared with giving the model the canonical parent? | `declared` vs `parent` | 6 targets |
+| **—** | How much of either answer depends on having alignments? | the two MSA conditions, never pooled | 10 targets |
+| **Q3** | Does the model miss the *structural consequence* of a modification? | — | Out of scope: needs matched modified/unmodified structures of one construct |
 
 Q2 is the question with consequences for users: a null result would say the `modifications` block
 changes little in the output.
 
-Both are answered as a **pilot**, on single-digit numbers of targets, in two MSA conditions. At ~10
-targets this design detects roughly 0.08 per-residue lDDT at 80 % power, and the smallest effect
-considered worth detecting was fixed in advance at 0.05. It can therefore show an effect of that
-size, but it cannot establish the absence of one, and `RESULTS.md` does not claim to.
+**This is a pilot, and the sample is the binding limitation.** At ~10 targets the design detects
+roughly 0.08 per-residue lDDT at 80 % power, against a smallest-effect-of-interest fixed in
+advance at 0.05. It can show an effect of that size; it cannot establish the absence of one.
+Several targets carry a single modified residue, and the two tRNA–synthetase entries that supply a
+third of all scored sites are the same system 1 nt apart. `RESULTS.md` reports per target and
+flags every place a summary rests on one of them.
 
 ## Design
 
 ### Arms
 
-Two inputs per target, same checkpoint (`nucleo_post_casp` with its config copy), same seeds, same
-conditions.
+The two arms differ only in how each modified position is named (`PSU`, `2MG`, `T6A`, … against
+the canonical parent base); everything else — checkpoint, seeds, conditions — is held fixed.
 
-| Arm | Input |
-|---|---|
-| `declared` | the true sequence, modified residues named as themselves (`PSU`, `2MG`, `T6A`, …) |
-| `parent` | the same sequence, each modified position replaced by its canonical parent base |
-
-A modified residue is ~22 tokens, not 1, so the two arms differ in token count and a seed is **not**
-a paired observation across arms. Seeds are a variance component; pairing is at target level.
+A modified residue is ~22 tokens, not 1, so the two arms differ in token count and a seed is
+**not** a paired observation across arms. Seeds are a variance component; pairing is at target
+level.
 
 ### Conditions
 
